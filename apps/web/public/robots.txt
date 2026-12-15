@@ -1,0 +1,33 @@
+User-agent: *
+Allow: /
+
+# Public pages
+Allow: /jobs
+Allow: /companies
+Allow: /blog
+Allow: /pricing
+Allow: /about
+Allow: /contact
+
+# Disallow private/dashboard routes
+Disallow: /dashboard
+Disallow: /applications
+Disallow: /interviews
+Disallow: /profile
+Disallow: /resume
+Disallow: /settings
+Disallow: /messages
+Disallow: /analytics
+Disallow: /pipeline
+Disallow: /candidates
+Disallow: /requisitions
+Disallow: /counseling
+Disallow: /api/
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /admin-login
+
+Sitemap: https://example.com/sitemap.xml

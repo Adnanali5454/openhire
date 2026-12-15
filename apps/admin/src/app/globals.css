@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply box-border;
+}
+
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  background-color: #10141a;
+  color: #dfe2eb;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Form elements — dark theme */
+input, textarea, select {
+  @apply rounded-xl px-3 py-2.5 text-sm outline-none transition;
+  background-color: #262a31;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #dfe2eb;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #64748b;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(0,229,255,0.4);
+  box-shadow: 0 0 0 2px rgba(0,229,255,0.1);
+}
+
+input:disabled, textarea:disabled, select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tables — dark theme */
+table {
+  @apply w-full border-collapse;
+}
+
+thead {
+  background-color: #262a31;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+th {
+  @apply px-4 py-3 text-left text-sm font-semibold;
+  color: #94a3b8;
+}
+
+td {
+  @apply px-4 py-3 text-sm;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: #dfe2eb;
+}
+
+tbody tr {
+  transition: background-color 0.15s;
+}
+
+tbody tr:hover {
+  background-color: rgba(255,255,255,0.02);
+}
+
+/* Badges */
+.badge {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+}
+
+/* Loading skeleton — dark theme */
+.skeleton {
+  @apply animate-shimmer bg-[length:1000px_100%];
+  background-image: linear-gradient(to right, #262a31 0%, #31353c 50%, #262a31 100%);
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Scrollbar — dark theme */
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b494c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a5568;
+}
+
+/* Font families */
+.font-headline { font-family: 'Space Grotesk', sans-serif; }
+.font-label { font-family: 'Manrope', sans-serif; }

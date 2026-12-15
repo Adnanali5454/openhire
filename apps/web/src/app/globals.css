@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --openhire-primary: #1A2940;
+  --openhire-dark: #0F1C2E;
+  --openhire-gold: #F5B705;
+  --openhire-light: #F3F4F6;
+  --openhire-border: #2D3F55;
+  --openhire-navy: #1A2940;
+  /* New design system */
+  --background: #10141a;
+  --surface-container-lowest: #0a0e14;
+  --surface-container-low: #181c22;
+  --surface-container: #1c2026;
+  --surface-container-high: #262a31;
+  --surface-container-highest: #31353c;
+  --on-surface: #dfe2eb;
+  --primary: #00E5FF;
+  --primary-container: rgba(0,229,255,0.15);
+  --secondary: #d1bcff;
+  --secondary-container: #7000ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.font-headline { font-family: 'Space Grotesk', sans-serif; }
+.font-label { font-family: 'Manrope', sans-serif; }
+
+/* Sidebar nav active state */
+.nav-active {
+  color: #00E5FF !important;
+  background: rgba(0,229,255,0.1);
+  border-right: 3px solid #00E5FF;
+}
+
+/* Chip styles */
+.chip-cyan { background: rgba(0,229,255,0.15); color: #00E5FF; }
+.chip-purple { background: rgba(112,0,255,0.2); color: #d1bcff; }
+.chip-green { background: rgba(16,185,129,0.15); color: #10b981; }
+.chip-yellow { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.chip-red { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+/* ─── Shadcn/ui dark mode overrides ────────────────────────────── */
+.dark {
+  --background: 16 20 26;
+  --foreground: 223 226 235;
+  --card: 28 32 38;
+  --card-foreground: 223 226 235;
+  --popover: 28 32 38;
+  --popover-foreground: 223 226 235;
+  --primary: 0 229 255;
+  --primary-foreground: 0 31 36;
+  --secondary: 38 42 49;
+  --secondary-foreground: 223 226 235;
+  --muted: 38 42 49;
+  --muted-foreground: 148 163 184;
+  --accent: 38 42 49;
+  --accent-foreground: 223 226 235;
+  --destructive: 239 68 68;
+  --destructive-foreground: 255 255 255;
+  --border: 255 255 255 / 0.08;
+  --input: 255 255 255 / 0.08;
+  --ring: 0 229 255;
+  --radius: 0.75rem;
+  color-scheme: dark;
+}
+
+/* Glow effects */
+.glow-cyan { box-shadow: 0 0 20px rgba(0,229,255,0.2); }
+.glow-purple { box-shadow: 0 0 20px rgba(112,0,255,0.25); }
+
+/* Skill bar animation */
+.skill-bar-fill { transition: width 1s ease; }
+
+/* Glass panel */
+.glass-panel { background: rgba(28,32,38,0.6); backdrop-filter: blur(16px); }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #3b494c; border-radius: 2px; }
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

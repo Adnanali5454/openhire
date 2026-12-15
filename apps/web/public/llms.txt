@@ -1,0 +1,37 @@
+# OpenHire
+
+> AI-Powered Recruitment & Job Search Platform
+
+OpenHire is an AI-powered recruitment intelligence platform that connects job seekers with employers. The platform uses machine learning and predictive analytics to optimize every stage of the hiring lifecycle.
+
+## Core Features
+
+- **AI Job Matching**: Smart algorithms analyze profiles, skills, and preferences to surface best-fit opportunities in real time.
+- **AI Resume Optimization**: Upload your resume and get AI-driven feedback, ATS compatibility scores, and rewrite suggestions.
+- **AI Cover Letter Generator**: Generate tailored cover letters for specific job applications.
+- **Career Counseling Marketplace**: Connect with professional career counselors for 1-on-1 sessions.
+- **Interview Prep Toolkit**: Practice with AI mock interviews, get feedback, and improve your performance.
+- **Recruiter Pipeline Management**: For employers — manage candidates, track applications, and automate screening.
+- **Company Profiles**: Browse detailed employer profiles with open positions, culture info, and reviews.
+- **Blog & Career Advice**: Expert articles on job search strategies, resume tips, salary negotiation, and industry insights.
+
+## For Job Seekers
+
+OpenHire helps job seekers find and land their ideal roles faster. Free accounts can browse and apply to jobs. Pro and Elite plans unlock unlimited applications, AI resume tools, career coaching, and priority job matches.
+
+## For Recruiters & Employers
+
+OpenHire provides recruiters with AI-powered candidate screening, applicant tracking, and pipeline management tools. Post jobs, review AI-ranked candidates, and manage the entire hiring workflow from one platform.
+
+## Links
+
+- Website: https://example.com
+- Jobs: https://example.com/jobs
+- Companies: https://example.com/companies
+- Blog: https://example.com/blog
+- Pricing: https://example.com/pricing
+- Features: https://example.com/features
+- About: https://example.com/about
+- Contact: https://example.com/contact
+- Privacy Policy: https://example.com/privacy
+- Terms of Service: https://example.com/terms

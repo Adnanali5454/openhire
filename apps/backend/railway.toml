@@ -1,0 +1,11 @@
+[build]
+buildCommand = "npm run build --workspace=@openhire/backend"
+
+[deploy]
+# Run Prisma migrations before starting — safe on every restart.
+# To seed once manually: railway run --service=backend npm run db:seed
+startCommand = "npx prisma migrate deploy && node dist/index.js"
+healthcheckPath = "/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

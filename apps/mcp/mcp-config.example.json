@@ -1,0 +1,13 @@
+{
+  "_comment": "Add this to your Claude Desktop config at ~/Library/Application Support/Claude/claude_desktop_config.json",
+  "mcpServers": {
+    "openhire": {
+      "command": "node",
+      "args": ["/path/to/openhire/apps/mcp/dist/index.js"],
+      "env": {
+        "OPENHIRE_API_URL": "http://localhost:4000",
+        "OPENHIRE_API_KEY": "your-jwt-access-token-here"
+      }
+    }
+  }
+}

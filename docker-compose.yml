@@ -1,0 +1,138 @@
+version: '3.9'
+
+services:
+  # ──────────────────────────────────────────────
+  # PostgreSQL Database
+  # ──────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: openhire_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openhire
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openhire_dev_password}
+      POSTGRES_DB: openhire
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U openhire']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - openhire_network
+
+  # ──────────────────────────────────────────────
+  # Redis Cache
+  # ──────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: openhire_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-redis_dev_password}
+    volumes:
+      - redis_data:/data
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - openhire_network
+
+  # ──────────────────────────────────────────────
+  # Ollama — Local LLM Server (Llama 3.1 8B)
+  # ──────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: openhire_ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - '11434:11434'
+    # GPU acceleration (uncomment if you have NVIDIA GPU):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -f http://localhost:11434/api/tags || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - openhire_network
+
+  # ──────────────────────────────────────────────
+  # Ollama Model Loader (pulls Llama 3.1 8B on startup)
+  # ──────────────────────────────────────────────
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: openhire_ollama_init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ['/bin/sh', '-c', 'ollama pull llama3.1:8b']
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    networks:
+      - openhire_network
+    restart: 'no'
+
+  # ──────────────────────────────────────────────
+  # Backend API (Node/Express/TypeScript)
+  # ──────────────────────────────────────────────
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: openhire_backend
+    restart: unless-stopped
+    env_file:
+      - ./apps/backend/.env
+    environment:
+      DATABASE_URL: postgresql://openhire:${POSTGRES_PASSWORD:-openhire_dev_password}@postgres:5432/openhire
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev_password}@redis:6379
+      OLLAMA_BASE_URL: http://ollama:11434
+    volumes:
+      - ./uploads:/app/uploads
+    ports:
+      - '4000:4000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -f http://localhost:4000/health || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - openhire_network
+
+# ──────────────────────────────────────────────
+# Volumes
+# ──────────────────────────────────────────────
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  ollama_data:
+    driver: local
+
+# ──────────────────────────────────────────────
+# Networks
+# ──────────────────────────────────────────────
+networks:
+  openhire_network:
+    driver: bridge

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OpenHire | Founder Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"background":"#10141a","surface-container":"#1c2026","surface-container-high":"#262a31","surface-container-highest":"#31353c","surface-container-lowest":"#0a0e14","primary-container":"#00e5ff","on-primary-fixed":"#001f24","secondary":"#d1bcff","secondary-container":"#7000ff","outline-variant":"#3b494c","on-surface":"#dfe2eb"},fontFamily:{headline:["Space Grotesk"],body:["Inter"],label:["Manrope"]}}}}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.page{display:none}.page.active{display:block}
+.modal{display:none}.modal.open{display:flex}
+.nav-active{color:#00E5FF!important;background:rgba(0,229,255,0.1);border-right:3px solid #00E5FF}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#3b494c;border-radius:2px}
+.toast-a{animation:slIn .3s ease}@keyframes slIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+</style>
+</head>
+<body class="bg-background text-on-background font-body">
+
+<!-- ADMIN BANNER -->
+<div class="fixed top-0 left-0 right-0 z-[60] h-10 bg-gradient-to-r from-[#7000ff]/40 to-[#00E5FF]/20 border-b border-white/10 flex items-center justify-between px-6">
+  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#00E5FF]">verified_user</span><span class="text-xs font-label text-[#00E5FF] font-bold">FOUNDER ADMIN — RESTRICTED ACCESS</span></div>
+  <span class="text-[9px] text-slate-400 font-label">Last login: Mar 24, 2026 · 09:14 AM PST</span>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="h-screen w-64 fixed left-0 top-10 border-r border-white/10 bg-surface-container/90 backdrop-blur-xl z-50 flex flex-col py-6">
+  <div class="px-6 mb-5">
+    <h1 class="text-xl font-bold bg-gradient-to-r from-[#00E5FF] to-[#00b2cc] bg-clip-text text-transparent font-headline">OpenHire</h1>
+    <p class="text-[9px] text-slate-500 tracking-widest uppercase mt-0.5">Founder Intelligence</p>
+  </div>
+  <div class="mx-4 mb-5 p-3 rounded-xl bg-gradient-to-br from-[#7000ff]/20 to-[#00E5FF]/10 border border-[#00E5FF]/20 flex items-center gap-2">
+    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#00E5FF] to-[#7000ff] flex items-center justify-center text-xs font-bold text-white">RK</div>
+    <div><p class="text-xs font-semibold font-headline">Ryan Kim</p><p class="text-[9px] text-slate-400">Founder & CEO</p></div>
+    <span class="ml-auto text-[8px] bg-[#00E5FF]/20 text-[#00E5FF] px-1.5 py-0.5 rounded-full font-bold">OWNER</span>
+  </div>
+  <nav class="flex-1 px-2 space-y-0.5 text-sm">
+    <button onclick="show('command')" class="nav-active w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full font-headline" data-p="command"><span class="material-symbols-outlined text-base">hub</span>Command Center</button>
+    <button onclick="show('revenue')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full text-slate-400 hover:text-white hover:bg-white/5 font-headline" data-p="revenue"><span class="material-symbols-outlined text-base">payments</span>Revenue</button>
+    <button onclick="show('users')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full text-slate-400 hover:text-white hover:bg-white/5 font-headline" data-p="users"><span class="material-symbols-outlined text-base">manage_accounts</span>Users</button>
+    <button onclick="show('oracle-ai')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full text-slate-400 hover:text-white hover:bg-white/5 font-headline" data-p="oracle-ai"><span class="material-symbols-outlined text-base">psychology</span>Oracle AI Engine<span class="ml-auto text-[8px] bg-green-500 text-white px-1.5 py-0.5 rounded-full">Live</span></button>
+    <button onclick="show('marketplace')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full text-slate-400 hover:text-white hover:bg-white/5 font-headline" data-p="marketplace"><span class="material-symbols-outlined text-base">storefront</span>Marketplace</button>
+    <button onclick="show('analytics')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full text-slate-400 hover:text-white hover:bg-white/5 font-headline" data-p="analytics"><span class="material-symbols-outlined text-base">monitoring</span>Analytics</button>
+    <button onclick="show('alerts')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full text-slate-400 hover:text-white hover:bg-white/5 font-headline" data-p="alerts"><span class="material-symbols-outlined text-base">warning</span>System Alerts<span class="ml-auto text-[8px] bg-red-500 text-white px-1.5 py-0.5 rounded-full font-bold">3</span></button>
+    <button onclick="show('config')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full text-slate-400 hover:text-white hover:bg-white/5 font-headline" data-p="config"><span class="material-symbols-outlined text-base">tune</span>Platform Config</button>
+    <button onclick="show('investor')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-r-full text-slate-400 hover:text-white hover:bg-white/5 font-headline" data-p="investor"><span class="material-symbols-outlined text-base">insert_chart</span>Investor View</button>
+  </nav>
+  <div class="px-4 mt-4">
+    <div class="mt-3 pt-3 border-t border-white/5 flex gap-4">
+      <button onclick="om('modalAdminHelp')" class="text-slate-400 hover:text-white text-xs flex items-center gap-1"><span class="material-symbols-outlined text-sm">help</span>Help</button>
+      <button onclick="om('modalLogout')" class="text-slate-400 hover:text-white text-xs flex items-center gap-1 ml-auto"><span class="material-symbols-outlined text-sm">logout</span>Logout</button>
+    </div>
+  </div>
+</aside>
+
+<!-- TOPBAR -->
+<header class="fixed top-10 right-0 w-[calc(100%-16rem)] z-40 bg-background/80 backdrop-blur-md h-14 px-8 flex items-center justify-between border-b border-white/5">
+  <div class="relative">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-lg">search</span>
+    <input class="bg-surface-container-lowest border border-white/5 rounded-full py-2 pl-9 pr-4 w-56 text-sm outline-none font-label" placeholder="Search admin..."/>
+  </div>
+  <div class="flex items-center gap-4">
+    <button onclick="om('modalDeployAgent')" class="flex items-center gap-2 px-3 py-1.5 bg-[#7000ff]/20 border border-[#7000ff]/30 rounded-full text-xs text-secondary font-label hover:bg-[#7000ff]/30"><span class="material-symbols-outlined text-sm">smart_toy</span>Deploy AI Agent</button>
+    <button onclick="om('modalGenerateReport')" class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-high border border-white/10 rounded-full text-xs text-slate-300 font-label"><span class="material-symbols-outlined text-sm">download</span>Export Report</button>
+    <button onclick="om('modalNotifications')" class="relative text-slate-400 hover:text-white">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[9px] text-white flex items-center justify-center">5</span>
+    </button>
+  </div>
+</header>
+
+<main class="ml-64 pt-24 min-h-screen">
+
+<!-- COMMAND CENTER -->
+<div id="page-command" class="page active p-8">
+  <div class="mb-6"><h2 class="text-2xl font-bold font-headline">Ecosystem Intelligence</h2><p class="text-slate-400 text-sm mt-1">Real-time platform health · All systems nominal</p></div>
+  <!-- Top KPIs -->
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div onclick="show('users')" class="bg-surface-container border border-white/5 rounded-2xl p-5 cursor-pointer hover:border-[#00E5FF]/30 transition-colors">
+      <div class="flex justify-between mb-2"><span class="text-xs text-slate-400 font-label uppercase">Total Users</span><span class="material-symbols-outlined text-[#00E5FF]">people</span></div>
+      <p class="text-3xl font-bold font-headline text-[#00E5FF]">142.8k</p><p class="text-xs text-green-400 mt-1">↑ 2.4k this week</p>
+    </div>
+    <div onclick="show('marketplace')" class="bg-surface-container border border-white/5 rounded-2xl p-5 cursor-pointer hover:border-green-500/30 transition-colors">
+      <div class="flex justify-between mb-2"><span class="text-xs text-slate-400 font-label uppercase">Placements</span><span class="material-symbols-outlined text-green-400">work</span></div>
+      <p class="text-3xl font-bold font-headline text-green-400">8,432</p><p class="text-xs text-green-400 mt-1">↑ 18% MoM</p>
+    </div>
+    <div onclick="show('revenue')" class="bg-surface-container border border-white/5 rounded-2xl p-5 cursor-pointer hover:border-secondary/30 transition-colors">
+      <div class="flex justify-between mb-2"><span class="text-xs text-slate-400 font-label uppercase">MRR</span><span class="material-symbols-outlined text-secondary">payments</span></div>
+      <p class="text-3xl font-bold font-headline text-secondary">$4.2M</p><p class="text-xs text-green-400 mt-1">↑ 22% QoQ</p>
+    </div>
+    <div onclick="show('oracle-ai')" class="bg-surface-container border border-white/5 rounded-2xl p-5 cursor-pointer hover:border-[#00E5FF]/30 transition-colors">
+      <div class="flex justify-between mb-2"><span class="text-xs text-slate-400 font-label uppercase">Oracle Accuracy</span><span class="material-symbols-outlined text-[#00E5FF]">psychology</span></div>
+      <p class="text-3xl font-bold font-headline">98.2%</p><p class="text-xs text-slate-400 mt-1">Bias: 0.02%</p>
+    </div>
+  </div>
+  <!-- Charts row -->
+  <div class="grid grid-cols-3 gap-5 mb-5">
+    <!-- User growth -->
+    <div class="col-span-2 bg-surface-container border border-white/5 rounded-2xl p-5">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-semibold font-headline">Platform Growth</h3>
+        <div class="flex gap-2">
+          <button onclick="setChartRange(this,'7d')" class="text-xs bg-[#00E5FF]/10 text-[#00E5FF] px-3 py-1 rounded-full font-label">7D</button>
+          <button onclick="setChartRange(this,'30d')" class="text-xs bg-surface-container-high text-slate-400 px-3 py-1 rounded-full font-label">30D</button>
+          <button onclick="setChartRange(this,'ytd')" class="text-xs bg-surface-container-high text-slate-400 px-3 py-1 rounded-full font-label">YTD</button>
+        </div>
+      </div>
+      <div class="flex items-end gap-1 h-32">
+        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full rounded-t" style="height:40%;background:linear-gradient(to top,#00E5FF,rgba(0,229,255,0.3))"></div><span class="text-[8px] text-slate-500">M</span></div>
+        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full rounded-t" style="height:55%;background:linear-gradient(to top,#00E5FF,rgba(0,229,255,0.3))"></div><span class="text-[8px] text-slate-500">T</span></div>
+        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full rounded-t" style="height:48%;background:linear-gradient(to top,#00E5FF,rgba(0,229,255,0.3))"></div><span class="text-[8px] text-slate-500">W</span></div>
+        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full rounded-t" style="height:70%;background:linear-gradient(to top,#00E5FF,rgba(0,229,255,0.3))"></div><span class="text-[8px] text-slate-500">T</span></div>
+        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full rounded-t" style="height:62%;background:linear-gradient(to top,#00E5FF,rgba(0,229,255,0.3))"></div><span class="text-[8px] text-slate-500">F</span></div>
+        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full rounded-t" style="height:45%;background:linear-gradient(to top,rgba(209,188,255,0.8),rgba(209,188,255,0.2))"></div><span class="text-[8px] text-slate-500">S</span></div>
+        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full rounded-t border-t-2 border-[#00E5FF]" style="height:100%;background:linear-gradient(to top,#00E5FF,rgba(0,229,255,0.4))"></div><span class="text-[8px] text-[#00E5FF] font-bold">S</span></div>
+      </div>
+      <div class="flex gap-4 mt-3">
+        <span class="flex items-center gap-1 text-[9px] text-slate-400"><span class="w-2 h-2 rounded-full bg-[#00E5FF] inline-block"></span>New Users</span>
+        <span class="flex items-center gap-1 text-[9px] text-slate-400"><span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>Active Users</span>
+      </div>
+    </div>
+    <!-- System health -->
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">System Health</h3>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span><span class="text-xs">API Gateway</span></div><span class="text-xs text-green-400 font-bold">99.98%</span></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span><span class="text-xs">Oracle AI</span></div><span class="text-xs text-green-400 font-bold">100%</span></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span><span class="text-xs">Database</span></div><span class="text-xs text-green-400 font-bold">99.99%</span></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-yellow-400"></span><span class="text-xs">Search Index</span></div><span class="text-xs text-yellow-400 font-bold">Rebuilding</span></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span><span class="text-xs">Payments</span></div><span class="text-xs text-green-400 font-bold">99.97%</span></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span><span class="text-xs">Email (Resend)</span></div><span class="text-xs text-green-400 font-bold">99.95%</span></div>
+      </div>
+      <button onclick="om('modalSystemStatus')" class="w-full mt-4 py-2 text-xs bg-surface-container-high rounded-xl font-label hover:bg-surface-container-highest">Full Status Page →</button>
+    </div>
+  </div>
+  <!-- Alerts + Quick Actions -->
+  <div class="grid grid-cols-2 gap-5">
+    <div class="bg-surface-container border border-red-500/20 rounded-2xl p-5">
+      <div class="flex justify-between mb-3"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-red-400 text-sm">warning</span><h3 class="font-semibold font-headline">Active Alerts</h3></div><button onclick="show('alerts')" class="text-xs text-[#00E5FF]">All →</button></div>
+      <div class="space-y-2">
+        <div onclick="om('modalAlertDetail')" class="p-3 bg-red-500/10 border border-red-500/20 rounded-xl cursor-pointer hover:bg-red-500/15"><p class="text-xs font-semibold text-red-400">🔴 Partner vetting required: 2 pending</p><p class="text-[9px] text-slate-400">SkillUp partners awaiting compliance review</p></div>
+        <div onclick="om('modalAlertDetail')" class="p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl cursor-pointer hover:bg-yellow-500/15"><p class="text-xs font-semibold text-yellow-400">🟡 Search index rebuild: 12% complete</p><p class="text-[9px] text-slate-400">ETA 4h · No user impact</p></div>
+        <div onclick="om('modalAlertDetail')" class="p-3 bg-secondary/10 border border-secondary/20 rounded-xl cursor-pointer hover:bg-secondary/15"><p class="text-xs font-semibold text-secondary">🟣 Oracle model update available: v4.3</p><p class="text-[9px] text-slate-400">+1.2% accuracy improvement</p></div>
+      </div>
+    </div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-3">Quick Actions</h3>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="om('modalDeployAgent')" class="flex items-center gap-2 p-3 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-sm text-secondary">smart_toy</span>Deploy AI Agent</button>
+        <button onclick="om('modalPartnerVet')" class="flex items-center gap-2 p-3 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-sm text-yellow-400">verified</span>Vet Partners</button>
+        <button onclick="om('modalGenerateReport')" class="flex items-center gap-2 p-3 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-sm text-[#00E5FF]">download</span>Export Report</button>
+        <button onclick="om('modalOracleUpdate')" class="flex items-center gap-2 p-3 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-sm text-green-400">update</span>Update Oracle</button>
+        <button onclick="om('modalFeatureFlags')" class="flex items-center gap-2 p-3 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-sm text-orange-400">flag</span>Feature Flags</button>
+        <button onclick="om('modalPricingEditor')" class="flex items-center gap-2 p-3 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-sm text-pink-400">local_offer</span>Edit Pricing</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVENUE -->
+<div id="page-revenue" class="page p-8">
+  <div class="mb-6"><h2 class="text-2xl font-bold font-headline">Revenue Dashboard</h2><p class="text-slate-400 text-sm mt-1">MRR, ARR, and monetization breakdown</p></div>
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5"><p class="text-xs text-slate-400 font-label uppercase mb-2">MRR</p><p class="text-2xl font-bold font-headline text-secondary">$4.2M</p><p class="text-xs text-green-400">↑ 22% QoQ</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5"><p class="text-xs text-slate-400 font-label uppercase mb-2">ARR</p><p class="text-2xl font-bold font-headline text-[#00E5FF]">$50.4M</p><p class="text-xs text-green-400">↑ 34% YoY</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5"><p class="text-xs text-slate-400 font-label uppercase mb-2">Placement Fees</p><p class="text-2xl font-bold font-headline text-green-400">$1.8M</p><p class="text-xs text-slate-400">This month</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5"><p class="text-xs text-slate-400 font-label uppercase mb-2">Churn Rate</p><p class="text-2xl font-bold font-headline text-yellow-400">2.1%</p><p class="text-xs text-green-400">↓ 0.4% MoM</p></div>
+  </div>
+  <!-- Revenue breakdown -->
+  <div class="grid grid-cols-2 gap-5 mb-5">
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Revenue by Tier</h3>
+      <div class="space-y-3">
+        <div><div class="flex justify-between text-xs mb-1"><span>Enterprise ($499/mo)</span><span class="text-[#00E5FF] font-bold">$2.1M (50%)</span></div><div class="h-3 bg-surface-container-high rounded-full"><div class="h-full bg-[#00E5FF] rounded-full" style="width:50%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Professional ($149/mo)</span><span class="text-secondary font-bold">$1.5M (36%)</span></div><div class="h-3 bg-surface-container-high rounded-full"><div class="h-full bg-secondary rounded-full" style="width:36%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Starter ($49/mo)</span><span class="text-yellow-400 font-bold">$600k (14%)</span></div><div class="h-3 bg-surface-container-high rounded-full"><div class="h-full bg-yellow-400 rounded-full" style="width:14%"></div></div></div>
+      </div>
+    </div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Revenue by Stream</h3>
+      <div class="space-y-3">
+        <div><div class="flex justify-between text-xs mb-1"><span>Subscriptions</span><span class="font-bold">$2.8M</span></div><div class="h-3 bg-surface-container-high rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:66%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Placement Fees</span><span class="font-bold">$1.1M</span></div><div class="h-3 bg-surface-container-high rounded-full"><div class="h-full bg-[#00E5FF] rounded-full" style="width:26%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Mentor Marketplace</span><span class="font-bold">$300k</span></div><div class="h-3 bg-surface-container-high rounded-full"><div class="h-full bg-orange-400 rounded-full" style="width:7%"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+    <div class="flex justify-between items-center mb-4"><h3 class="font-semibold font-headline">Recent Transactions</h3><button onclick="om('modalGenerateReport')" class="text-xs text-[#00E5FF] font-label hover:underline">Export →</button></div>
+    <div class="space-y-2">
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-xs font-semibold">Enterprise Subscription — TechCorp Inc.</p><p class="text-[9px] text-slate-400">Mar 24 · Auto-renew</p></div><span class="text-xs font-bold text-green-400">+$499</span></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-xs font-semibold">Placement Fee — Google hire</p><p class="text-[9px] text-slate-400">Mar 24 · 15% of $180k</p></div><span class="text-xs font-bold text-green-400">+$27,000</span></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-xs font-semibold">Professional Subscription — Startup Labs</p><p class="text-[9px] text-slate-400">Mar 23 · New customer</p></div><span class="text-xs font-bold text-green-400">+$149</span></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-xs font-semibold">Mentor Session — Dr. Diana Lee</p><p class="text-[9px] text-slate-400">Mar 23 · Platform fee 20%</p></div><span class="text-xs font-bold text-[#00E5FF]">+$30</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- USERS -->
+<div id="page-users" class="page p-8">
+  <div class="flex justify-between mb-6"><div><h2 class="text-2xl font-bold font-headline">User Management</h2><p class="text-slate-400 text-sm mt-1">142,812 total · 98,400 seekers · 38,200 recruiters · 6,212 mentors</p></div><button onclick="om('modalInviteUser')" class="px-4 py-2 bg-[#00E5FF] text-[#001f24] font-bold rounded-xl text-sm font-label flex items-center gap-2"><span class="material-symbols-outlined text-sm">person_add</span>Invite User</button></div>
+  <div class="flex items-center gap-3 mb-5 flex-wrap">
+    <div class="relative flex-1 min-w-48"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-lg">search</span><input class="w-full bg-surface-container border border-white/5 rounded-xl py-2.5 pl-9 pr-4 text-sm outline-none font-label" placeholder="Search users by name, email, ID..."/></div>
+    <select class="bg-surface-container border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label text-slate-300"><option>All Roles</option><option>Job Seeker</option><option>Recruiter</option><option>Mentor</option><option>Admin</option></select>
+    <select class="bg-surface-container border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label text-slate-300"><option>All Status</option><option>Active</option><option>Suspended</option><option>Flagged</option></select>
+  </div>
+  <div class="bg-surface-container border border-white/5 rounded-2xl overflow-hidden">
+    <div class="grid grid-cols-6 px-4 py-3 bg-surface-container-high border-b border-white/5 text-[9px] text-slate-400 font-label uppercase tracking-wider">
+      <span>User</span><span>Role</span><span>Tier</span><span>Joined</span><span>Status</span><span>Actions</span>
+    </div>
+    <div class="divide-y divide-white/5">
+      <div class="grid grid-cols-6 px-4 py-3 items-center hover:bg-surface-container-high/40">
+        <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#00E5FF] to-blue-600 flex items-center justify-center text-white text-xs font-bold">A</div><div><p class="text-xs font-semibold">Alex Johnson</p><p class="text-[9px] text-slate-400">alex@email.com</p></div></div>
+        <span class="text-xs text-[#00E5FF]">Job Seeker</span>
+        <span class="text-xs text-slate-300">Professional</span>
+        <span class="text-xs text-slate-400">Jan 5, 2026</span>
+        <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full w-fit">Active</span>
+        <div class="flex gap-1"><button onclick="om('modalUserDetail')" class="text-[9px] text-[#00E5FF] hover:underline font-label">View</button><button onclick="om('modalSuspendUser')" class="text-[9px] text-red-400 hover:underline font-label ml-2">Suspend</button></div>
+      </div>
+      <div class="grid grid-cols-6 px-4 py-3 items-center hover:bg-surface-container-high/40">
+        <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-purple-500 to-[#7000ff] flex items-center justify-center text-white text-xs font-bold">S</div><div><p class="text-xs font-semibold">Sarah Rivera</p><p class="text-[9px] text-slate-400">sarah@company.com</p></div></div>
+        <span class="text-xs text-secondary">Recruiter</span>
+        <span class="text-xs text-slate-300">Enterprise</span>
+        <span class="text-xs text-slate-400">Feb 12, 2026</span>
+        <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full w-fit">Active</span>
+        <div class="flex gap-1"><button onclick="om('modalUserDetail')" class="text-[9px] text-[#00E5FF] hover:underline font-label">View</button><button onclick="om('modalSuspendUser')" class="text-[9px] text-red-400 hover:underline font-label ml-2">Suspend</button></div>
+      </div>
+      <div class="grid grid-cols-6 px-4 py-3 items-center hover:bg-surface-container-high/40">
+        <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-secondary to-[#7000ff] flex items-center justify-center text-white text-xs font-bold">D</div><div><p class="text-xs font-semibold">Dr. Diana Lee</p><p class="text-[9px] text-slate-400">diana@example.com</p></div></div>
+        <span class="text-xs text-yellow-400">Mentor</span>
+        <span class="text-xs text-slate-300">Mentor Pro</span>
+        <span class="text-xs text-slate-400">Nov 20, 2025</span>
+        <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full w-fit">Active</span>
+        <div class="flex gap-1"><button onclick="om('modalUserDetail')" class="text-[9px] text-[#00E5FF] hover:underline font-label">View</button><button onclick="om('modalSuspendUser')" class="text-[9px] text-red-400 hover:underline font-label ml-2">Suspend</button></div>
+      </div>
+      <div class="grid grid-cols-6 px-4 py-3 items-center hover:bg-surface-container-high/40 bg-red-500/5">
+        <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-white text-xs font-bold">?</div><div><p class="text-xs font-semibold">Unknown User</p><p class="text-[9px] text-red-400">fraud@example.net</p></div></div>
+        <span class="text-xs text-slate-400">Job Seeker</span>
+        <span class="text-xs text-slate-300">Starter</span>
+        <span class="text-xs text-slate-400">Mar 22, 2026</span>
+        <span class="text-xs text-red-400 bg-red-400/10 px-2 py-0.5 rounded-full w-fit">⚠ Flagged</span>
+        <div class="flex gap-1"><button onclick="om('modalUserDetail')" class="text-[9px] text-[#00E5FF] hover:underline font-label">Review</button><button onclick="toast('User suspended + banned')" class="text-[9px] text-red-400 hover:underline font-label ml-2">Ban</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORACLE AI ENGINE -->
+<div id="page-oracle-ai" class="page p-8">
+  <div class="mb-6"><h2 class="text-2xl font-bold font-headline">Oracle AI Engine</h2><p class="text-slate-400 text-sm mt-1">Model performance, bias monitoring, and deployment controls</p></div>
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="bg-surface-container border border-[#00E5FF]/20 rounded-2xl p-5 text-center">
+      <span class="material-symbols-outlined text-2xl text-[#00E5FF] mb-1 block">verified</span>
+      <p class="text-2xl font-bold font-headline text-[#00E5FF]">98.2%</p><p class="text-xs text-slate-400">Match Accuracy</p>
+    </div>
+    <div class="bg-surface-container border border-green-500/20 rounded-2xl p-5 text-center">
+      <span class="material-symbols-outlined text-2xl text-green-400 mb-1 block">balance</span>
+      <p class="text-2xl font-bold font-headline text-green-400">0.02%</p><p class="text-xs text-slate-400">Bias Score</p>
+    </div>
+    <div class="bg-surface-container border border-secondary/20 rounded-2xl p-5 text-center">
+      <span class="material-symbols-outlined text-2xl text-secondary mb-1 block">sentiment_satisfied</span>
+      <p class="text-2xl font-bold font-headline text-secondary">94%</p><p class="text-xs text-slate-400">User Satisfaction</p>
+    </div>
+    <div class="bg-surface-container border border-yellow-500/20 rounded-2xl p-5 text-center">
+      <span class="material-symbols-outlined text-2xl text-yellow-400 mb-1 block">auto_mode</span>
+      <p class="text-2xl font-bold font-headline">v4.2.1</p><p class="text-xs text-slate-400">Current Version</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-5 mb-5">
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Bias Monitoring</h3>
+      <div class="space-y-3">
+        <div><div class="flex justify-between text-xs mb-1"><span>Gender Bias</span><span class="text-green-400">0.01% — Excellent</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:1%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Racial Bias</span><span class="text-green-400">0.02% — Excellent</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:2%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Age Bias</span><span class="text-yellow-400">0.08% — Monitor</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-yellow-400 rounded-full" style="width:8%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Education Bias</span><span class="text-green-400">0.03% — Good</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:3%"></div></div></div>
+      </div>
+      <button onclick="om('modalBiasReport')" class="w-full mt-4 py-2 text-xs bg-surface-container-high rounded-xl font-label hover:bg-surface-container-highest">Full Bias Report →</button>
+    </div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Model Controls</h3>
+      <div class="space-y-3">
+        <div class="p-3 bg-surface-container-high rounded-xl">
+          <div class="flex justify-between items-center">
+            <div><p class="text-xs font-semibold">v4.3 — Staging</p><p class="text-[9px] text-slate-400">+1.2% accuracy · Ready to deploy</p></div>
+            <button onclick="om('modalOracleUpdate')" class="text-xs bg-green-500/10 text-green-400 px-3 py-1.5 rounded-xl font-label hover:bg-green-500/20">Deploy</button>
+          </div>
+        </div>
+        <div class="p-3 bg-surface-container-high rounded-xl">
+          <div class="flex justify-between items-center">
+            <div><p class="text-xs font-semibold">Prompt Management</p><p class="text-[9px] text-slate-400">Edit Oracle system prompts</p></div>
+            <button onclick="om('modalPromptEditor')" class="text-xs bg-[#00E5FF]/10 text-[#00E5FF] px-3 py-1.5 rounded-xl font-label">Edit</button>
+          </div>
+        </div>
+        <div class="p-3 bg-surface-container-high rounded-xl">
+          <div class="flex justify-between items-center">
+            <div><p class="text-xs font-semibold">A/B Test Active</p><p class="text-[9px] text-slate-400">Matching algorithm v4.2 vs v4.3</p></div>
+            <button onclick="toast('Opening A/B test results...')" class="text-xs bg-secondary/10 text-secondary px-3 py-1.5 rounded-xl font-label">Results</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARKETPLACE -->
+<div id="page-marketplace" class="page p-8">
+  <div class="mb-6"><h2 class="text-2xl font-bold font-headline">Marketplace Health</h2><p class="text-slate-400 text-sm mt-1">SkillUp partners, enterprise clients, and mentor vetting</p></div>
+  <div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-4"><p class="text-xs text-slate-400 font-label mb-2">SkillUp Partners</p><p class="text-2xl font-bold font-headline">24</p><p class="text-xs text-green-400">2 pending review</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-4"><p class="text-xs text-slate-400 font-label mb-2">Enterprise Clients</p><p class="text-2xl font-bold font-headline">148</p><p class="text-xs text-green-400">↑ 12 this month</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-4"><p class="text-xs text-slate-400 font-label mb-2">Active Mentors</p><p class="text-2xl font-bold font-headline">6,212</p><p class="text-xs text-slate-400">4.7 avg rating</p></div>
+  </div>
+  <div class="bg-surface-container border border-white/5 rounded-2xl overflow-hidden mb-5">
+    <div class="p-4 border-b border-white/5 flex justify-between items-center"><h3 class="font-semibold font-headline">SkillUp Partners</h3><button onclick="om('modalPartnerVet')" class="text-xs text-[#00E5FF] font-label hover:underline">Vet New Partner →</button></div>
+    <div class="divide-y divide-white/5">
+      <div class="grid grid-cols-5 px-4 py-3 items-center hover:bg-surface-container-high/40">
+        <div><p class="text-sm font-semibold font-headline">TechAcademy Global</p><p class="text-[9px] text-slate-400">42 courses · 18k enrolled</p></div>
+        <span class="text-xs text-slate-300">Technology</span>
+        <span class="text-xs font-bold text-[#00E5FF]">$128k revenue share</span>
+        <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full w-fit">Active</span>
+        <div class="flex gap-2"><button onclick="toast('Opening partner dashboard...')" class="text-[9px] text-[#00E5FF] font-label">Manage</button><button onclick="toast('Renewing contract...')" class="text-[9px] text-slate-400 font-label ml-2">Renew</button></div>
+      </div>
+      <div class="grid grid-cols-5 px-4 py-3 items-center hover:bg-surface-container-high/40">
+        <div><p class="text-sm font-semibold font-headline">CodeCrafters Inc.</p><p class="text-[9px] text-slate-400">28 courses · 12k enrolled</p></div>
+        <span class="text-xs text-slate-300">Engineering</span>
+        <span class="text-xs font-bold text-secondary">$84k revenue share</span>
+        <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full w-fit">Active</span>
+        <div class="flex gap-2"><button onclick="toast('Opening partner dashboard...')" class="text-[9px] text-[#00E5FF] font-label">Manage</button></div>
+      </div>
+      <div class="grid grid-cols-5 px-4 py-3 items-center hover:bg-surface-container-high/40 bg-yellow-500/5">
+        <div><p class="text-sm font-semibold font-headline">LeadForce Academy</p><p class="text-[9px] text-yellow-400">Pending compliance review</p></div>
+        <span class="text-xs text-slate-300">Leadership</span>
+        <span class="text-xs text-slate-400">— pending</span>
+        <span class="text-xs text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded-full w-fit">Pending</span>
+        <div class="flex gap-2"><button onclick="om('modalPartnerVet')" class="text-[9px] text-yellow-400 font-label">Review</button><button onclick="toast('Partner rejected')" class="text-[9px] text-red-400 font-label ml-2">Reject</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANALYTICS -->
+<div id="page-analytics" class="page p-8">
+  <div class="mb-6"><h2 class="text-2xl font-bold font-headline">Platform Analytics</h2><p class="text-slate-400 text-sm mt-1">Cohort retention, funnel performance, and investor metrics</p></div>
+  <div class="grid grid-cols-2 gap-5 mb-5">
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">User Retention Cohorts</h3>
+      <div class="overflow-x-auto"><table class="w-full text-xs">
+        <thead><tr class="text-[9px] text-slate-400"><th class="text-left pb-2">Cohort</th><th>W1</th><th>M1</th><th>M3</th><th>M6</th></tr></thead>
+        <tbody class="space-y-1">
+          <tr class="hover:bg-surface-container-high/50"><td class="py-1.5 text-slate-300">Jan 2026</td><td class="text-center text-green-400">82%</td><td class="text-center text-[#00E5FF]">68%</td><td class="text-center text-secondary">54%</td><td class="text-center text-yellow-400">41%</td></tr>
+          <tr class="hover:bg-surface-container-high/50"><td class="py-1.5 text-slate-300">Feb 2026</td><td class="text-center text-green-400">79%</td><td class="text-center text-[#00E5FF]">65%</td><td class="text-center text-secondary">—</td><td class="text-center text-slate-500">—</td></tr>
+          <tr class="hover:bg-surface-container-high/50"><td class="py-1.5 text-slate-300">Mar 2026</td><td class="text-center text-green-400">84%</td><td class="text-center text-slate-500">—</td><td class="text-center text-slate-500">—</td><td class="text-center text-slate-500">—</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Geographic Distribution</h3>
+      <div class="space-y-2">
+        <div><div class="flex justify-between text-xs mb-1"><span>United States</span><span class="font-bold">62%</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-[#00E5FF] rounded-full" style="width:62%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>United Kingdom</span><span class="font-bold">12%</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-secondary rounded-full" style="width:12%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Canada</span><span class="font-bold">8%</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:8%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>India</span><span class="font-bold">7%</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-yellow-400 rounded-full" style="width:7%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>Other</span><span class="font-bold">11%</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-slate-400 rounded-full" style="width:11%"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+    <div class="flex justify-between items-center mb-4"><h3 class="font-semibold font-headline">Funnel Performance</h3><button onclick="om('modalGenerateReport')" class="text-xs text-[#00E5FF] font-label">Export →</button></div>
+    <div class="grid grid-cols-5 gap-3">
+      <div class="text-center"><div class="h-24 bg-gradient-to-t from-[#00E5FF] to-[#00E5FF]/30 rounded-t-xl mb-2"></div><p class="text-xs font-bold">142.8k</p><p class="text-[9px] text-slate-400">Registered</p></div>
+      <div class="text-center"><div class="h-16 bg-gradient-to-t from-[#00E5FF] to-[#00E5FF]/30 rounded-t-xl mb-2"></div><p class="text-xs font-bold">94.2k</p><p class="text-[9px] text-slate-400">Activated</p></div>
+      <div class="text-center"><div class="h-10 bg-gradient-to-t from-secondary to-secondary/30 rounded-t-xl mb-2"></div><p class="text-xs font-bold">48.1k</p><p class="text-[9px] text-slate-400">Engaged</p></div>
+      <div class="text-center"><div class="h-6 bg-gradient-to-t from-green-400 to-green-400/30 rounded-t-xl mb-2"></div><p class="text-xs font-bold">18.4k</p><p class="text-[9px] text-slate-400">Paying</p></div>
+      <div class="text-center"><div class="h-3 bg-gradient-to-t from-yellow-400 to-yellow-400/30 rounded-t-xl mb-2"></div><p class="text-xs font-bold">8,432</p><p class="text-[9px] text-slate-400">Placed</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERTS -->
+<div id="page-alerts" class="page p-8">
+  <div class="mb-6"><h2 class="text-2xl font-bold font-headline">System Alerts</h2><p class="text-slate-400 text-sm mt-1">3 active alerts requiring attention</p></div>
+  <div class="space-y-4">
+    <div class="bg-surface-container border border-red-500/30 rounded-2xl p-5">
+      <div class="flex items-start justify-between mb-3"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-400 animate-pulse"></span><h3 class="font-semibold font-headline text-red-400">Partner Vetting Required</h3></div><span class="text-xs text-red-400 bg-red-400/10 px-2 py-0.5 rounded-full">Critical</span></div>
+      <p class="text-sm text-slate-300 mb-4">2 SkillUp partners (LeadForce Academy, DesignOps Pro) have been pending compliance review for 7+ days. Revenue delay: ~$42k/month.</p>
+      <div class="flex gap-3"><button onclick="om('modalPartnerVet')" class="flex-1 py-2.5 bg-red-500/20 text-red-400 font-bold rounded-xl text-sm font-label hover:bg-red-500/30">Review Partners Now</button><button onclick="toast('Alert snoozed 24hrs')" class="px-4 py-2.5 bg-surface-container-high rounded-xl text-sm font-label text-slate-400">Snooze 24h</button></div>
+    </div>
+    <div class="bg-surface-container border border-yellow-500/30 rounded-2xl p-5">
+      <div class="flex items-start justify-between mb-3"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-400"></span><h3 class="font-semibold font-headline text-yellow-400">Search Index Rebuild</h3></div><span class="text-xs text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded-full">Warning</span></div>
+      <p class="text-sm text-slate-300 mb-3">Search index is being rebuilt after schema update. Currently 12% complete. ETA: 4 hours. No user-facing impact — serving cached results.</p>
+      <div class="flex gap-3"><button onclick="toast('Deploying 2 additional nodes...')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest">Deploy More Nodes</button><button onclick="toast('Progress report sent to Slack')" class="px-4 py-2.5 bg-yellow-500/20 text-yellow-400 rounded-xl text-sm font-label">Send to Slack</button></div>
+    </div>
+    <div class="bg-surface-container border border-secondary/30 rounded-2xl p-5">
+      <div class="flex items-start justify-between mb-3"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-secondary"></span><h3 class="font-semibold font-headline text-secondary">Oracle v4.3 Ready to Deploy</h3></div><span class="text-xs text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">Info</span></div>
+      <p class="text-sm text-slate-300 mb-3">Oracle AI v4.3 has completed staging validation. +1.2% match accuracy, -0.01% bias score. A/B test shows 8% improvement in user satisfaction. Recommended: deploy during off-peak hours.</p>
+      <div class="flex gap-3"><button onclick="om('modalOracleUpdate')" class="flex-1 py-2.5 bg-secondary/20 text-secondary font-bold rounded-xl text-sm font-label hover:bg-secondary/30">Deploy v4.3</button><button onclick="toast('Scheduling deploy for 2AM...')" class="px-4 py-2.5 bg-surface-container-high rounded-xl text-sm font-label text-slate-400">Schedule Off-Peak</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLATFORM CONFIG -->
+<div id="page-config" class="page p-8">
+  <div class="mb-6"><h2 class="text-2xl font-bold font-headline">Platform Configuration</h2><p class="text-slate-400 text-sm mt-1">Feature flags, pricing, integrations, and admin settings</p></div>
+  <div class="grid grid-cols-2 gap-5">
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Feature Flags</h3>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">Oracle Bias Auto-Correction</p><p class="text-[9px] text-slate-400">Real-time bias correction</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-[#00E5FF] rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5"></div></button></div>
+        <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">Video Interviews (Beta)</p><p class="text-[9px] text-slate-400">AI-powered video screening</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-surface-container-highest rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white/30 rounded-full absolute left-0.5 top-0.5"></div></button></div>
+        <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">Referral Program</p><p class="text-[9px] text-slate-400">User referral bonuses</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-[#00E5FF] rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5"></div></button></div>
+        <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">Maintenance Mode</p><p class="text-[9px] text-red-400">⚠ Will lock all users out</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-surface-container-highest rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white/30 rounded-full absolute left-0.5 top-0.5"></div></button></div>
+      </div>
+      <button onclick="om('modalFeatureFlags')" class="w-full mt-3 py-2 text-xs bg-surface-container-high rounded-xl font-label hover:bg-surface-container-highest">Manage All Flags →</button>
+    </div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Pricing Editor</h3>
+      <div class="space-y-3">
+        <div class="p-3 bg-surface-container-high rounded-xl"><div class="flex justify-between mb-1"><p class="text-sm font-semibold">Starter</p><span class="text-xs text-green-400">Active</span></div><div class="flex items-center gap-2"><span class="text-xs text-slate-400">$</span><input class="flex-1 bg-surface-container-highest border border-white/5 rounded-lg px-3 py-1.5 text-sm outline-none font-label" value="49"/><span class="text-xs text-slate-400">/month</span></div></div>
+        <div class="p-3 bg-surface-container-high rounded-xl"><div class="flex justify-between mb-1"><p class="text-sm font-semibold">Professional</p><span class="text-xs text-green-400">Active</span></div><div class="flex items-center gap-2"><span class="text-xs text-slate-400">$</span><input class="flex-1 bg-surface-container-highest border border-white/5 rounded-lg px-3 py-1.5 text-sm outline-none font-label" value="149"/><span class="text-xs text-slate-400">/month</span></div></div>
+        <div class="p-3 bg-surface-container-high rounded-xl"><div class="flex justify-between mb-1"><p class="text-sm font-semibold">Enterprise</p><span class="text-xs text-green-400">Active</span></div><div class="flex items-center gap-2"><span class="text-xs text-slate-400">$</span><input class="flex-1 bg-surface-container-highest border border-white/5 rounded-lg px-3 py-1.5 text-sm outline-none font-label" value="499"/><span class="text-xs text-slate-400">/month</span></div></div>
+      </div>
+      <button onclick="om('modalPricingEditor')" class="w-full mt-3 py-2.5 bg-[#00E5FF] text-[#001f24] font-bold rounded-xl text-sm font-label">Save Pricing Changes</button>
+    </div>
+    <!-- Webhooks -->
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Integrations & Webhooks</h3>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between p-2.5 bg-surface-container-high rounded-xl"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span><p class="text-xs">Stripe Payments</p></div><span class="text-[9px] text-green-400">Connected</span></div>
+        <div class="flex items-center justify-between p-2.5 bg-surface-container-high rounded-xl"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span><p class="text-xs">Resend Email</p></div><span class="text-[9px] text-green-400">Connected</span></div>
+        <div class="flex items-center justify-between p-2.5 bg-surface-container-high rounded-xl"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span><p class="text-xs">LinkedIn OAuth</p></div><span class="text-[9px] text-green-400">Connected</span></div>
+        <div class="flex items-center justify-between p-2.5 bg-surface-container-high rounded-xl"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-yellow-400"></span><p class="text-xs">Workday HRIS</p></div><button onclick="toast('Configuring Workday...')" class="text-[9px] text-[#00E5FF] font-label">Configure</button></div>
+      </div>
+    </div>
+    <!-- Audit log -->
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5">
+      <h3 class="font-semibold font-headline mb-4">Audit Log</h3>
+      <div class="space-y-2 text-[10px]">
+        <div class="flex items-start gap-2 p-2 bg-surface-container-high rounded-lg"><span class="w-1.5 h-1.5 rounded-full bg-[#00E5FF] mt-1 flex-shrink-0"></span><p class="text-slate-400"><span class="text-on-surface">Ryan Kim</span> updated pricing — $499 Enterprise · 2h ago</p></div>
+        <div class="flex items-start gap-2 p-2 bg-surface-container-high rounded-lg"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 mt-1 flex-shrink-0"></span><p class="text-slate-400"><span class="text-on-surface">System</span> Index rebuild started · 4h ago</p></div>
+        <div class="flex items-start gap-2 p-2 bg-surface-container-high rounded-lg"><span class="w-1.5 h-1.5 rounded-full bg-secondary mt-1 flex-shrink-0"></span><p class="text-slate-400"><span class="text-on-surface">Ryan Kim</span> deployed Oracle v4.2 · 2d ago</p></div>
+        <div class="flex items-start gap-2 p-2 bg-surface-container-high rounded-lg"><span class="w-1.5 h-1.5 rounded-full bg-red-400 mt-1 flex-shrink-0"></span><p class="text-slate-400"><span class="text-on-surface">Ryan Kim</span> suspended user: fraud@example.net · 2d ago</p></div>
+      </div>
+      <button onclick="toast('Exporting full audit log...')" class="w-full mt-3 py-2 text-xs bg-surface-container-high rounded-xl font-label">Export Full Audit Log</button>
+    </div>
+  </div>
+</div>
+
+<!-- INVESTOR VIEW -->
+<div id="page-investor" class="page p-8">
+  <div class="flex justify-between mb-6"><div><h2 class="text-2xl font-bold font-headline">Investor Dashboard</h2><p class="text-slate-400 text-sm mt-1">Board-ready metrics · Last updated: Mar 24, 2026</p></div><button onclick="om('modalGenerateReport')" class="px-4 py-2 bg-[#00E5FF] text-[#001f24] font-bold rounded-xl text-sm font-label flex items-center gap-2"><span class="material-symbols-outlined text-sm">download</span>Export Board Deck</button></div>
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5"><p class="text-[9px] text-slate-400 font-label uppercase mb-1">ARR</p><p class="text-2xl font-bold font-headline text-[#00E5FF]">$50.4M</p><p class="text-xs text-green-400">↑ 34% YoY</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5"><p class="text-[9px] text-slate-400 font-label uppercase mb-1">Total Users</p><p class="text-2xl font-bold font-headline">142.8k</p><p class="text-xs text-green-400">↑ 18% MoM</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5"><p class="text-[9px] text-slate-400 font-label uppercase mb-1">NPS Score</p><p class="text-2xl font-bold font-headline text-green-400">72</p><p class="text-xs text-green-400">↑ 8 pts this quarter</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-5"><p class="text-[9px] text-slate-400 font-label uppercase mb-1">Runway</p><p class="text-2xl font-bold font-headline text-secondary">28 mo</p><p class="text-xs text-slate-400">At current burn</p></div>
+  </div>
+  <div class="grid grid-cols-3 gap-4 mb-5">
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-4"><p class="text-[9px] text-slate-400 font-label uppercase mb-1">Gross Margin</p><p class="text-xl font-bold font-headline text-green-400">74%</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-4"><p class="text-[9px] text-slate-400 font-label uppercase mb-1">CAC</p><p class="text-xl font-bold font-headline">$82</p></div>
+    <div class="bg-surface-container border border-white/5 rounded-2xl p-4"><p class="text-[9px] text-slate-400 font-label uppercase mb-1">LTV:CAC</p><p class="text-xl font-bold font-headline text-[#00E5FF]">18:1</p></div>
+  </div>
+  <div class="bg-surface-container border border-[#7000ff]/20 rounded-2xl p-5">
+    <h3 class="font-semibold font-headline mb-4">Series B Readiness</h3>
+    <div class="space-y-2">
+      <div><div class="flex justify-between text-xs mb-1"><span>ARR Target ($60M)</span><span class="text-[#00E5FF]">84%</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-[#00E5FF] rounded-full" style="width:84%"></div></div></div>
+      <div><div class="flex justify-between text-xs mb-1"><span>User Growth Target (200k)</span><span class="text-secondary">71%</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-secondary rounded-full" style="width:71%"></div></div></div>
+      <div><div class="flex justify-between text-xs mb-1"><span>Gross Margin Target (75%)</span><span class="text-yellow-400">99%</span></div><div class="h-2 bg-surface-container-high rounded-full"><div class="h-full bg-yellow-400 rounded-full" style="width:99%"></div></div></div>
+    </div>
+    <p class="text-xs text-slate-400 mt-3">Oracle predicts Series B readiness in <span class="text-green-400 font-bold">~4 months</span> at current trajectory.</p>
+  </div>
+</div>
+
+</main>
+
+<!-- ═══ MODALS ═══ -->
+<div id="modalDeployAgent" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalDeployAgent')">
+  <div class="bg-surface-container border border-secondary/20 rounded-3xl w-full max-w-lg" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">smart_toy</span><h3 class="text-lg font-bold font-headline">Deploy AI Agent</h3></div><button onclick="cm('modalDeployAgent')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Agent Type</label><div class="grid grid-cols-2 gap-2">
+        <button onclick="selectAgentType(this,'outreach')" class="p-3 bg-[#00E5FF]/10 border border-[#00E5FF]/30 rounded-xl text-xs text-left font-label"><span class="material-symbols-outlined text-[#00E5FF] text-sm block mb-1">mail</span>Candidate Outreach</button>
+        <button onclick="selectAgentType(this,'match')" class="p-3 bg-surface-container-high rounded-xl text-xs text-left font-label"><span class="material-symbols-outlined text-secondary text-sm block mb-1">psychology</span>Re-Matching</button>
+        <button onclick="selectAgentType(this,'retention')" class="p-3 bg-surface-container-high rounded-xl text-xs text-left font-label"><span class="material-symbols-outlined text-green-400 text-sm block mb-1">trending_up</span>Retention Campaign</button>
+        <button onclick="selectAgentType(this,'report')" class="p-3 bg-surface-container-high rounded-xl text-xs text-left font-label"><span class="material-symbols-outlined text-yellow-400 text-sm block mb-1">analytics</span>Weekly Reports</button>
+      </div></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Target Segment</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>All Users</option><option>Inactive 7+ days</option><option>High-match unclaimed</option><option>Enterprise accounts</option></select></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Schedule</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>Run now</option><option>Tonight 2AM</option><option>Daily at 9AM</option><option>Weekly Monday</option></select></div>
+      <button onclick="toast('AI Agent deployed successfully!'); cm('modalDeployAgent')" class="w-full py-3 bg-gradient-to-r from-secondary to-[#7000ff] text-white font-bold rounded-xl text-sm font-label">Deploy Agent</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalOracleUpdate" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalOracleUpdate')">
+  <div class="bg-surface-container border border-green-500/20 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Deploy Oracle v4.3</h3><button onclick="cm('modalOracleUpdate')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="p-4 bg-green-500/10 border border-green-500/20 rounded-2xl space-y-2">
+        <p class="text-xs font-semibold text-green-400">v4.3 Improvements</p>
+        <p class="text-xs text-slate-300">• Match accuracy: 98.2% → 99.4% (+1.2%)</p>
+        <p class="text-xs text-slate-300">• Bias score: 0.02% → 0.01% (−50%)</p>
+        <p class="text-xs text-slate-300">• Response latency: 210ms → 180ms (−14%)</p>
+      </div>
+      <div class="p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl"><p class="text-xs text-yellow-400">⚠ Rolling deploy — 10% traffic initially, full rollout in 2hrs if stable</p></div>
+      <div class="flex gap-3">
+        <button onclick="cm('modalOracleUpdate')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Cancel</button>
+        <button onclick="toast('Oracle v4.3 deploying — 10% traffic...'); cm('modalOracleUpdate')" class="flex-1 py-2.5 bg-green-500 text-white font-bold rounded-xl text-sm font-label">Deploy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modalPartnerVet" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalPartnerVet')">
+  <div class="bg-surface-container border border-yellow-500/20 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Partner Vetting — LeadForce Academy</h3><button onclick="cm('modalPartnerVet')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Company</p><p class="text-sm font-semibold">LeadForce Academy</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Courses</p><p class="text-sm font-semibold">18 courses</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Category</p><p class="text-sm font-semibold">Leadership</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Revenue Share</p><p class="text-sm font-semibold">30% to partner</p></div>
+      </div>
+      <div><h4 class="text-xs font-semibold font-headline text-slate-400 uppercase mb-2">Compliance Checklist</h4>
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 p-2.5 bg-surface-container-high rounded-xl"><button onclick="toggleCheck(this)" class="w-5 h-5 rounded-md bg-green-500/20 border border-green-500/40 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-green-400 text-xs">check</span></button><span class="text-xs">Business registration verified</span></div>
+          <div class="flex items-center gap-2 p-2.5 bg-surface-container-high rounded-xl"><button onclick="toggleCheck(this)" class="w-5 h-5 rounded-md bg-green-500/20 border border-green-500/40 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-green-400 text-xs">check</span></button><span class="text-xs">Content quality reviewed</span></div>
+          <div class="flex items-center gap-2 p-2.5 bg-surface-container-high rounded-xl"><button onclick="toggleCheck(this)" class="w-5 h-5 rounded-md border border-white/20 flex items-center justify-center flex-shrink-0"></button><span class="text-xs text-slate-400">Insurance certificate uploaded</span></div>
+          <div class="flex items-center gap-2 p-2.5 bg-surface-container-high rounded-xl"><button onclick="toggleCheck(this)" class="w-5 h-5 rounded-md border border-white/20 flex items-center justify-center flex-shrink-0"></button><span class="text-xs text-slate-400">Data processing agreement signed</span></div>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="toast('Partner rejected + notified'); cm('modalPartnerVet')" class="flex-1 py-2.5 bg-red-500/10 text-red-400 rounded-xl text-sm font-label">Reject</button>
+        <button onclick="toast('Requesting missing docs from partner'); cm('modalPartnerVet')" class="flex-1 py-2.5 bg-yellow-500/10 text-yellow-400 rounded-xl text-sm font-label">Request Docs</button>
+        <button onclick="toast('Partner approved!'); cm('modalPartnerVet')" class="flex-1 py-2.5 bg-green-500 text-white font-bold rounded-xl text-sm font-label">Approve</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modalGenerateReport" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalGenerateReport')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Export Report</h3><button onclick="cm('modalGenerateReport')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-3">
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Report Type</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>Investor Board Deck</option><option>Revenue Report</option><option>User Analytics</option><option>Oracle AI Performance</option><option>Full Platform Export</option></select></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Date Range</label><div class="grid grid-cols-2 gap-2"><input type="date" class="bg-surface-container-high border border-white/5 rounded-xl px-3 py-2 text-sm outline-none font-label"/><input type="date" class="bg-surface-container-high border border-white/5 rounded-xl px-3 py-2 text-sm outline-none font-label"/></div></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Format</label><div class="flex gap-2"><button onclick="selFmt(this,'pdf')" class="flex-1 py-2 text-xs bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30 rounded-xl font-label">PDF</button><button onclick="selFmt(this,'xlsx')" class="flex-1 py-2 text-xs bg-surface-container-high rounded-xl text-slate-300 font-label">Excel</button><button onclick="selFmt(this,'csv')" class="flex-1 py-2 text-xs bg-surface-container-high rounded-xl text-slate-300 font-label">CSV</button></div></div>
+      <button onclick="toast('Generating report... will email when ready'); cm('modalGenerateReport')" class="w-full py-3 bg-gradient-to-r from-[#00E5FF] to-[#00b2cc] text-[#001f24] font-bold rounded-xl text-sm font-label">Generate & Download</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalFeatureFlags" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalFeatureFlags')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-lg max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">All Feature Flags</h3><button onclick="cm('modalFeatureFlags')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-2">
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">Oracle Bias Auto-Correction</p><p class="text-[9px] text-slate-400">100% rollout</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-[#00E5FF] rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5"></div></button></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">Video Interviews (Beta)</p><p class="text-[9px] text-slate-400">5% rollout · A/B test</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-surface-container-highest rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white/30 rounded-full absolute left-0.5 top-0.5"></div></button></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">Referral Program</p><p class="text-[9px] text-slate-400">100% rollout</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-[#00E5FF] rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5"></div></button></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">AI Resume Rewrite</p><p class="text-[9px] text-slate-400">100% rollout</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-[#00E5FF] rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5"></div></button></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><div><p class="text-sm">Mentor Marketplace</p><p class="text-[9px] text-slate-400">100% rollout</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-[#00E5FF] rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5"></div></button></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl border border-red-500/20"><div><p class="text-sm">Maintenance Mode</p><p class="text-[9px] text-red-400">⚠ Locks all users out</p></div><button onclick="toggleSw(this)" class="w-10 h-5 bg-surface-container-highest rounded-full relative flex-shrink-0"><div class="w-4 h-4 bg-white/30 rounded-full absolute left-0.5 top-0.5"></div></button></div>
+      <button onclick="toast('All flag changes saved!'); cm('modalFeatureFlags')" class="w-full mt-3 py-3 bg-[#00E5FF] text-[#001f24] font-bold rounded-xl text-sm font-label">Save All Changes</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalPromptEditor" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalPromptEditor')">
+  <div class="bg-surface-container border border-secondary/20 rounded-3xl w-full max-w-2xl" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">edit_note</span><h3 class="text-lg font-bold font-headline">Oracle Prompt Editor</h3></div><button onclick="cm('modalPromptEditor')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Prompt Type</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>Candidate Matching System Prompt</option><option>Career Guidance Prompt</option><option>Interview Prep Prompt</option><option>Bias Detection Prompt</option></select></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Current Prompt (v4.2)</label><textarea class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-3 text-xs outline-none resize-none h-32 font-body focus:border-[#00E5FF]/40">You are Oracle, OpenHire's AI matching engine. Your role is to evaluate candidate-job fit across 11 dimensions including skills alignment, culture fit, career trajectory, salary match, location preferences, and growth potential. Always maintain strict bias-neutrality across gender, age, race, and education level. Return a match score from 0-100 with detailed reasoning for each dimension...</textarea></div>
+      <div class="p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl"><p class="text-xs text-yellow-400">⚠ Changes to system prompts affect all Oracle AI outputs. Test in staging before deploying to production.</p></div>
+      <div class="flex gap-3">
+        <button onclick="toast('Testing in staging environment...'); cm('modalPromptEditor')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Test in Staging</button>
+        <button onclick="toast('Prompt updated in production!'); cm('modalPromptEditor')" class="flex-1 py-2.5 bg-secondary text-[#001f24] font-bold rounded-xl text-sm font-label">Deploy to Production</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modalUserDetail" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalUserDetail')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">User Details</h3><button onclick="cm('modalUserDetail')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="flex items-center gap-4"><div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#00E5FF] to-blue-600 flex items-center justify-center text-white font-bold text-xl">A</div><div><h4 class="font-bold font-headline">Alex Johnson</h4><p class="text-slate-400 text-sm">alex@email.com · ID: USR-00124</p></div></div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Role</p><p class="text-sm font-semibold text-[#00E5FF]">Job Seeker</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Tier</p><p class="text-sm font-semibold">Professional</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Status</p><p class="text-sm font-semibold text-green-400">Active</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Joined</p><p class="text-sm font-semibold">Jan 5, 2026</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">LTV</p><p class="text-sm font-semibold text-green-400">$1,788</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Sessions</p><p class="text-sm font-semibold">142</p></div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="toast('Upgrading user to Enterprise'); cm('modalUserDetail')" class="flex-1 py-2.5 bg-[#00E5FF]/10 text-[#00E5FF] rounded-xl text-sm font-label">Upgrade Tier</button>
+        <button onclick="toast('Impersonating user in staging...'); cm('modalUserDetail')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Impersonate (Dev)</button>
+        <button onclick="om('modalSuspendUser'); cm('modalUserDetail')" class="py-2.5 px-3 bg-red-500/10 text-red-400 rounded-xl text-sm font-label">Suspend</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modalSuspendUser" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalSuspendUser')">
+  <div class="bg-surface-container border border-red-500/20 rounded-3xl w-full max-w-sm p-6 text-center" onclick="event.stopPropagation()">
+    <span class="material-symbols-outlined text-4xl text-red-400 block mb-3">block</span>
+    <h3 class="font-bold font-headline mb-2">Suspend User?</h3>
+    <p class="text-xs text-slate-400 mb-4">Alex Johnson will be immediately locked out. All active sessions will be terminated.</p>
+    <div><label class="text-xs text-slate-400 font-label block mb-2">Reason</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label mb-4"><option>Policy violation</option><option>Fraud suspicion</option><option>Payment failure</option><option>Admin request</option></select></div>
+    <div class="flex gap-3"><button onclick="cm('modalSuspendUser')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Cancel</button><button onclick="toast('User suspended + notified'); cm('modalSuspendUser')" class="flex-1 py-2.5 bg-red-500 text-white font-bold rounded-xl text-sm font-label">Suspend</button></div>
+  </div>
+</div>
+
+<div id="modalSystemStatus" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalSystemStatus')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-lg" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">System Status</h3><button onclick="cm('modalSystemStatus')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-2">
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><span class="text-sm">API Gateway</span><span class="text-xs text-green-400">Operational · 99.98%</span></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><span class="text-sm">Oracle AI Engine</span><span class="text-xs text-green-400">Operational · 100%</span></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><span class="text-sm">PostgreSQL Database</span><span class="text-xs text-green-400">Operational · 99.99%</span></div>
+      <div class="flex items-center justify-between p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl"><span class="text-sm">Search Index (Elasticsearch)</span><span class="text-xs text-yellow-400">Degraded · Rebuilding</span></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><span class="text-sm">CDN (Cloudflare)</span><span class="text-xs text-green-400">Operational · 100%</span></div>
+      <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl"><span class="text-sm">Stripe Webhooks</span><span class="text-xs text-green-400">Operational · 99.97%</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="modalNotifications" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalNotifications')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-sm max-h-[80vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="p-5 border-b border-white/5 flex justify-between"><h3 class="font-bold font-headline">Admin Notifications</h3><button onclick="cm('modalNotifications')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-4 space-y-2">
+      <div class="flex gap-3 p-3 bg-red-500/5 border border-red-500/10 rounded-xl"><span class="material-symbols-outlined text-red-400 text-sm mt-0.5">warning</span><div><p class="text-xs font-semibold">Partner vetting overdue: 2 partners</p><p class="text-[9px] text-slate-400">7+ days pending</p></div></div>
+      <div class="flex gap-3 p-3 bg-green-500/5 border border-green-500/10 rounded-xl"><span class="material-symbols-outlined text-green-400 text-sm mt-0.5">payments</span><div><p class="text-xs font-semibold">MRR milestone: $4.2M reached</p><p class="text-[9px] text-slate-400">2 hours ago</p></div></div>
+      <div class="flex gap-3 p-3 bg-secondary/5 border border-secondary/10 rounded-xl"><span class="material-symbols-outlined text-secondary text-sm mt-0.5">psychology</span><div><p class="text-xs font-semibold">Oracle v4.3 ready for deployment</p><p class="text-[9px] text-slate-400">Staging validation complete</p></div></div>
+      <div class="flex gap-3 p-3 bg-[#00E5FF]/5 border border-[#00E5FF]/10 rounded-xl"><span class="material-symbols-outlined text-[#00E5FF] text-sm mt-0.5">people</span><div><p class="text-xs font-semibold">142,812 users — new milestone!</p><p class="text-[9px] text-slate-400">All-time high</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="modalAlertDetail" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalAlertDetail')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Alert Details</h3><button onclick="cm('modalAlertDetail')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl"><p class="text-sm font-semibold text-red-400 mb-2">Partner Vetting Required</p><p class="text-xs text-slate-300">LeadForce Academy and DesignOps Pro have been pending compliance review for 7+ days. Estimated lost revenue: $42k/month.</p></div>
+      <div class="flex gap-3"><button onclick="om('modalPartnerVet'); cm('modalAlertDetail')" class="flex-1 py-2.5 bg-red-500/20 text-red-400 font-bold rounded-xl text-sm font-label">Review Now</button><button onclick="toast('Alert dismissed'); cm('modalAlertDetail')" class="px-4 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Dismiss</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="modalBiasReport" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalBiasReport')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-lg" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Full Bias Report</h3><button onclick="cm('modalBiasReport')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="p-4 bg-green-500/10 border border-green-500/20 rounded-2xl"><p class="text-sm font-semibold text-green-400 mb-1">Overall Bias Score: 0.02% — Excellent</p><p class="text-xs text-slate-300">OpenHire's Oracle AI maintains industry-leading fairness standards. No protected class shows more than 0.1% variance in match quality.</p></div>
+      <div class="space-y-2">
+        <div class="flex justify-between p-2.5 bg-surface-container-high rounded-xl text-xs"><span>Matches for Women vs Men</span><span class="text-green-400">0.01% variance ✓</span></div>
+        <div class="flex justify-between p-2.5 bg-surface-container-high rounded-xl text-xs"><span>Matches by Race/Ethnicity</span><span class="text-green-400">0.02% variance ✓</span></div>
+        <div class="flex justify-between p-2.5 bg-surface-container-high rounded-xl text-xs"><span>Matches by Age Group</span><span class="text-yellow-400">0.08% variance — Monitor</span></div>
+        <div class="flex justify-between p-2.5 bg-surface-container-high rounded-xl text-xs"><span>Matches by Education</span><span class="text-green-400">0.03% variance ✓</span></div>
+      </div>
+      <button onclick="toast('Exporting full bias report PDF...'); cm('modalBiasReport')" class="w-full py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Download Full Report</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalPricingEditor" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalPricingEditor')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-sm p-6" onclick="event.stopPropagation()">
+    <div class="flex justify-between mb-5"><h3 class="font-bold font-headline">Confirm Pricing Update</h3><button onclick="cm('modalPricingEditor')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-2xl mb-4"><p class="text-xs text-yellow-400">⚠ This will update pricing for all new subscribers immediately. Existing subscribers keep their current rates until renewal.</p></div>
+    <div class="flex gap-3"><button onclick="cm('modalPricingEditor')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Cancel</button><button onclick="toast('Pricing updated!'); cm('modalPricingEditor')" class="flex-1 py-2.5 bg-[#00E5FF] text-[#001f24] font-bold rounded-xl text-sm font-label">Confirm</button></div>
+  </div>
+</div>
+
+<div id="modalInviteUser" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalInviteUser')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Invite User</h3><button onclick="cm('modalInviteUser')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Email</label><input class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label" placeholder="user@email.com"/></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Role</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>Job Seeker</option><option>Recruiter</option><option>Mentor</option><option>Admin</option></select></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Tier</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>Starter</option><option>Professional</option><option>Enterprise</option></select></div>
+      <button onclick="toast('Invitation sent!'); cm('modalInviteUser')" class="w-full py-3 bg-gradient-to-r from-[#00E5FF] to-[#00b2cc] text-[#001f24] font-bold rounded-xl text-sm font-label">Send Invitation</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalLogout" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalLogout')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-xs p-6 text-center" onclick="event.stopPropagation()">
+    <span class="material-symbols-outlined text-4xl text-slate-400 mb-3 block">logout</span>
+    <h3 class="font-bold font-headline mb-2">Sign out of Admin?</h3>
+    <p class="text-xs text-slate-400 mb-5">Your admin session will be terminated.</p>
+    <div class="flex gap-3"><button onclick="cm('modalLogout')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Cancel</button><button onclick="toast('Admin session ended'); cm('modalLogout')" class="flex-1 py-2.5 bg-red-500 text-white font-bold rounded-xl text-sm font-label">Sign Out</button></div>
+  </div>
+</div>
+
+<div id="modalAdminHelp" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalAdminHelp')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-sm" onclick="event.stopPropagation()">
+    <div class="p-5 border-b border-white/5 flex justify-between"><h3 class="font-bold font-headline">Admin Help</h3><button onclick="cm('modalAdminHelp')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-4 space-y-2">
+      <button onclick="toast('Opening admin docs...')" class="w-full flex items-center gap-3 p-3 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-[#00E5FF] text-sm">menu_book</span>Admin Documentation</button>
+      <button onclick="toast('Opening audit log...')" class="w-full flex items-center gap-3 p-3 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-secondary text-sm">history</span>View Audit Log</button>
+      <button onclick="toast('Contacting engineering...')" class="w-full flex items-center gap-3 p-3 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-green-400 text-sm">engineering</span>Escalate to Engineering</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toastBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] toast-a" style="display:none">
+  <div class="bg-surface-container-highest border border-white/10 rounded-full px-5 py-3 text-sm font-label shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#00E5FF]"></span>
+    <span id="toastText">Done</span>
+  </div>
+</div>
+
+<script>
+function show(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('nav-active'));
+  const pg=document.getElementById('page-'+page);if(pg)pg.classList.add('active');
+  const nb=document.querySelector(`[data-p="${page}"]`);if(nb)nb.classList.add('nav-active');
+  window.scrollTo(0,0);
+}
+function om(id){const m=document.getElementById(id);if(m)m.classList.add('open');}
+function cm(id){const m=document.getElementById(id);if(m)m.classList.remove('open');}
+function cmBg(e,id){if(e.target===document.getElementById(id))cm(id);}
+let tt;
+function toast(msg){
+  const el=document.getElementById('toastBar');
+  document.getElementById('toastText').textContent=msg;
+  el.style.display='flex';clearTimeout(tt);
+  tt=setTimeout(()=>{el.style.display='none';},3000);
+}
+function toggleSw(btn){
+  const on=btn.classList.toggle('bg-[#00E5FF]');
+  btn.classList.toggle('bg-surface-container-highest',!on);
+  const k=btn.querySelector('div');
+  if(k){k.classList.toggle('right-0.5',on);k.classList.toggle('left-0.5',!on);k.classList.toggle('bg-white',on);k.classList.toggle('bg-white/30',!on);}
+}
+function setChartRange(btn,range){btn.parentElement.querySelectorAll('button').forEach(b=>{b.className='text-xs bg-surface-container-high text-slate-400 px-3 py-1 rounded-full font-label';});btn.className='text-xs bg-[#00E5FF]/10 text-[#00E5FF] px-3 py-1 rounded-full font-label';}
+function selectAgentType(btn,type){btn.parentElement.querySelectorAll('button').forEach(b=>{b.className='p-3 bg-surface-container-high rounded-xl text-xs text-left font-label';});btn.className='p-3 bg-[#00E5FF]/10 border border-[#00E5FF]/30 rounded-xl text-xs text-left font-label';}
+function selFmt(btn,fmt){btn.parentElement.querySelectorAll('button').forEach(b=>{b.className='flex-1 py-2 text-xs bg-surface-container-high rounded-xl text-slate-300 font-label';});btn.className='flex-1 py-2 text-xs bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30 rounded-xl font-label';}
+function toggleCheck(btn){const checked=btn.classList.toggle('bg-green-500/20');btn.classList.toggle('border-green-500/40',checked);btn.classList.toggle('border-white/20',!checked);btn.innerHTML=checked?'<span class="material-symbols-outlined text-green-400 text-xs">check</span>':'';}
+</script>
+</body>
+</html>

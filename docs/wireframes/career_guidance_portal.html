@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OpenHire | Career Guidance Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-fixed-dim":"#00daf3","outline":"#849396","surface-container-highest":"#31353c","secondary-container":"#7000ff","surface-container-lowest":"#0a0e14","secondary-fixed-dim":"#d1bcff","secondary":"#d1bcff","background":"#10141a","surface-dim":"#10141a","surface-container-high":"#262a31","primary":"#c3f5ff","outline-variant":"#3b494c","on-background":"#dfe2eb","tertiary-container":"#ffbceb","tertiary":"#ffe6f4","on-surface":"#dfe2eb","on-primary-fixed":"#001f24","surface":"#10141a","primary-fixed":"#9cf0ff","surface-container-low":"#181c22","on-primary":"#00363d","surface-tint":"#00daf3","primary-container":"#00e5ff","surface-container":"#1c2026"},fontFamily:{"headline":["Space Grotesk"],"body":["Inter"],"label":["Manrope"]}}}}
+</script>
+<style>
+*{box-sizing:border-box;}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-family:'Material Symbols Outlined';}
+.page{display:none;}.page.active{display:block;}
+.modal{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);}.modal.open{display:flex;}
+.sidebar-link{display:flex;align-items:center;color:#94a3b8;padding:12px 24px;transition:all 0.2s;font-family:'Space Grotesk',sans-serif;cursor:pointer;border-right:4px solid transparent;}
+.sidebar-link:hover{color:white;background:rgba(255,255,255,0.05);}
+.sidebar-link.active{color:#00e5ff;background:rgba(0,229,255,0.1);border-right-color:#00e5ff;box-shadow:0 0 15px rgba(0,229,255,0.15);}
+.btn-primary{background:linear-gradient(135deg,#00e5ff,#00daf3);color:#001f24;font-weight:700;border-radius:12px;padding:10px 20px;cursor:pointer;font-family:'Space Grotesk';border:none;transition:all 0.2s;}
+.btn-primary:hover{opacity:0.9;}.btn-primary:active{transform:scale(0.97);}
+.btn-secondary{background:linear-gradient(135deg,#7000ff,#d1bcff20);color:#d1bcff;font-weight:700;border-radius:12px;padding:10px 20px;cursor:pointer;font-family:'Space Grotesk';border:1px solid rgba(209,188,255,0.3);transition:all 0.2s;}
+.btn-secondary:hover{background:linear-gradient(135deg,#7000ff80,#d1bcff30);}
+.btn-ghost{background:transparent;border:1px solid rgba(59,73,76,0.5);color:#dfe2eb;border-radius:10px;padding:8px 16px;cursor:pointer;font-size:13px;transition:all 0.2s;}
+.btn-ghost:hover{border-color:rgba(0,229,255,0.4);color:#00e5ff;}
+.input-field{background:#0a0e14;border:1px solid rgba(59,73,76,0.3);border-radius:8px;padding:10px 14px;color:#dfe2eb;font-size:14px;width:100%;outline:none;font-family:'Inter';transition:border-color 0.2s;}
+.input-field:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,0.1);}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;}
+.chip-cyan{background:rgba(0,229,255,0.1);color:#00e5ff;border:1px solid rgba(0,229,255,0.25);}
+.chip-purple{background:rgba(112,0,255,0.15);color:#d1bcff;border:1px solid rgba(209,188,255,0.25);}
+.chip-green{background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3);}
+.chip-yellow{background:rgba(245,158,11,0.15);color:#fcd34d;border:1px solid rgba(245,158,11,0.3);}
+.chip-red{background:rgba(239,68,68,0.12);color:#fca5a5;border:1px solid rgba(239,68,68,0.25);}
+.chip-neutral{background:#1c2026;color:#94a3b8;border:1px solid rgba(59,73,76,0.4);}
+.tag{display:inline-block;padding:2px 8px;background:#262a31;border-radius:4px;font-size:9px;font-weight:700;color:#cbd5e1;text-transform:uppercase;letter-spacing:0.05em;}
+.toast{position:fixed;top:24px;right:24px;background:#1c2026;border:1px solid rgba(0,229,255,0.3);border-radius:12px;padding:14px 18px;z-index:999;font-size:13px;color:#dfe2eb;display:none;max-width:300px;box-shadow:0 20px 60px rgba(0,0,0,0.6);}
+.toast.show{display:block;animation:slideIn 0.3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+.card-hover{transition:all 0.2s;cursor:pointer;}.card-hover:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.4);}
+.progress-bar{height:5px;background:#262a31;border-radius:3px;overflow:hidden;}
+.star{color:#f59e0b;font-size:13px;}
+::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-track{background:#10141a;}::-webkit-scrollbar-thumb{background:#3b494c;border-radius:2px;}
+.role-tab{padding:8px 18px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;font-family:'Space Grotesk';border:1px solid transparent;transition:all 0.2s;color:#94a3b8;}
+.role-tab.active{background:rgba(0,229,255,0.12);color:#00e5ff;border-color:rgba(0,229,255,0.3);}
+.role-tab:hover:not(.active){color:white;background:rgba(255,255,255,0.05);}
+.mentor-card{transition:all 0.2s;cursor:pointer;}.mentor-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(112,0,255,0.15);}
+.course-card{transition:all 0.2s;cursor:pointer;}.course-card:hover{transform:translateY(-3px);}
+.mentee-row:hover{background:rgba(255,255,255,0.03);}
+.challenge-card{border-left:3px solid;}
+.glow-purple{box-shadow:0 0 30px rgba(112,0,255,0.25);}
+.glow-cyan{box-shadow:0 0 30px rgba(0,229,255,0.25);}
+.ambient-top{position:fixed;top:-15%;left:15%;width:600px;height:600px;background:rgba(0,229,255,0.03);filter:blur(140px);border-radius:50%;pointer-events:none;z-index:0;}
+.ambient-bottom{position:fixed;bottom:-15%;right:-5%;width:700px;height:700px;background:rgba(112,0,255,0.04);filter:blur(140px);border-radius:50%;pointer-events:none;z-index:0;}
+.xp-bar{height:6px;background:#262a31;border-radius:3px;overflow:hidden;}
+.xp-fill{height:100%;background:linear-gradient(90deg,#7000ff,#d1bcff);border-radius:3px;}
+</style>
+</head>
+<body class="bg-background text-on-background font-body overflow-x-hidden">
+<div class="ambient-top"></div>
+<div class="ambient-bottom"></div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span id="toast-msg">Done</span></div></div>
+
+<!-- ROLE SWITCHER BAR (top) -->
+<div class="fixed top-0 left-0 right-0 z-[100] bg-surface-container-lowest/90 backdrop-blur-xl border-b border-white/10 flex items-center justify-between px-6 h-12">
+  <div class="flex items-center gap-2">
+    <span class="text-sm font-headline font-bold" style="background:linear-gradient(135deg,#00E5FF,#00b2cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">OpenHire</span>
+    <span class="text-slate-600 mx-1">|</span>
+    <span class="text-xs text-slate-400">Career Guidance Portal</span>
+  </div>
+  <div class="flex items-center gap-2 bg-surface-container rounded-lg p-1">
+    <div class="role-tab active" id="role-seeker" onclick="switchRole('seeker')">
+      <span class="material-symbols-outlined text-sm align-middle mr-1">person</span>Learner View
+    </div>
+    <div class="role-tab" id="role-mentor" onclick="switchRole('mentor')">
+      <span class="material-symbols-outlined text-sm align-middle mr-1">school</span>Mentor View
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <button onclick="showToast('🔔 2 new notifications')" class="text-slate-400 hover:text-primary-container relative"><span class="material-symbols-outlined">notifications</span><span class="absolute top-0 right-0 w-1.5 h-1.5 bg-red-500 rounded-full"></span></button>
+    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-primary-container/30 to-secondary/30 flex items-center justify-center text-xs font-bold text-primary-container cursor-pointer" onclick="navigate('seeker-profile',null)">AC</div>
+  </div>
+</div>
+
+<!-- SEEKER SIDEBAR -->
+<aside id="sidebar-seeker" class="h-screen w-60 fixed left-0 top-12 border-r border-white/10 bg-surface-container/80 backdrop-blur-xl flex flex-col py-6 z-50">
+  <div class="px-5 mb-6">
+    <p class="text-[10px] text-slate-500 uppercase tracking-[0.2em]">Learner Dashboard</p>
+    <p class="text-sm font-bold text-white mt-1">Alex Chen</p>
+    <div class="mt-2 flex items-center gap-2">
+      <div class="xp-bar flex-1"><div class="xp-fill" style="width:72%"></div></div>
+      <span class="text-[10px] text-secondary font-bold">Lv.7</span>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-0.5">
+    <a class="sidebar-link active" data-page="seeker-dashboard" onclick="navigate('seeker-dashboard',this)"><span class="material-symbols-outlined mr-3 text-base">dashboard</span><span class="text-sm">Dashboard</span></a>
+    <a class="sidebar-link" data-page="skillup" onclick="navigate('skillup',this)"><span class="material-symbols-outlined mr-3 text-base">school</span><span class="text-sm">SkillUp Courses</span></a>
+    <a class="sidebar-link" data-page="mentors" onclick="navigate('mentors',this)"><span class="material-symbols-outlined mr-3 text-base">supervisor_account</span><span class="text-sm">Find a Mentor</span></a>
+    <a class="sidebar-link" data-page="assessments" onclick="navigate('assessments',this)"><span class="material-symbols-outlined mr-3 text-base">fact_check</span><span class="text-sm">Assessments</span></a>
+    <a class="sidebar-link" data-page="certificates" onclick="navigate('certificates',this)"><span class="material-symbols-outlined mr-3 text-base">workspace_premium</span><span class="text-sm">Certificates</span></a>
+    <a class="sidebar-link" data-page="seeker-profile" onclick="navigate('seeker-profile',this)"><span class="material-symbols-outlined mr-3 text-base">person</span><span class="text-sm">My Profile</span></a>
+  </nav>
+  <div class="px-5 mt-auto space-y-3">
+    <div class="p-3 bg-secondary/10 rounded-xl border border-secondary/20">
+      <p class="text-[10px] text-secondary font-bold uppercase tracking-wider">Next Session</p>
+      <p class="text-xs text-white font-medium mt-1">Dr. Maya Roth</p>
+      <p class="text-[10px] text-slate-400">Tomorrow · 2:00 PM</p>
+      <button class="mt-2 w-full btn-ghost text-[11px] py-1.5" onclick="showSessionModal('Dr. Maya Roth','Career Strategy','Tomorrow','2:00 PM')">View Details</button>
+    </div>
+    <a class="sidebar-link text-xs py-2 px-0" onclick="showToast('Opening support...')"><span class="material-symbols-outlined text-sm mr-3">help</span>Support</a>
+    <a class="sidebar-link text-xs py-2 px-0" onclick="showLogoutModal()"><span class="material-symbols-outlined text-sm mr-3">logout</span>Logout</a>
+  </div>
+</aside>
+
+<!-- MENTOR SIDEBAR -->
+<aside id="sidebar-mentor" class="h-screen w-60 fixed left-0 top-12 border-r border-white/10 bg-surface-container/80 backdrop-blur-xl flex flex-col py-6 z-50" style="display:none;">
+  <div class="px-5 mb-6">
+    <p class="text-[10px] text-slate-500 uppercase tracking-[0.2em]">Mentor Console</p>
+    <p class="text-sm font-bold text-white mt-1">Dr. Maya Roth</p>
+    <div class="mt-1 flex items-center gap-1"><span class="star">★★★★★</span><span class="text-xs text-slate-400">(4.9 · 128 reviews)</span></div>
+  </div>
+  <nav class="flex-1 space-y-0.5">
+    <a class="sidebar-link active" data-page="mentor-dashboard" onclick="navigate('mentor-dashboard',this)"><span class="material-symbols-outlined mr-3 text-base">dashboard</span><span class="text-sm">Dashboard</span></a>
+    <a class="sidebar-link" data-page="mentees" onclick="navigate('mentees',this)"><span class="material-symbols-outlined mr-3 text-base">group</span><span class="text-sm">My Mentees</span></a>
+    <a class="sidebar-link" data-page="sessions" onclick="navigate('sessions',this)"><span class="material-symbols-outlined mr-3 text-base">calendar_today</span><span class="text-sm">Sessions</span></a>
+    <a class="sidebar-link" data-page="resources" onclick="navigate('resources',this)"><span class="material-symbols-outlined mr-3 text-base">folder_open</span><span class="text-sm">Resources</span></a>
+    <a class="sidebar-link" data-page="earnings" onclick="navigate('earnings',this)"><span class="material-symbols-outlined mr-3 text-base">payments</span><span class="text-sm">Earnings</span></a>
+    <a class="sidebar-link" data-page="mentor-profile" onclick="navigate('mentor-profile',this)"><span class="material-symbols-outlined mr-3 text-base">manage_accounts</span><span class="text-sm">My Profile</span></a>
+  </nav>
+  <div class="px-5 mt-auto space-y-2">
+    <a class="sidebar-link text-xs py-2 px-0" onclick="showToast('Opening support...')"><span class="material-symbols-outlined text-sm mr-3">help</span>Support</a>
+    <a class="sidebar-link text-xs py-2 px-0" onclick="showLogoutModal()"><span class="material-symbols-outlined text-sm mr-3">logout</span>Logout</a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="ml-60 min-h-screen relative z-10 pt-12">
+
+<!-- ═══════════════════ SEEKER: DASHBOARD ═══════════════════ -->
+<div id="page-seeker-dashboard" class="page active px-10 pt-8 pb-16">
+  <div class="mb-8 flex justify-between items-end">
+    <div>
+      <h2 class="text-4xl font-headline font-bold text-white tracking-tight">Your Growth <span class="text-primary-container">Journey</span></h2>
+      <p class="text-slate-400 font-label mt-2">Oracle AI has mapped your optimal path to <span class="text-primary-container font-semibold">Staff Designer</span>. 3 critical gaps remain.</p>
+    </div>
+    <div class="flex gap-4">
+      <div class="px-5 py-3 bg-surface-container rounded-2xl border border-secondary/20 text-center cursor-pointer" onclick="navigate('skillup',null)">
+        <p class="text-[10px] text-slate-500 uppercase tracking-widest">Learning Streak</p>
+        <p class="text-2xl font-headline font-bold text-orange-400">12🔥</p>
+      </div>
+      <div class="px-5 py-3 bg-surface-container rounded-2xl border border-white/5 text-center cursor-pointer" onclick="navigate('skillup',null)">
+        <p class="text-[10px] text-slate-500 uppercase tracking-widest">XP Total</p>
+        <p class="text-2xl font-headline font-bold text-secondary">4,850💎</p>
+      </div>
+      <div class="px-5 py-3 bg-surface-container rounded-2xl border border-primary-container/20 text-center cursor-pointer" onclick="navigate('assessments',null)">
+        <p class="text-[10px] text-slate-500 uppercase tracking-widest">Career Readiness</p>
+        <p class="text-2xl font-headline font-bold text-primary-container">72%</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 gap-6">
+    <!-- Active Learning Path -->
+    <section class="col-span-12 lg:col-span-8 bg-surface-container/40 rounded-3xl p-8 border border-white/5">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline text-xl font-semibold text-white">Active Learning Path</h3>
+        <div class="flex gap-2">
+          <span class="chip chip-cyan text-xs">Oracle-Generated</span>
+          <button class="btn-ghost text-xs" onclick="showCustomCurriculumModal()">Customize</button>
+        </div>
+      </div>
+      <!-- Path Steps -->
+      <div class="relative">
+        <div class="absolute left-5 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-container via-secondary to-surface-container-high"></div>
+        <div class="space-y-4 pl-14">
+          <!-- Done -->
+          <div class="relative card-hover bg-surface-container-lowest rounded-2xl p-5 border border-green-500/20" onclick="showToast('Module complete! +200 XP earned')">
+            <div class="absolute -left-9 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center"><span class="material-symbols-outlined text-white text-sm">check</span></div>
+            <div class="flex justify-between items-start">
+              <div><p class="text-sm font-bold text-white">Foundations of Tokenization</p><p class="text-xs text-slate-400 mt-0.5">Module 1 · Completed Oct 12 · 2h 30m</p></div>
+              <span class="chip chip-green text-[10px]">+200 XP</span>
+            </div>
+          </div>
+          <!-- Active -->
+          <div class="relative card-hover bg-primary-container/5 rounded-2xl p-5 border border-primary-container/25" onclick="showCourseModal('Component Lifecycle Management','Advanced System Architecture',65,'Module 2')">
+            <div class="absolute -left-9 w-8 h-8 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-fixed text-sm">play_arrow</span></div>
+            <div class="flex justify-between items-start mb-3">
+              <div><p class="text-sm font-bold text-white">Component Lifecycle Management</p><p class="text-xs text-primary-container mt-0.5">Module 2 · In Progress · 3 lessons left</p></div>
+              <span class="chip chip-cyan text-[10px]">Active</span>
+            </div>
+            <div class="progress-bar mb-2"><div style="width:65%;height:100%;background:linear-gradient(90deg,#00daf3,#00e5ff);border-radius:3px;"></div></div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-slate-400">65% complete</span>
+              <button class="btn-primary text-xs py-1.5 px-4" onclick="event.stopPropagation();showToast('Resuming course...')">Resume →</button>
+            </div>
+          </div>
+          <!-- Locked -->
+          <div class="relative opacity-50 bg-surface-container-lowest rounded-2xl p-5 border border-white/5">
+            <div class="absolute -left-9 w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-slate-500 text-sm">lock</span></div>
+            <div class="flex justify-between items-start">
+              <div><p class="text-sm font-medium text-slate-400">Scaling Design Systems Globally</p><p class="text-xs text-slate-600 mt-0.5">Module 3 · Unlocks at Level 8</p></div>
+              <span class="chip chip-neutral text-[10px]">Locked</span>
+            </div>
+          </div>
+          <div class="relative opacity-40 bg-surface-container-lowest rounded-2xl p-5 border border-white/5">
+            <div class="absolute -left-9 w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-slate-600 text-sm">lock</span></div>
+            <p class="text-sm text-slate-500">AI-Driven Research Methods · Module 4</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-white/5 flex gap-3">
+        <button class="btn-ghost text-xs flex items-center gap-2" onclick="showCustomCurriculumModal()"><span class="material-symbols-outlined text-sm">auto_awesome</span>Regenerate Path</button>
+        <button class="btn-ghost text-xs flex items-center gap-2" onclick="navigate('skillup',null)"><span class="material-symbols-outlined text-sm">explore</span>Browse All Courses</button>
+      </div>
+    </section>
+
+    <!-- Right Column -->
+    <div class="col-span-12 lg:col-span-4 space-y-5">
+      <!-- Mentor Card -->
+      <section class="bg-gradient-to-br from-secondary/10 to-surface-container/40 rounded-3xl p-6 border border-secondary/20">
+        <p class="text-[10px] text-secondary uppercase tracking-widest mb-3">Your Active Mentor</p>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/30 to-tertiary/20 flex items-center justify-center text-xl font-bold text-secondary border border-secondary/20">MR</div>
+          <div>
+            <p class="text-base font-bold text-white">Dr. Maya Roth</p>
+            <p class="text-xs text-slate-400">Director of Design · Airbnb</p>
+            <div class="flex mt-1 gap-0.5"><span class="star">★★★★★</span><span class="text-[10px] text-slate-400 ml-1">4.9</span></div>
+          </div>
+        </div>
+        <div class="p-3 bg-surface-container-lowest rounded-xl border border-secondary/15 mb-4">
+          <p class="text-[10px] text-slate-500 mb-1">Next Session</p>
+          <p class="text-sm font-bold text-white">Career Strategy Review</p>
+          <p class="text-xs text-secondary mt-0.5">Tomorrow · 2:00 PM · 60 min</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn-primary flex-1 text-sm py-2.5" onclick="showSessionModal('Dr. Maya Roth','Career Strategy','Tomorrow','2:00 PM')">Prep for Session</button>
+          <button class="btn-ghost px-3" onclick="showToast('Opening message thread...')"><span class="material-symbols-outlined text-sm">chat</span></button>
+        </div>
+      </section>
+
+      <!-- Skill Gaps -->
+      <section class="bg-surface-container/40 rounded-3xl p-6 border border-white/5">
+        <div class="flex justify-between items-center mb-4">
+          <h4 class="font-headline font-semibold text-white text-sm">Critical Skill Gaps</h4>
+          <button class="text-xs text-primary-container font-bold" onclick="navigate('assessments',null)">Take Test</button>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('skillup',null)">
+            <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-red-400 text-sm">trending_up</span></div>
+            <div class="flex-1">
+              <div class="flex justify-between mb-1"><span class="text-xs text-white font-medium">Strategic Leadership</span><span class="text-xs font-bold text-red-400">–45%</span></div>
+              <div class="progress-bar"><div style="width:55%;height:100%;background:#ef4444;border-radius:3px;"></div></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('skillup',null)">
+            <div class="w-8 h-8 rounded-lg bg-yellow-500/20 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-yellow-400 text-sm">manage_accounts</span></div>
+            <div class="flex-1">
+              <div class="flex justify-between mb-1"><span class="text-xs text-white font-medium">Stakeholder Management</span><span class="text-xs font-bold text-yellow-400">–30%</span></div>
+              <div class="progress-bar"><div style="width:70%;height:100%;background:#f59e0b;border-radius:3px;"></div></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('skillup',null)">
+            <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-green-400 text-sm">check_circle</span></div>
+            <div class="flex-1">
+              <div class="flex justify-between mb-1"><span class="text-xs text-white font-medium">UI/Visual Design</span><span class="text-xs font-bold text-green-400">Met ✓</span></div>
+              <div class="progress-bar"><div style="width:95%;height:100%;background:#10b981;border-radius:3px;"></div></div>
+            </div>
+          </div>
+        </div>
+        <button class="mt-4 w-full btn-ghost text-xs" onclick="navigate('mentors',null)">Find mentor for these gaps →</button>
+      </section>
+
+      <!-- XP / Achievements -->
+      <section class="bg-surface-container/40 rounded-3xl p-6 border border-white/5">
+        <h4 class="font-headline font-semibold text-white text-sm mb-4">Recent Achievements</h4>
+        <div class="grid grid-cols-4 gap-2">
+          <div class="text-center cursor-pointer" onclick="showToast('🏆 Fast Learner: 5 courses in 30 days')">
+            <div class="w-12 h-12 rounded-xl bg-yellow-500/20 flex items-center justify-center mx-auto mb-1 border border-yellow-500/20"><span class="material-symbols-outlined text-yellow-400">emoji_events</span></div>
+            <p class="text-[9px] text-slate-400">Fast Learner</p>
+          </div>
+          <div class="text-center cursor-pointer" onclick="showToast('🔥 Streak Master: 12 days streak')">
+            <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center mx-auto mb-1 border border-orange-500/20"><span class="material-symbols-outlined text-orange-400">local_fire_department</span></div>
+            <p class="text-[9px] text-slate-400">Streak Master</p>
+          </div>
+          <div class="text-center cursor-pointer" onclick="showToast('💎 Figma Expert certified')">
+            <div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center mx-auto mb-1 border border-primary-container/20"><span class="material-symbols-outlined text-primary-container">verified</span></div>
+            <p class="text-[9px] text-slate-400">Figma Expert</p>
+          </div>
+          <div class="text-center opacity-40 cursor-pointer" onclick="showToast('🔒 Unlock: Complete Module 3')">
+            <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center mx-auto mb-1 border border-white/5"><span class="material-symbols-outlined text-slate-600">lock</span></div>
+            <p class="text-[9px] text-slate-500">???</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SEEKER: SKILLUP COURSES ═══════════════════ -->
+<div id="page-skillup" class="page px-10 pt-8 pb-16">
+  <div class="mb-8 flex justify-between items-end">
+    <div>
+      <h2 class="text-3xl font-headline font-bold text-white tracking-tight">SkillUp <span class="text-primary-container">Course Library</span></h2>
+      <p class="text-slate-400 mt-1">Browse, enroll, and complete industry-leading courses. Oracle prioritizes what you need most.</p>
+    </div>
+    <button class="btn-primary flex items-center gap-2" onclick="showCustomCurriculumModal()"><span class="material-symbols-outlined text-sm">auto_awesome</span>Ask Oracle to Build My Path</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="flex flex-wrap gap-3 items-center mb-6 bg-surface-container/40 rounded-2xl p-4 border border-white/5">
+    <div class="relative flex-1 min-w-[220px]">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-base">search</span>
+      <input class="input-field pl-9 text-sm" placeholder="Search courses, skills, instructors..." id="course-search" oninput="filterCourses()"/>
+    </div>
+    <select class="input-field w-auto text-sm" id="course-cat" onchange="filterCourses()">
+      <option value="">All Categories</option>
+      <option>Design</option><option>Engineering</option><option>Leadership</option><option>Data</option><option>AI/ML</option>
+    </select>
+    <select class="input-field w-auto text-sm" id="course-level" onchange="filterCourses()">
+      <option value="">All Levels</option>
+      <option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Masterclass</option>
+    </select>
+    <div class="flex gap-2">
+      <span class="chip chip-cyan text-xs cursor-pointer" onclick="showToast('Showing Oracle-recommended courses')">Oracle Picks</span>
+      <span class="chip chip-neutral text-xs cursor-pointer" onclick="showToast('Showing free courses only')">Free Only</span>
+    </div>
+  </div>
+
+  <!-- Featured Banner -->
+  <div class="mb-6 p-6 rounded-2xl border border-secondary/30 bg-gradient-to-r from-secondary/10 to-transparent flex items-center justify-between cursor-pointer" onclick="showCourseModal('Design Leadership Masterclass','Leadership',0,'Featured')">
+    <div class="flex items-center gap-4">
+      <div class="w-14 h-14 rounded-2xl bg-secondary/20 flex items-center justify-center border border-secondary/30"><span class="material-symbols-outlined text-secondary text-2xl">workspace_premium</span></div>
+      <div>
+        <span class="chip chip-purple text-[10px] mb-2">Oracle Top Pick · Free This Week</span>
+        <h3 class="font-headline text-lg font-bold text-white">Design Leadership Masterclass</h3>
+        <p class="text-sm text-slate-400">22h · Dr. Maya Roth · 14k enrolled · ★ 5.0</p>
+      </div>
+    </div>
+    <button class="btn-primary px-6 py-3" onclick="event.stopPropagation();enrollCourse('Design Leadership Masterclass')">Enroll Free →</button>
+  </div>
+
+  <!-- Course Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="courses-grid"></div>
+</div>
+
+<!-- ═══════════════════ SEEKER: FIND A MENTOR ═══════════════════ -->
+<div id="page-mentors" class="page px-10 pt-8 pb-16">
+  <div class="mb-8 flex justify-between items-end">
+    <div>
+      <h2 class="text-3xl font-headline font-bold text-white tracking-tight">Mentor <span class="text-secondary">Marketplace</span></h2>
+      <p class="text-slate-400 mt-1">Oracle has matched you with 12 mentors based on your career gaps and goals.</p>
+    </div>
+    <div class="flex gap-3">
+      <select class="input-field w-auto text-sm" onchange="showToast('Filtering mentors...')">
+        <option>All Specialties</option><option>Product Design</option><option>Engineering Leadership</option><option>Career Coaching</option><option>Data Science</option>
+      </select>
+      <select class="input-field w-auto text-sm" onchange="showToast('Sorting mentors...')">
+        <option>Oracle Rank</option><option>Highest Rated</option><option>Most Reviews</option><option>Price: Low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Oracle Match Banner -->
+  <div class="mb-6 p-5 rounded-2xl bg-primary-container/5 border border-primary-container/20 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-primary-container">auto_awesome</span>
+      <p class="text-sm text-white">Oracle AI found <span class="text-primary-container font-bold">12 mentors</span> with expertise in your top 3 skill gaps. <span class="text-slate-400">Top match: Dr. Maya Roth (98% compatibility)</span></p>
+    </div>
+    <button class="btn-ghost text-xs" onclick="showToast('Refreshing Oracle mentor match...')">Refresh Match</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5" id="mentors-grid"></div>
+</div>
+
+<!-- ═══════════════════ SEEKER: ASSESSMENTS ═══════════════════ -->
+<div id="page-assessments" class="page px-10 pt-8 pb-16">
+  <div class="mb-8 flex justify-between items-end">
+    <div>
+      <h2 class="text-3xl font-headline font-bold text-white tracking-tight">Skill <span class="text-primary-container">Assessments</span></h2>
+      <p class="text-slate-400 mt-1">Verify your skills, close gaps, and unlock certificates.</p>
+    </div>
+    <div class="px-5 py-3 bg-surface-container rounded-2xl border border-white/5 text-center">
+      <p class="text-[10px] text-slate-500 uppercase">Assessments Passed</p>
+      <p class="text-xl font-headline font-bold text-primary-container">7 / 12</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 lg:col-span-8 space-y-4">
+      <h3 class="font-headline font-semibold text-white">Available Assessments</h3>
+      <div id="assessments-list"></div>
+    </div>
+    <div class="col-span-12 lg:col-span-4 space-y-4">
+      <div class="bg-surface-container/40 rounded-2xl p-6 border border-white/5">
+        <h4 class="font-headline font-semibold text-white mb-4">Your Scores</h4>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-slate-400">Figma / UI Design</span><span class="font-bold text-green-400">97%</span></div><div class="progress-bar"><div style="width:97%;height:100%;background:#10b981;border-radius:3px;"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-slate-400">UX Research Methods</span><span class="font-bold text-primary-container">88%</span></div><div class="progress-bar"><div style="width:88%;height:100%;background:#00e5ff;border-radius:3px;"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-slate-400">Design Systems</span><span class="font-bold text-secondary">82%</span></div><div class="progress-bar"><div style="width:82%;height:100%;background:#d1bcff;border-radius:3px;"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-slate-400">Stakeholder Mgmt</span><span class="font-bold text-yellow-400">54%</span></div><div class="progress-bar"><div style="width:54%;height:100%;background:#f59e0b;border-radius:3px;"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-slate-400">Strategic Leadership</span><span class="font-bold text-red-400">41%</span></div><div class="progress-bar"><div style="width:41%;height:100%;background:#ef4444;border-radius:3px;"></div></div></div>
+        </div>
+      </div>
+      <div class="bg-surface-container/40 rounded-2xl p-6 border border-primary-container/20">
+        <p class="text-xs text-primary-container font-bold uppercase tracking-wider mb-3">Oracle Insight</p>
+        <p class="text-sm text-slate-300 leading-relaxed">Improving <strong class="text-white">Stakeholder Management</strong> from 54% to 80% would raise your Career Readiness score to <strong class="text-primary-container">89%</strong>.</p>
+        <button class="mt-3 btn-primary w-full text-sm py-2.5" onclick="startAssessment('Stakeholder Management')">Take Assessment Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SEEKER: CERTIFICATES ═══════════════════ -->
+<div id="page-certificates" class="page px-10 pt-8 pb-16">
+  <div class="mb-8 flex justify-between items-end">
+    <div>
+      <h2 class="text-3xl font-headline font-bold text-white tracking-tight">My <span class="text-secondary">Certificates</span></h2>
+      <p class="text-slate-400 mt-1">OpenHire-verified credentials trusted by 8,000+ employers.</p>
+    </div>
+    <div class="flex gap-3">
+      <button class="btn-ghost text-sm flex items-center gap-2" onclick="showToast('Downloading all certificates as PDF...')"><span class="material-symbols-outlined text-sm">download</span>Download All</button>
+      <button class="btn-ghost text-sm flex items-center gap-2" onclick="showToast('Sharing to LinkedIn profile...')"><span class="material-symbols-outlined text-sm">share</span>Share to LinkedIn</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 lg:col-span-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="certs-grid"></div>
+    </div>
+    <div class="col-span-12 lg:col-span-4 space-y-5">
+      <div class="bg-surface-container/40 rounded-2xl p-6 border border-white/5">
+        <h4 class="font-headline font-semibold text-white mb-4">Upcoming Certificates</h4>
+        <div class="space-y-3">
+          <div class="p-3 bg-surface-container-lowest rounded-xl border border-white/5 cursor-pointer hover:border-primary-container/25 transition-all" onclick="navigate('skillup',null)">
+            <p class="text-xs font-bold text-white">Advanced Design Systems</p>
+            <div class="progress-bar my-2"><div style="width:65%;height:100%;background:linear-gradient(90deg,#00daf3,#00e5ff);border-radius:3px;"></div></div>
+            <p class="text-[10px] text-slate-400">65% complete · Est. 3 weeks</p>
+          </div>
+          <div class="p-3 bg-surface-container-lowest rounded-xl border border-white/5 cursor-pointer hover:border-secondary/25 transition-all" onclick="navigate('skillup',null)">
+            <p class="text-xs font-bold text-white">Strategic Leadership for Designers</p>
+            <div class="progress-bar my-2"><div style="width:20%;height:100%;background:linear-gradient(90deg,#7000ff,#d1bcff);border-radius:3px;"></div></div>
+            <p class="text-[10px] text-slate-400">20% complete · Est. 10 weeks</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-surface-container/40 rounded-2xl p-6 border border-white/5">
+        <h4 class="font-headline font-semibold text-white mb-3">Certificate Stats</h4>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-slate-400">Earned</span><span class="text-white font-medium">3</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">In Progress</span><span class="text-white font-medium">2</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Profile Views from Cert</span><span class="text-primary-container font-medium">+84</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SEEKER: PROFILE ═══════════════════ -->
+<div id="page-seeker-profile" class="page px-10 pt-8 pb-16">
+  <div class="mb-8"><h2 class="text-3xl font-headline font-bold text-white">My Learning Profile</h2></div>
+  <div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 lg:col-span-4 space-y-5">
+      <div class="bg-surface-container/40 rounded-3xl p-8 border border-white/5 text-center">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary-container/30 to-secondary/30 flex items-center justify-center text-3xl font-bold text-primary-container mx-auto mb-3 border-2 border-primary-container/30 cursor-pointer relative" onclick="showToast('Upload photo coming soon')">
+          AC
+          <div class="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-fixed text-xs">edit</span></div>
+        </div>
+        <h3 class="font-headline text-xl font-bold text-white">Alex Chen</h3>
+        <p class="text-sm text-slate-400">Senior UX Architect → Target: Staff Designer</p>
+        <div class="mt-4 pt-4 border-t border-white/5 grid grid-cols-3 gap-2 text-center">
+          <div><p class="text-base font-bold text-secondary">Lv.7</p><p class="text-[10px] text-slate-500">Level</p></div>
+          <div><p class="text-base font-bold text-primary-container">4,850</p><p class="text-[10px] text-slate-500">XP</p></div>
+          <div><p class="text-base font-bold text-orange-400">12🔥</p><p class="text-[10px] text-slate-500">Streak</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-12 lg:col-span-8 space-y-5">
+      <div class="bg-surface-container/40 rounded-2xl p-6 border border-white/5">
+        <div class="flex justify-between mb-4"><h4 class="font-headline font-semibold text-white">Edit Profile</h4></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div><label class="text-xs text-slate-400 mb-1 block">Name</label><input class="input-field" value="Alex Chen"/></div>
+          <div><label class="text-xs text-slate-400 mb-1 block">Target Role</label><input class="input-field" value="Staff Product Designer"/></div>
+          <div><label class="text-xs text-slate-400 mb-1 block">Current Role</label><input class="input-field" value="Senior UX Architect"/></div>
+          <div><label class="text-xs text-slate-400 mb-1 block">Timeline</label><select class="input-field"><option>6 months</option><option>12 months</option><option>18 months</option></select></div>
+        </div>
+        <button class="mt-4 btn-primary" onclick="showToast('Profile saved!')">Save Profile</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MENTOR: DASHBOARD ═══════════════════ -->
+<div id="page-mentor-dashboard" class="page px-10 pt-8 pb-16" style="display:none;">
+  <div class="mb-8 flex justify-between items-end">
+    <div>
+      <h2 class="text-4xl font-headline font-bold text-white tracking-tight">Mentee <span class="text-secondary">Console</span></h2>
+      <p class="text-slate-400 mt-2">Managing <span class="text-white font-semibold">12 active mentees</span> across 4 specializations. Oracle flagged 2 challenges today.</p>
+    </div>
+    <div class="flex gap-4">
+      <div class="px-5 py-3 bg-surface-container rounded-2xl border border-green-500/20 text-center cursor-pointer" onclick="navigate('earnings',null)">
+        <p class="text-[10px] text-slate-500 uppercase">This Month</p>
+        <p class="text-2xl font-headline font-bold text-green-400">$4,280</p>
+      </div>
+      <div class="px-5 py-3 bg-surface-container rounded-2xl border border-white/5 text-center">
+        <p class="text-[10px] text-slate-500 uppercase">Avg. Rating</p>
+        <p class="text-2xl font-headline font-bold text-yellow-400">★ 4.9</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 gap-6">
+    <!-- Progress Velocity Chart -->
+    <section class="col-span-12 lg:col-span-8 bg-surface-container/40 rounded-3xl p-8 border border-white/5">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline text-xl font-semibold text-white">Mentee Progress Velocity</h3>
+        <div class="flex gap-4 text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>Active</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>Interviewing</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400 inline-block"></span>Flagged</span>
+        </div>
+      </div>
+      <div class="flex justify-between items-end h-44 gap-3 px-2 mb-4">
+        <div class="flex-1 flex flex-col items-center gap-1 cursor-pointer" onclick="navigate('mentees',null)"><div class="w-full rounded-t-lg hover:opacity-80 transition-all" style="height:60%;background:linear-gradient(to top,rgba(0,229,255,0.3),#00e5ff)"></div><p class="text-[10px] text-slate-500">Mon</p></div>
+        <div class="flex-1 flex flex-col items-center gap-1 cursor-pointer" onclick="navigate('mentees',null)"><div class="w-full rounded-t-lg hover:opacity-80 transition-all" style="height:85%;background:linear-gradient(to top,rgba(0,229,255,0.3),#00e5ff)"></div><p class="text-[10px] text-slate-500">Tue</p></div>
+        <div class="flex-1 flex flex-col items-center gap-1 cursor-pointer" onclick="navigate('mentees',null)"><div class="w-full rounded-t-lg hover:opacity-80 transition-all" style="height:45%;background:linear-gradient(to top,rgba(0,229,255,0.3),#00e5ff)"></div><p class="text-[10px] text-slate-500">Wed</p></div>
+        <div class="flex-1 flex flex-col items-center gap-1 cursor-pointer" onclick="navigate('mentees',null)"><div class="w-full rounded-t-lg hover:opacity-80 transition-all" style="height:100%;background:linear-gradient(to top,rgba(0,229,255,0.3),#00e5ff)"></div><p class="text-[10px] text-slate-500">Thu</p></div>
+        <div class="flex-1 flex flex-col items-center gap-1 cursor-pointer" onclick="navigate('mentees',null)"><div class="w-full rounded-t-lg hover:opacity-80 transition-all" style="height:70%;background:linear-gradient(to top,rgba(0,229,255,0.3),#00e5ff)"></div><p class="text-[10px] text-slate-500">Fri</p></div>
+        <div class="flex-1 flex flex-col items-center gap-1 cursor-pointer" onclick="navigate('mentees',null)"><div class="w-full rounded-t-lg hover:opacity-80 transition-all" style="height:30%;background:linear-gradient(to top,rgba(209,188,255,0.3),#d1bcff)"></div><p class="text-[10px] text-slate-500">Sat</p></div>
+        <div class="flex-1 flex flex-col items-center gap-1 cursor-pointer" onclick="navigate('mentees',null)"><div class="w-full rounded-t-lg hover:opacity-80 transition-all" style="height:90%;background:linear-gradient(to top,rgba(0,229,255,0.3),#00e5ff)"></div><p class="text-[10px] text-slate-500">Sun</p></div>
+      </div>
+
+      <!-- AI Flagged Challenges -->
+      <div>
+        <h4 class="font-headline font-semibold text-white text-base mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">auto_awesome</span>AI-Flagged Challenges</h4>
+        <div class="space-y-3">
+          <div class="challenge-card border-red-500/40 p-4 rounded-xl bg-red-500/5 flex items-center justify-between cursor-pointer hover:bg-red-500/10 transition-all" onclick="showChallengeModal('Salary Gap Discrepancy','Marcus Thorne','Recent offer is 20% below Berlin market rate for his role and experience level. Oracle recommends immediate renegotiation coaching.','salary')">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-red-500/20 flex items-center justify-center"><span class="material-symbols-outlined text-red-400 text-base">warning</span></div>
+              <div><p class="text-sm font-bold text-white">Salary Gap — Marcus Thorne</p><p class="text-xs text-slate-400">Offer 20% below Berlin market rate</p></div>
+            </div>
+            <button class="btn-ghost text-xs" onclick="event.stopPropagation();showChallengeModal('Salary Gap Discrepancy','Marcus Thorne','Recent offer is 20% below Berlin market rate for his role and experience level. Oracle recommends immediate renegotiation coaching.','salary')">View Data</button>
+          </div>
+          <div class="challenge-card border-primary-container/40 p-4 rounded-xl bg-primary-container/5 flex items-center justify-between cursor-pointer hover:bg-primary-container/10 transition-all" onclick="showChallengeModal('Interview Readiness Peak','Elena Vance','Elena completed 5 mock sessions with 95% sentiment score — she is ready for senior-level interviews. Recommend immediate submission.','readiness')">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-primary-container/20 flex items-center justify-center"><span class="material-symbols-outlined text-primary-container text-base">trending_up</span></div>
+              <div><p class="text-sm font-bold text-white">Interview Readiness Peak — Elena Vance</p><p class="text-xs text-slate-400">95% sentiment across 5 mock sessions</p></div>
+            </div>
+            <button class="btn-primary text-xs py-1.5 px-3" onclick="event.stopPropagation();showToast('Elena Vance approved for senior submissions!')">Approve</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column -->
+    <div class="col-span-12 lg:col-span-4 space-y-5">
+      <!-- Upcoming Sessions -->
+      <section class="bg-surface-container/40 rounded-3xl p-6 border border-white/5">
+        <div class="flex justify-between items-center mb-5">
+          <h4 class="font-headline font-semibold text-white">Today's Sessions</h4>
+          <button class="text-xs text-primary-container font-bold" onclick="navigate('sessions',null)">All Sessions</button>
+        </div>
+        <div class="space-y-4">
+          <div class="relative pl-5 border-l border-primary-container/30">
+            <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-primary-container ring-2 ring-primary-container/20"></div>
+            <p class="text-[10px] font-bold text-primary-container mb-1">TODAY · 2:00 PM</p>
+            <p class="text-sm font-bold text-white">Alex Chen</p>
+            <p class="text-xs text-slate-400 mb-2">Career Strategy Review · 60min</p>
+            <div class="flex gap-2">
+              <button class="btn-primary text-xs py-1.5 px-3" onclick="showToast('Joining video call...')">Join Call</button>
+              <button class="btn-ghost text-xs" onclick="showSessionNotesModal('Alex Chen')">Notes</button>
+            </div>
+          </div>
+          <div class="relative pl-5 border-l border-white/10">
+            <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-surface-container-high ring-2 ring-white/5"></div>
+            <p class="text-[10px] text-slate-500 mb-1">TOMORROW · 10:30 AM</p>
+            <p class="text-sm font-bold text-slate-300">Sarah Jenkins</p>
+            <p class="text-xs text-slate-500">Final Interview Prep · 45min</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Communication Hub -->
+      <section class="bg-surface-container/40 rounded-3xl border border-white/5 flex flex-col overflow-hidden" style="height:360px;">
+        <div class="p-4 border-b border-white/5 flex items-center justify-between">
+          <h4 class="font-headline font-semibold text-white text-sm">Mentee Messages</h4>
+          <span class="w-2 h-2 rounded-full bg-green-400"></span>
+        </div>
+        <div class="flex-1 p-4 space-y-3 overflow-y-auto" id="mentor-chat-messages">
+          <div class="flex gap-2"><div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center text-[10px] font-bold text-primary-container flex-shrink-0">AC</div><div class="bg-surface-container rounded-2xl rounded-tl-none p-3 text-xs text-slate-300">Hi coach! I just got an invite from Spotify for the Senior Designer role. Can we prep?</div></div>
+          <div class="flex gap-2 flex-row-reverse"><div class="bg-primary-container/10 border border-primary-container/20 rounded-2xl rounded-tr-none p-3 text-xs text-primary-container max-w-[75%]">That's incredible! Yes, let's talk at 2:00 PM. I've added notes to your pipeline.</div></div>
+          <div class="flex gap-2"><div class="w-7 h-7 rounded-full bg-secondary/20 flex items-center justify-center text-[10px] font-bold text-secondary flex-shrink-0">EV</div><div class="bg-surface-container rounded-2xl rounded-tl-none p-3 text-xs text-slate-300">I finished the 5th mock session. Feeling really ready!</div></div>
+        </div>
+        <div class="p-3 border-t border-white/5 flex gap-2">
+          <input class="input-field flex-1 text-xs py-2" placeholder="Message a mentee..." id="mentor-chat-input" onkeydown="sendMentorMsg(event)"/>
+          <button class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-fixed flex-shrink-0" onclick="sendMentorMsgBtn()"><span class="material-symbols-outlined text-sm">send</span></button>
+        </div>
+      </section>
+
+      <!-- Coaching Tools -->
+      <div class="p-4 rounded-2xl border border-secondary/20 bg-secondary/5">
+        <p class="text-xs font-bold text-secondary mb-3 uppercase tracking-wider">Coaching Tools</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="flex flex-col items-center p-3 bg-surface-container-lowest rounded-xl hover:bg-secondary/10 transition-all" onclick="showToast('Opening AI psychological analysis...')"><span class="material-symbols-outlined text-secondary mb-1">psychology</span><span class="text-[10px] text-white">AI Analysis</span></button>
+          <button class="flex flex-col items-center p-3 bg-surface-container-lowest rounded-xl hover:bg-secondary/10 transition-all" onclick="showToast('Opening session templates...')"><span class="material-symbols-outlined text-secondary mb-1">history_edu</span><span class="text-[10px] text-white">Templates</span></button>
+          <button class="flex flex-col items-center p-3 bg-surface-container-lowest rounded-xl hover:bg-secondary/10 transition-all" onclick="showToast('Generating progress report...')"><span class="material-symbols-outlined text-secondary mb-1">assessment</span><span class="text-[10px] text-white">Report</span></button>
+          <button class="flex flex-col items-center p-3 bg-surface-container-lowest rounded-xl hover:bg-secondary/10 transition-all" onclick="showToast('Opening salary benchmarks...')"><span class="material-symbols-outlined text-secondary mb-1">payments</span><span class="text-[10px] text-white">Salary Data</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MENTOR: MENTEES ═══════════════════ -->
+<div id="page-mentees" class="page px-10 pt-8 pb-16" style="display:none;">
+  <div class="mb-8 flex justify-between items-end">
+    <div><h2 class="text-3xl font-headline font-bold text-white tracking-tight">My <span class="text-secondary">Mentees</span></h2><p class="text-slate-400 mt-1">12 active mentees · 2 need attention today</p></div>
+    <button class="btn-primary flex items-center gap-2" onclick="showAddMenteeModal()"><span class="material-symbols-outlined text-sm">person_add</span>Add Mentee</button>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5" id="mentees-grid"></div>
+</div>
+
+<!-- ═══════════════════ MENTOR: SESSIONS ═══════════════════ -->
+<div id="page-sessions" class="page px-10 pt-8 pb-16" style="display:none;">
+  <div class="mb-8 flex justify-between items-end">
+    <div><h2 class="text-3xl font-headline font-bold text-white tracking-tight">Session <span class="text-primary-container">Schedule</span></h2></div>
+    <button class="btn-primary flex items-center gap-2" onclick="showScheduleSessionModal()"><span class="material-symbols-outlined text-sm">add</span>New Session</button>
+  </div>
+  <div class="space-y-3" id="sessions-list"></div>
+</div>
+
+<!-- ═══════════════════ MENTOR: RESOURCES ═══════════════════ -->
+<div id="page-resources" class="page px-10 pt-8 pb-16" style="display:none;">
+  <div class="mb-8 flex justify-between items-end">
+    <div><h2 class="text-3xl font-headline font-bold text-white tracking-tight">Resource <span class="text-secondary">Library</span></h2><p class="text-slate-400 mt-1">Templates, guides, and AI-generated prep materials for your mentees.</p></div>
+    <button class="btn-primary flex items-center gap-2" onclick="showToast('Uploading new resource...')"><span class="material-symbols-outlined text-sm">upload</span>Upload Resource</button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="resources-grid"></div>
+</div>
+
+<!-- ═══════════════════ MENTOR: EARNINGS ═══════════════════ -->
+<div id="page-earnings" class="page px-10 pt-8 pb-16" style="display:none;">
+  <div class="mb-8 flex justify-between items-end">
+    <div><h2 class="text-3xl font-headline font-bold text-white tracking-tight">Earnings & <span class="text-green-400">Payouts</span></h2></div>
+    <button class="btn-primary flex items-center gap-2" onclick="showToast('Initiating payout...')"><span class="material-symbols-outlined text-sm">payments</span>Request Payout</button>
+  </div>
+  <div class="grid grid-cols-4 gap-4 mb-8">
+    <div class="bg-surface-container/40 rounded-2xl p-5 border border-green-500/20 text-center"><p class="text-3xl font-headline font-bold text-green-400">$4,280</p><p class="text-xs text-slate-500 mt-1">This Month</p></div>
+    <div class="bg-surface-container/40 rounded-2xl p-5 border border-white/5 text-center"><p class="text-3xl font-headline font-bold text-white">$38,500</p><p class="text-xs text-slate-500 mt-1">All Time</p></div>
+    <div class="bg-surface-container/40 rounded-2xl p-5 border border-white/5 text-center"><p class="text-3xl font-headline font-bold text-primary-container">128</p><p class="text-xs text-slate-500 mt-1">Sessions Completed</p></div>
+    <div class="bg-surface-container/40 rounded-2xl p-5 border border-white/5 text-center"><p class="text-3xl font-headline font-bold text-yellow-400">★ 4.9</p><p class="text-xs text-slate-500 mt-1">Avg. Rating</p></div>
+  </div>
+  <div class="bg-surface-container/40 rounded-2xl p-6 border border-white/5">
+    <h4 class="font-headline font-semibold text-white mb-4">Payout History</h4>
+    <div class="space-y-3">
+      <div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl"><div><p class="text-sm font-bold text-white">January 2025</p><p class="text-xs text-slate-400">12 sessions · 3 mentees</p></div><div class="text-right"><p class="text-base font-bold text-green-400">$4,280</p><button class="text-xs text-primary-container" onclick="showToast('Downloading January invoice...')">Download Invoice</button></div></div>
+      <div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl"><div><p class="text-sm font-bold text-white">December 2024</p><p class="text-xs text-slate-400">10 sessions · 3 mentees</p></div><div class="text-right"><p class="text-base font-bold text-green-400">$3,800</p><button class="text-xs text-primary-container" onclick="showToast('Downloading December invoice...')">Download Invoice</button></div></div>
+      <div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl"><div><p class="text-sm font-bold text-white">November 2024</p><p class="text-xs text-slate-400">14 sessions · 4 mentees</p></div><div class="text-right"><p class="text-base font-bold text-green-400">$5,320</p><button class="text-xs text-primary-container" onclick="showToast('Downloading November invoice...')">Download Invoice</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MENTOR: PROFILE ═══════════════════ -->
+<div id="page-mentor-profile" class="page px-10 pt-8 pb-16" style="display:none;">
+  <div class="mb-8"><h2 class="text-3xl font-headline font-bold text-white">Mentor Profile</h2><p class="text-slate-400 mt-1">Your public profile visible to all OpenHire learners.</p></div>
+  <div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 lg:col-span-4 space-y-5">
+      <div class="bg-surface-container/40 rounded-3xl p-8 border border-white/5 text-center">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-secondary/30 to-tertiary/20 mx-auto flex items-center justify-center text-3xl font-bold text-secondary mb-3 border-2 border-secondary/30 cursor-pointer" onclick="showToast('Upload photo coming soon')">MR</div>
+        <h3 class="font-headline text-xl font-bold text-white">Dr. Maya Roth</h3>
+        <p class="text-sm text-slate-400">Director of Design · Airbnb</p>
+        <div class="flex justify-center my-2"><span class="star">★★★★★</span><span class="text-sm text-slate-400 ml-1">4.9 (128 reviews)</span></div>
+        <div class="flex justify-center gap-2 mt-3">
+          <span class="chip chip-purple text-xs">Product Design</span>
+          <span class="chip chip-cyan text-xs">Leadership</span>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/5 grid grid-cols-3 gap-2">
+          <div class="text-center"><p class="font-bold text-white">128</p><p class="text-[10px] text-slate-500">Sessions</p></div>
+          <div class="text-center"><p class="font-bold text-green-400">$38.5k</p><p class="text-[10px] text-slate-500">Earned</p></div>
+          <div class="text-center"><p class="font-bold text-secondary">12</p><p class="text-[10px] text-slate-500">Active</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-12 lg:col-span-8 space-y-5">
+      <div class="bg-surface-container/40 rounded-2xl p-6 border border-white/5">
+        <h4 class="font-headline font-semibold text-white mb-4">Edit Profile</h4>
+        <div class="space-y-4">
+          <div><label class="text-xs text-slate-400 mb-1 block">Display Name</label><input class="input-field" value="Dr. Maya Roth"/></div>
+          <div><label class="text-xs text-slate-400 mb-1 block">Title & Company</label><input class="input-field" value="Director of Design · Airbnb"/></div>
+          <div><label class="text-xs text-slate-400 mb-1 block">Hourly Rate</label><input class="input-field" value="$350/hr"/></div>
+          <div><label class="text-xs text-slate-400 mb-1 block">Bio</label><textarea class="input-field h-24 resize-none">15+ years shaping product design at world-class companies. I specialize in design leadership, systems thinking, and career acceleration for senior designers aiming for staff and principal roles.</textarea></div>
+          <button class="btn-primary" onclick="showToast('Profile saved!')">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ═══════════════ MODALS ═══════════════ -->
+
+<!-- Book Mentor Modal -->
+<div id="modal-book-mentor" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-secondary/20 p-8 w-full max-w-md shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-6">
+      <div><h3 class="font-headline text-xl font-bold text-white">Book a Session</h3><p class="text-secondary text-xs mt-1" id="book-mentor-name">Dr. Maya Roth</p></div>
+      <button onclick="closeModal('modal-book-mentor')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="space-y-4">
+      <div><label class="text-xs text-slate-400 mb-2 block">Session Type</label>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-3 bg-surface-container-lowest rounded-xl border border-secondary/20 text-center cursor-pointer hover:border-secondary/50 transition-all" onclick="selectSessionType(this)"><p class="text-sm font-bold text-white">30 min</p><p class="text-xs text-secondary font-bold">$175</p><p class="text-[10px] text-slate-500">Quick advice</p></div>
+          <div class="p-3 bg-surface-container-lowest rounded-xl border border-secondary/40 bg-secondary/5 text-center cursor-pointer transition-all" onclick="selectSessionType(this)"><p class="text-sm font-bold text-white">60 min</p><p class="text-xs text-secondary font-bold">$350</p><p class="text-[10px] text-slate-400">Deep strategy</p></div>
+        </div>
+      </div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Date</label><input class="input-field" type="date"/></div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Available Slots</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button class="p-2 text-xs text-slate-300 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-secondary/40 transition-all" onclick="selectSlot(this)">9:00 AM</button>
+          <button class="p-2 text-xs text-slate-300 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-secondary/40 transition-all" onclick="selectSlot(this)">11:30 AM</button>
+          <button class="p-2 text-xs text-white bg-secondary/10 rounded-lg border border-secondary/30" onclick="selectSlot(this)">2:00 PM ✓</button>
+          <button class="p-2 text-xs text-slate-300 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-secondary/40 transition-all" onclick="selectSlot(this)">4:30 PM</button>
+        </div>
+      </div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Goals for this session</label><textarea class="input-field h-16 resize-none" placeholder="What do you want to focus on?"></textarea></div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button class="btn-secondary flex-1" onclick="bookSession()">Confirm Booking · $350</button>
+      <button class="btn-ghost" onclick="closeModal('modal-book-mentor')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Course Detail Modal -->
+<div id="modal-course" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-white/10 p-8 w-full max-w-lg shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-start mb-5">
+      <div class="flex-1 pr-4">
+        <span class="chip chip-cyan text-[10px] mb-2" id="modal-course-badge">Advanced</span>
+        <h3 class="font-headline text-xl font-bold text-white" id="modal-course-title">Course Title</h3>
+        <p class="text-slate-400 text-sm mt-1" id="modal-course-track">Track</p>
+      </div>
+      <button onclick="closeModal('modal-course')" class="text-slate-400 hover:text-white flex-shrink-0"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <p class="text-sm text-slate-300 leading-relaxed mb-5">Master the intersection of business strategy and design leadership. Trusted frameworks used by design leaders at Figma, Notion, Linear, and Airbnb.</p>
+    <div class="grid grid-cols-3 gap-3 mb-5">
+      <div class="text-center p-3 bg-surface-container-lowest rounded-xl"><p class="text-base font-bold text-white">12h 45m</p><p class="text-xs text-slate-500">Duration</p></div>
+      <div class="text-center p-3 bg-surface-container-lowest rounded-xl"><p class="text-base font-bold text-yellow-400">★ 4.9</p><p class="text-xs text-slate-500">Rating</p></div>
+      <div class="text-center p-3 bg-surface-container-lowest rounded-xl"><p class="text-base font-bold text-primary-container">+350 XP</p><p class="text-xs text-slate-500">On Completion</p></div>
+    </div>
+    <div class="flex gap-3">
+      <button class="btn-primary flex-1" onclick="enrollFromModal()">Enroll Now →</button>
+      <button class="btn-ghost" onclick="closeModal('modal-course')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Assessment Modal -->
+<div id="modal-assessment" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-primary-container/20 p-8 w-full max-w-lg shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-5">
+      <div><h3 class="font-headline text-xl font-bold text-white" id="modal-assessment-title">Stakeholder Management</h3><p class="text-xs text-primary-container mt-0.5">30 questions · 45 min · Adaptive difficulty</p></div>
+      <button onclick="closeModal('modal-assessment')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="p-4 bg-surface-container-lowest rounded-xl border border-white/5 mb-5">
+      <p class="text-xs text-slate-400 leading-relaxed">This assessment evaluates your ability to manage stakeholder expectations, build executive presentations, and drive alignment across cross-functional teams. Passing unlocks the <strong class="text-white">Stakeholder Pro certificate</strong>.</p>
+    </div>
+    <div class="grid grid-cols-3 gap-3 mb-5">
+      <div class="text-center p-3 bg-surface-container-lowest rounded-xl"><p class="font-bold text-white">30</p><p class="text-xs text-slate-500">Questions</p></div>
+      <div class="text-center p-3 bg-surface-container-lowest rounded-xl"><p class="font-bold text-white">45 min</p><p class="text-xs text-slate-500">Time Limit</p></div>
+      <div class="text-center p-3 bg-surface-container-lowest rounded-xl"><p class="font-bold text-primary-container">80%</p><p class="text-xs text-slate-500">Pass Score</p></div>
+    </div>
+    <div class="flex gap-3">
+      <button class="btn-primary flex-1" onclick="beginAssessment()">Begin Assessment</button>
+      <button class="btn-ghost" onclick="closeModal('modal-assessment')">Not Yet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div id="modal-certificate" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-secondary/25 p-8 w-full max-w-md shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-headline text-xl font-bold text-white">Certificate Details</h3>
+      <button onclick="closeModal('modal-certificate')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <!-- Certificate Preview -->
+    <div class="p-6 rounded-2xl border-2 border-secondary/30 bg-gradient-to-br from-secondary/10 to-surface-container/40 text-center mb-5">
+      <span class="material-symbols-outlined text-secondary text-4xl mb-2 block">workspace_premium</span>
+      <p class="text-[10px] text-secondary uppercase tracking-widest mb-1">Certificate of Achievement</p>
+      <h4 class="font-headline text-lg font-bold text-white" id="cert-title">Figma Expert</h4>
+      <p class="text-xs text-slate-400 mt-1">Awarded to Alex Chen · Jan 10, 2025</p>
+      <p class="text-[10px] text-slate-500 mt-3">Credential ID: RCRT-2025-FIG-7842</p>
+    </div>
+    <div class="flex gap-3">
+      <button class="btn-primary flex-1" onclick="showToast('Downloading certificate PDF...');closeModal('modal-certificate')">Download PDF</button>
+      <button class="btn-ghost flex-1" onclick="showToast('Added to LinkedIn profile!');closeModal('modal-certificate')">Add to LinkedIn</button>
+    </div>
+  </div>
+</div>
+
+<!-- Session Modal -->
+<div id="modal-session" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-primary-container/20 p-8 w-full max-w-lg shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-6">
+      <div><h3 class="font-headline text-xl font-bold text-white">Session Details</h3><p class="text-primary-container text-xs mt-1" id="modal-session-info">Dr. Maya Roth · Career Strategy</p></div>
+      <button onclick="closeModal('modal-session')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <div class="p-3 bg-surface-container-lowest rounded-xl"><p class="text-[10px] text-slate-500">Date</p><p class="text-sm font-bold text-white" id="modal-session-date">Tomorrow</p></div>
+      <div class="p-3 bg-surface-container-lowest rounded-xl"><p class="text-[10px] text-slate-500">Time</p><p class="text-sm font-bold text-white" id="modal-session-time">2:00 PM</p></div>
+    </div>
+    <div class="p-4 bg-surface-container-lowest rounded-xl border border-primary-container/10 mb-5">
+      <p class="text-xs font-bold text-primary-container mb-2">Oracle Pre-Session Briefing</p>
+      <p class="text-sm text-slate-300 leading-relaxed">Based on your recent progress, Dr. Roth will likely cover: Strategic positioning, salary negotiation tactics for Staff-level roles, and your Spotify interview readiness.</p>
+    </div>
+    <div class="flex gap-3">
+      <button class="btn-primary flex-1" onclick="showToast('Joining session...');closeModal('modal-session')">Join Session</button>
+      <button class="btn-ghost" onclick="showToast('Session rescheduled');closeModal('modal-session')">Reschedule</button>
+      <button onclick="closeModal('modal-session')" class="btn-ghost">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Challenge Modal -->
+<div id="modal-challenge" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-white/10 p-8 w-full max-w-lg shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-5">
+      <h3 class="font-headline text-xl font-bold text-white" id="challenge-title">AI-Flagged Challenge</h3>
+      <button onclick="closeModal('modal-challenge')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="p-4 bg-surface-container-lowest rounded-xl border border-red-500/20 mb-5">
+      <p class="text-xs font-bold text-red-400 uppercase tracking-wider mb-2">Mentee: <span id="challenge-mentee" class="text-white">Marcus Thorne</span></p>
+      <p class="text-sm text-slate-300 leading-relaxed" id="challenge-detail">Recent offer is 20% below Berlin market rate for his role and experience level. Oracle recommends immediate renegotiation coaching.</p>
+    </div>
+    <div class="grid grid-cols-3 gap-3 mb-5">
+      <div class="p-3 bg-surface-container-lowest rounded-xl text-center"><p class="text-sm font-bold text-white">€68k</p><p class="text-[10px] text-slate-500">Offer Made</p></div>
+      <div class="p-3 bg-surface-container-lowest rounded-xl text-center"><p class="text-sm font-bold text-green-400">€85k</p><p class="text-[10px] text-slate-500">Market Avg</p></div>
+      <div class="p-3 bg-surface-container-lowest rounded-xl text-center"><p class="text-sm font-bold text-red-400">–20%</p><p class="text-[10px] text-slate-500">Gap</p></div>
+    </div>
+    <div class="flex gap-3">
+      <button class="btn-primary flex-1" onclick="showToast('Opening negotiation coaching session...');closeModal('modal-challenge')">Coach on Negotiation</button>
+      <button class="btn-ghost" onclick="showToast('Sending data to mentee...');closeModal('modal-challenge')">Share Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- Session Notes Modal -->
+<div id="modal-session-notes" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-white/10 p-8 w-full max-w-md shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-5">
+      <h3 class="font-headline text-xl font-bold text-white">Session Notes</h3>
+      <button onclick="closeModal('modal-session-notes')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <p class="text-xs text-slate-400 mb-3">Notes for: <span class="text-white" id="notes-mentee-name">Alex Chen</span></p>
+    <textarea class="input-field h-36 resize-none mb-4" placeholder="Add session notes, action items, observations..."></textarea>
+    <div class="flex gap-3">
+      <button class="btn-primary flex-1" onclick="showToast('Notes saved!');closeModal('modal-session-notes')">Save Notes</button>
+      <button class="btn-ghost" onclick="closeModal('modal-session-notes')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Curriculum Modal -->
+<div id="modal-curriculum" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-secondary/20 p-8 w-full max-w-md shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-5">
+      <div><h3 class="font-headline text-xl font-bold text-white">Oracle Custom Path</h3><p class="text-xs text-secondary mt-1">AI will generate a personalized curriculum</p></div>
+      <button onclick="closeModal('modal-curriculum')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <textarea class="input-field h-28 resize-none mb-4" placeholder="Describe your goal... e.g. 'Become a VP of Design at a Series B startup within 18 months. I have gaps in leadership and stakeholder management.'"></textarea>
+    <button class="btn-primary w-full flex items-center justify-center gap-2" onclick="generatePath()"><span class="material-symbols-outlined text-sm">auto_awesome</span>Generate My Path</button>
+  </div>
+</div>
+
+<!-- Add Mentee Modal -->
+<div id="modal-add-mentee" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-white/10 p-8 w-full max-w-md shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-5">
+      <h3 class="font-headline text-xl font-bold text-white">Add New Mentee</h3>
+      <button onclick="closeModal('modal-add-mentee')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="space-y-4">
+      <div><label class="text-xs text-slate-400 mb-1 block">Full Name</label><input class="input-field" placeholder="Elena Vance"/></div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Email</label><input class="input-field" placeholder="elena@email.com"/></div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Current Role</label><input class="input-field" placeholder="Senior Designer"/></div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Target Role</label><input class="input-field" placeholder="Staff Designer"/></div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Session Frequency</label><select class="input-field"><option>Weekly</option><option>Bi-weekly</option><option>Monthly</option></select></div>
+    </div>
+    <div class="flex gap-3 mt-5">
+      <button class="btn-primary flex-1" onclick="addMentee()">Add Mentee</button>
+      <button class="btn-ghost" onclick="closeModal('modal-add-mentee')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Schedule Session Modal -->
+<div id="modal-schedule-session" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-white/10 p-8 w-full max-w-md shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <div class="flex justify-between items-center mb-5">
+      <h3 class="font-headline text-xl font-bold text-white">Schedule Session</h3>
+      <button onclick="closeModal('modal-schedule-session')" class="text-slate-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="space-y-4">
+      <div><label class="text-xs text-slate-400 mb-1 block">Mentee</label><select class="input-field"><option>Alex Chen</option><option>Elena Vance</option><option>Marcus Thorne</option></select></div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Session Type</label><select class="input-field"><option>Career Strategy</option><option>Interview Prep</option><option>Portfolio Review</option><option>Negotiation Coaching</option></select></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400 mb-1 block">Date</label><input class="input-field" type="date"/></div>
+        <div><label class="text-xs text-slate-400 mb-1 block">Time</label><input class="input-field" type="time" value="14:00"/></div>
+      </div>
+      <div><label class="text-xs text-slate-400 mb-1 block">Duration</label><select class="input-field"><option>30 min</option><option>60 min</option><option>90 min</option></select></div>
+    </div>
+    <div class="flex gap-3 mt-5">
+      <button class="btn-primary flex-1" onclick="scheduleSession()">Schedule & Notify</button>
+      <button class="btn-ghost" onclick="closeModal('modal-schedule-session')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Logout Modal -->
+<div id="modal-logout" class="modal">
+  <div class="bg-surface-container-highest rounded-3xl border border-white/10 p-8 w-full max-w-sm shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+    <h3 class="font-headline text-xl font-bold text-white mb-2">Sign Out?</h3>
+    <p class="text-sm text-slate-400 mb-6">Your progress and profile will be saved.</p>
+    <div class="flex gap-3">
+      <button class="btn-primary flex-1" style="background:linear-gradient(135deg,#ef4444,#dc2626);" onclick="showToast('Signed out. See you soon!')">Sign Out</button>
+      <button class="btn-ghost flex-1" onclick="closeModal('modal-logout')">Stay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ DATA ═══
+const COURSES_DATA = [
+  {title:'Strategic Product Thinking for Leads',track:'Leadership',level:'MASTERCLASS',hours:'12h 45m',enrolled:'12k',rating:4.9,xp:400,color:'secondary',icon:'psychology',free:false},
+  {title:'Data-Driven Design Decisions',track:'Design',level:'ADVANCED',hours:'8h 20m',enrolled:'8k',rating:4.7,xp:300,color:'primary-container',icon:'data_exploration',free:false},
+  {title:'Visual Storytelling for Stakeholders',track:'Leadership',level:'SPECIALIZATION',hours:'22h 10m',enrolled:'5k',rating:5.0,xp:500,color:'tertiary-container',icon:'auto_stories',free:true},
+  {title:'React for Product Designers',track:'Engineering',level:'INTERMEDIATE',hours:'6h 00m',enrolled:'15k',rating:4.8,xp:250,color:'primary-container',icon:'code',free:false},
+  {title:'Advanced Figma Mastery',track:'Design',level:'ADVANCED',hours:'10h 30m',enrolled:'22k',rating:4.9,xp:350,color:'secondary',icon:'design_services',free:true},
+  {title:'AI-Native Product Design',track:'AI/ML',level:'ADVANCED',hours:'14h 00m',enrolled:'6k',rating:4.9,xp:450,color:'tertiary-container',icon:'smart_toy',free:false},
+];
+const MENTORS_DATA = [
+  {name:'Dr. Maya Roth',title:'Director of Design · Airbnb',specialty:'Product Design · Leadership',match:98,rating:4.9,reviews:128,rate:'$350/hr',initials:'MR',color:'secondary',booked:true},
+  {name:'James Park',title:'Staff Engineer · Google',specialty:'Engineering Leadership · Systems',match:94,rating:4.8,reviews:89,rate:'$280/hr',initials:'JP',color:'primary-container',booked:false},
+  {name:'Priya Sharma',title:'Head of Data · Stripe',specialty:'Data Science · ML Strategy',match:91,rating:4.7,reviews:64,rate:'$320/hr',initials:'PS',color:'tertiary-container',booked:false},
+  {name:'Carlos Mendez',title:'VP Product · Notion',specialty:'Product Strategy · Career Coaching',match:88,rating:4.9,reviews:201,rate:'$400/hr',initials:'CM',color:'secondary',booked:false},
+  {name:'Sarah Lin',title:'Principal Designer · Figma',specialty:'Design Systems · Figma Expert',match:85,rating:4.6,reviews:52,rate:'$240/hr',initials:'SL',color:'primary-container',booked:false},
+  {name:'Marcus Webb',title:'Director Eng · Linear',specialty:'Frontend · Design Engineering',match:82,rating:4.8,reviews:73,rate:'$300/hr',initials:'MW',color:'tertiary-container',booked:false},
+];
+const ASSESSMENTS_DATA = [
+  {title:'Stakeholder Management',level:'Advanced',questions:30,time:'45 min',pass:80,status:'not-started',score:null},
+  {title:'Strategic Leadership',level:'Advanced',questions:40,time:'60 min',pass:75,status:'not-started',score:null},
+  {title:'Figma & UI Design',level:'Expert',questions:25,time:'35 min',pass:85,status:'passed',score:97},
+  {title:'UX Research Methods',level:'Intermediate',questions:20,time:'30 min',pass:80,status:'passed',score:88},
+  {title:'Design Systems Architecture',level:'Advanced',questions:35,time:'50 min',pass:80,status:'passed',score:82},
+  {title:'Data Visualization',level:'Intermediate',questions:20,time:'25 min',pass:75,status:'failed',score:62},
+];
+const CERTS_DATA = [
+  {title:'Figma Expert',issuer:'OpenHire Verified',date:'Jan 10, 2025',color:'primary-container',icon:'design_services',credId:'RCRT-2025-FIG-7842'},
+  {title:'UX Research Pro',issuer:'OpenHire Verified',date:'Dec 5, 2024',color:'secondary',icon:'manage_search',credId:'RCRT-2024-UXR-4421'},
+  {title:'Design Systems L3',issuer:'OpenHire Verified',date:'Nov 18, 2024',color:'tertiary-container',icon:'grid_view',credId:'RCRT-2024-DS3-1193'},
+];
+const MENTEES_DATA = [
+  {name:'Elena Vance',role:'Product Designer',target:'Lead Designer',readiness:92,status:'active',applied:4,initials:'EV',color:'primary-container',flag:false},
+  {name:'Marcus Thorne',role:'Full Stack Dev',target:'Senior Engineer',readiness:68,status:'flagged',applied:2,initials:'MT',color:'secondary',flag:true},
+  {name:'Sarah Jenkins',role:'Junior Designer',target:'Mid Designer',readiness:78,status:'active',applied:3,initials:'SJ',color:'tertiary-container',flag:false},
+  {name:'Alex Chen',role:'Senior UX Arch',target:'Staff Designer',readiness:88,status:'active',applied:8,initials:'AC',color:'primary-container',flag:false},
+];
+const SESSIONS_DATA = [
+  {mentee:'Alex Chen',type:'Career Strategy Review',date:'Today',time:'2:00 PM',duration:'60 min',initials:'AC',color:'primary-container'},
+  {mentee:'Sarah Jenkins',type:'Final Interview Prep',date:'Tomorrow',time:'10:30 AM',duration:'45 min',initials:'SJ',color:'tertiary-container'},
+  {mentee:'Elena Vance',type:'Portfolio Review',date:'Jan 28',time:'3:00 PM',duration:'60 min',initials:'EV',color:'primary-container'},
+  {mentee:'Marcus Thorne',type:'Negotiation Coaching',date:'Jan 30',time:'11:00 AM',duration:'30 min',initials:'MT',color:'secondary'},
+];
+const RESOURCES_DATA = [
+  {title:'Design Leadership Framework',type:'PDF Guide',icon:'picture_as_pdf',color:'red',desc:'15-page guide for senior designers moving into leadership.'},
+  {title:'Interview Prep Scorecard',type:'Template',icon:'fact_check',color:'primary-container',desc:'AI-generated scorecard to prep mentees for senior interviews.'},
+  {title:'Salary Negotiation Scripts',type:'Document',icon:'payments',color:'green',desc:'Proven scripts for negotiating Staff and Principal-level offers.'},
+  {title:'30-60-90 Day Plan Template',type:'Template',icon:'calendar_month',color:'secondary',desc:'Onboarding plan template for mentees starting new roles.'},
+  {title:'Stakeholder Mapping Canvas',type:'Template',icon:'hub',color:'tertiary-container',desc:'Visual canvas for mapping stakeholders and influence levels.'},
+  {title:'Career Roadmap Workbook',type:'Workbook',icon:'route',color:'yellow',desc:'Interactive workbook for plotting 1-3 year career trajectories.'},
+];
+
+// ═══ ROLE SWITCH ═══
+let currentRole = 'seeker';
+function switchRole(role) {
+  currentRole = role;
+  document.getElementById('role-seeker').classList.toggle('active', role==='seeker');
+  document.getElementById('role-mentor').classList.toggle('active', role==='mentor');
+  document.getElementById('sidebar-seeker').style.display = role==='seeker' ? 'flex' : 'none';
+  document.getElementById('sidebar-mentor').style.display = role==='mentor' ? 'flex' : 'none';
+  // Show correct default page
+  if(role==='seeker') navigate('seeker-dashboard', document.querySelector('[data-page="seeker-dashboard"]'));
+  else navigate('mentor-dashboard', document.querySelector('[data-page="mentor-dashboard"]'));
+}
+
+// ═══ NAVIGATION ═══
+const MENTOR_PAGES = ['mentor-dashboard','mentees','sessions','resources','earnings','mentor-profile'];
+function navigate(page, linkEl) {
+  document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); p.style.display='none'; });
+  const pg = document.getElementById('page-'+page);
+  if(pg) { pg.style.display='block'; pg.classList.add('active'); }
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  if(linkEl) linkEl.classList.add('active');
+  else { const f=document.querySelector(`[data-page="${page}"]`); if(f) f.classList.add('active'); }
+  // Render dynamic content
+  if(page==='skillup') renderCourses();
+  if(page==='mentors') renderMentors();
+  if(page==='assessments') renderAssessments();
+  if(page==='certificates') renderCerts();
+  if(page==='mentees') renderMentees();
+  if(page==='sessions') renderSessions();
+  if(page==='resources') renderResources();
+  window.scrollTo(0,0);
+}
+
+// ═══ RENDERS ═══
+function renderCourses() {
+  const g=document.getElementById('courses-grid'); if(!g)return;
+  const search=document.getElementById('course-search')?.value?.toLowerCase()||'';
+  let data=COURSES_DATA.filter(c=>!search||c.title.toLowerCase().includes(search)||c.track.toLowerCase().includes(search));
+  g.innerHTML=data.map(c=>`
+    <div class="course-card bg-surface-container/40 rounded-2xl border border-white/5 overflow-hidden hover:border-${c.color}/25 transition-all" onclick="showCourseModal('${c.title}','${c.track}',${c.xp},'${c.level}')">
+      <div class="h-32 flex items-center justify-center relative" style="background:linear-gradient(135deg,rgba(0,0,0,0.2),rgba(0,0,0,0.1));">
+        <span class="material-symbols-outlined text-${c.color} text-5xl">${c.icon}</span>
+        <div class="absolute top-2 right-2 flex items-center gap-1 bg-black/50 rounded-full px-2 py-0.5"><span class="star">★</span><span class="text-xs text-white">${c.rating}</span></div>
+        <div class="absolute top-2 left-2 chip chip-${c.color==='primary-container'?'cyan':c.color==='secondary'?'purple':'neutral'} text-[10px]">${c.level}</div>
+        ${c.free?'<div class="absolute bottom-2 left-2 chip chip-green text-[10px]">FREE</div>':''}
+      </div>
+      <div class="p-4">
+        <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">${c.track}</p>
+        <p class="text-sm font-bold text-white mb-1">${c.title}</p>
+        <p class="text-xs text-slate-400">${c.hours} · ${c.enrolled} enrolled</p>
+        <div class="flex justify-between items-center mt-3">
+          <span class="text-[10px] text-secondary font-bold">+${c.xp} XP</span>
+          <button class="btn-primary text-xs py-1.5 px-4" onclick="event.stopPropagation();enrollCourse('${c.title}')">Enroll ${c.free?'Free':'Now'} →</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderMentors() {
+  const g=document.getElementById('mentors-grid'); if(!g)return;
+  g.innerHTML=MENTORS_DATA.map(m=>`
+    <div class="mentor-card bg-surface-container/40 rounded-2xl p-5 border ${m.booked?'border-secondary/30 bg-secondary/5':'border-white/5 hover:border-secondary/25'} transition-all" onclick="showBookModal('${m.name}')">
+      <div class="flex justify-between items-start mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-${m.color}/30 to-secondary/20 flex items-center justify-center font-bold text-${m.color} text-sm border border-${m.color}/20">${m.initials}</div>
+          <div>
+            <p class="text-sm font-bold text-white">${m.name}</p>
+            <p class="text-xs text-slate-400">${m.title}</p>
+          </div>
+        </div>
+        <span class="chip ${m.match>=95?'chip-cyan':m.match>=90?'chip-purple':'chip-neutral'} text-[10px]">${m.match}%</span>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">${m.specialty}</p>
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-1"><span class="star">★</span><span class="text-xs text-slate-400">${m.rating} (${m.reviews} reviews)</span></div>
+        <span class="text-sm font-bold text-white">${m.rate}</span>
+      </div>
+      ${m.booked?
+        `<button class="w-full py-2 rounded-lg border border-green-500/30 bg-green-500/10 text-xs font-bold text-green-400 cursor-default">✓ Active Mentor</button>`:
+        `<button class="btn-primary w-full py-2 text-sm" onclick="event.stopPropagation();showBookModal('${m.name}')">Book Session</button>`
+      }
+    </div>`).join('');
+}
+
+function renderAssessments() {
+  const l=document.getElementById('assessments-list'); if(!l)return;
+  l.innerHTML=ASSESSMENTS_DATA.map(a=>`
+    <div class="flex items-center gap-4 p-4 bg-surface-container/40 rounded-2xl border ${a.status==='passed'?'border-green-500/20':a.status==='failed'?'border-red-500/20':'border-white/5'} mb-3 cursor-pointer hover:bg-surface-container/60 transition-all" onclick="startAssessment('${a.title}')">
+      <div class="w-10 h-10 rounded-xl ${a.status==='passed'?'bg-green-500/20':a.status==='failed'?'bg-red-500/20':'bg-surface-container-high'} flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined ${a.status==='passed'?'text-green-400':a.status==='failed'?'text-red-400':'text-slate-400'} text-base">${a.status==='passed'?'check_circle':a.status==='failed'?'cancel':'quiz'}</span>
+      </div>
+      <div class="flex-1">
+        <div class="flex justify-between items-start">
+          <div><p class="text-sm font-bold text-white">${a.title}</p><p class="text-xs text-slate-400">${a.level} · ${a.questions} questions · ${a.time} · Pass: ${a.pass}%</p></div>
+          <div class="text-right">
+            ${a.status==='passed'?`<span class="chip chip-green text-[10px]">Passed · ${a.score}%</span>`:
+              a.status==='failed'?`<span class="chip chip-red text-[10px]">Failed · ${a.score}%</span>`:
+              '<span class="chip chip-neutral text-[10px]">Not Started</span>'}
+          </div>
+        </div>
+      </div>
+      <button class="btn-${a.status==='passed'?'ghost':'primary'} text-xs py-1.5 px-4 flex-shrink-0" onclick="event.stopPropagation();startAssessment('${a.title}')">
+        ${a.status==='passed'?'Retake':a.status==='failed'?'Retry':'Start'}
+      </button>
+    </div>`).join('');
+}
+
+function renderCerts() {
+  const g=document.getElementById('certs-grid'); if(!g)return;
+  g.innerHTML=CERTS_DATA.map(c=>`
+    <div class="card-hover p-5 rounded-2xl border border-${c.color}/25 bg-gradient-to-br from-${c.color}/8 to-surface-container/40 cursor-pointer" onclick="showCertModal('${c.title}')">
+      <div class="flex items-start gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-${c.color}/20 flex items-center justify-center border border-${c.color}/20"><span class="material-symbols-outlined text-${c.color}">${c.icon}</span></div>
+        <div><p class="text-sm font-bold text-white">${c.title}</p><p class="text-xs text-slate-400">${c.issuer}</p></div>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">Issued ${c.date}</p>
+      <p class="text-[10px] text-slate-600 mb-3">ID: ${c.credId}</p>
+      <div class="flex gap-2">
+        <button class="btn-ghost text-xs flex-1" onclick="event.stopPropagation();showToast('Downloading certificate...')">Download</button>
+        <button class="btn-ghost text-xs flex-1" onclick="event.stopPropagation();showToast('Added to LinkedIn!')">LinkedIn</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderMentees() {
+  const g=document.getElementById('mentees-grid'); if(!g)return;
+  g.innerHTML=MENTEES_DATA.map(m=>`
+    <div class="bg-surface-container/40 rounded-2xl p-5 border ${m.flag?'border-red-500/25':'border-white/5'} hover:bg-surface-container/60 transition-all cursor-pointer" onclick="showMenteeDetail('${m.name}')">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-${m.color}/30 to-secondary/20 flex items-center justify-center text-sm font-bold text-${m.color} border border-${m.color}/20">${m.initials}</div>
+          <div><h4 class="font-headline font-bold text-white">${m.name}</h4><p class="text-xs text-slate-400">${m.role} → ${m.target}</p></div>
+        </div>
+        <span class="chip ${m.flag?'chip-red':m.status==='active'?'chip-green':'chip-neutral'} text-[10px]">${m.flag?'Flagged':m.status==='active'?'On Track':'Inactive'}</span>
+      </div>
+      <div class="mb-3">
+        <div class="flex justify-between text-xs mb-1"><span class="text-slate-400">Readiness Score</span><span class="${m.readiness>=80?'text-green-400':m.readiness>=65?'text-yellow-400':'text-red-400'} font-bold">${m.readiness}%</span></div>
+        <div class="progress-bar"><div style="width:${m.readiness}%;height:100%;background:${m.readiness>=80?'#10b981':m.readiness>=65?'#f59e0b':'#ef4444'};border-radius:3px;"></div></div>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">Applied to ${m.applied} positions this month</p>
+      <div class="flex gap-2">
+        <button class="btn-primary flex-1 text-xs py-2" onclick="event.stopPropagation();showToast('Opening ${m.name} full profile...')">View Profile</button>
+        <button class="btn-ghost text-xs px-3" onclick="event.stopPropagation();showToast('Opening video call...')"><span class="material-symbols-outlined text-sm">videocam</span></button>
+        <button class="btn-ghost text-xs px-3" onclick="event.stopPropagation();showSessionNotesModal('${m.name}')"><span class="material-symbols-outlined text-sm">edit_note</span></button>
+      </div>
+    </div>`).join('');
+}
+
+function renderSessions() {
+  const l=document.getElementById('sessions-list'); if(!l)return;
+  l.innerHTML=SESSIONS_DATA.map(s=>`
+    <div class="flex items-center gap-4 p-5 bg-surface-container/40 rounded-2xl border border-white/5 hover:border-${s.color}/25 transition-all cursor-pointer" onclick="showToast('Opening session details...')">
+      <div class="w-12 h-12 rounded-xl bg-${s.color}/20 flex items-center justify-center font-bold text-${s.color} text-sm flex-shrink-0">${s.initials}</div>
+      <div class="flex-1">
+        <p class="text-base font-bold text-white">${s.mentee}</p>
+        <p class="text-sm text-slate-400">${s.type} · ${s.duration}</p>
+        <p class="text-xs text-slate-500 mt-0.5">${s.date} · ${s.time}</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn-primary text-xs py-2 px-4" onclick="event.stopPropagation();showToast('Joining call with ${s.mentee}...')">Join</button>
+        <button class="btn-ghost text-xs" onclick="event.stopPropagation();showSessionNotesModal('${s.mentee}')">Notes</button>
+        <button class="btn-ghost text-xs" onclick="event.stopPropagation();showToast('Rescheduling...')">Reschedule</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderResources() {
+  const g=document.getElementById('resources-grid'); if(!g)return;
+  g.innerHTML=RESOURCES_DATA.map(r=>`
+    <div class="card-hover bg-surface-container/40 rounded-2xl p-5 border border-white/5 hover:border-secondary/25 transition-all" onclick="showToast('Opening ${r.title}...')">
+      <div class="w-12 h-12 rounded-xl bg-${r.color==='primary-container'?'primary-container/20':r.color==='secondary'?'secondary/20':r.color==='tertiary-container'?'tertiary-container/20':r.color==='green'?'green-500/20':r.color==='red'?'red-500/20':'yellow-500/20'} flex items-center justify-center mb-3 border border-white/5">
+        <span class="material-symbols-outlined text-${r.color==='primary-container'?'primary-container':r.color==='secondary'?'secondary':r.color==='tertiary-container'?'tertiary-container':r.color==='green'?'green-400':r.color==='red'?'red-400':'yellow-400'}">${r.icon}</span>
+      </div>
+      <span class="chip chip-neutral text-[10px] mb-2">${r.type}</span>
+      <p class="text-sm font-bold text-white mt-2 mb-1">${r.title}</p>
+      <p class="text-xs text-slate-500 leading-relaxed mb-4">${r.desc}</p>
+      <div class="flex gap-2">
+        <button class="btn-ghost text-xs flex-1" onclick="event.stopPropagation();showToast('Sending ${r.title} to mentee...')">Send to Mentee</button>
+        <button class="btn-ghost text-xs px-3" onclick="event.stopPropagation();showToast('Opening ${r.title}...')"><span class="material-symbols-outlined text-sm">open_in_new</span></button>
+      </div>
+    </div>`).join('');
+}
+
+// ═══ MODAL HELPERS ═══
+function showBookModal(name){document.getElementById('book-mentor-name').textContent=name;openModal('modal-book-mentor');}
+function showCourseModal(title,track,xp,level){document.getElementById('modal-course-title').textContent=title;document.getElementById('modal-course-track').textContent=track;document.getElementById('modal-course-badge').textContent=level;openModal('modal-course');}
+function showCertModal(title){document.getElementById('cert-title').textContent=title;openModal('modal-certificate');}
+function showSessionModal(mentor,type,date,time){document.getElementById('modal-session-info').textContent=mentor+' · '+type;document.getElementById('modal-session-date').textContent=date;document.getElementById('modal-session-time').textContent=time;openModal('modal-session');}
+function showChallengeModal(title,mentee,detail){document.getElementById('challenge-title').textContent=title;document.getElementById('challenge-mentee').textContent=mentee;document.getElementById('challenge-detail').textContent=detail;openModal('modal-challenge');}
+function showSessionNotesModal(name){document.getElementById('notes-mentee-name').textContent=name;openModal('modal-session-notes');}
+function showCustomCurriculumModal(){openModal('modal-curriculum');}
+function showAddMenteeModal(){openModal('modal-add-mentee');}
+function showScheduleSessionModal(){openModal('modal-schedule-session');}
+function showLogoutModal(){openModal('modal-logout');}
+function startAssessment(title){document.getElementById('modal-assessment-title').textContent=title;openModal('modal-assessment');}
+function showMenteeDetail(name){showToast('Loading full intelligence profile for '+name+'...');}
+
+function openModal(id){document.getElementById(id)?.classList.add('open');}
+function closeModal(id){document.getElementById(id)?.classList.remove('open');}
+document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});});
+
+// ═══ ACTIONS ═══
+function enrollCourse(name){closeModal('modal-course');showToast('✅ Enrolled in: '+name+'. Starting now!');navigate('skillup',null);}
+function enrollFromModal(){const t=document.getElementById('modal-course-title').textContent;closeModal('modal-course');showToast('✅ Enrolled in: '+t);navigate('skillup',null);}
+function bookSession(){closeModal('modal-book-mentor');showToast('✅ Session booked! Confirmation sent to your email.');}
+function beginAssessment(){closeModal('modal-assessment');showToast('🚀 Assessment started — good luck!');}
+function generatePath(){closeModal('modal-curriculum');showToast('🧠 Oracle is generating your custom path...');}
+function addMentee(){closeModal('modal-add-mentee');showToast('✅ Mentee added! Onboarding email sent.');}
+function scheduleSession(){closeModal('modal-schedule-session');showToast('✅ Session scheduled — invite sent!');}
+function selectSessionType(el){el.classList.add('border-secondary/60','bg-secondary/10');}
+function selectSlot(el){document.querySelectorAll('.grid button').forEach(b=>{b.classList.remove('bg-secondary/10','border-secondary/30','text-white');b.classList.add('bg-surface-container-lowest','border-white/5','text-slate-300');});el.classList.add('bg-secondary/10','border-secondary/30','text-white');}
+function filterCourses(){renderCourses();}
+
+function sendMentorMsg(e){if(e.key==='Enter')sendMentorMsgBtn();}
+function sendMentorMsgBtn(){
+  const input=document.getElementById('mentor-chat-input');
+  const msg=input.value.trim();if(!msg)return;
+  const msgs=document.getElementById('mentor-chat-messages');
+  msgs.innerHTML+=`<div class="flex gap-2 flex-row-reverse"><div class="bg-primary-container/10 border border-primary-container/20 rounded-2xl rounded-tr-none p-3 text-xs text-primary-container max-w-[75%]">${msg}</div></div>`;
+  input.value='';
+  setTimeout(()=>{msgs.innerHTML+=`<div class="flex gap-2"><div class="w-7 h-7 rounded-full bg-secondary/20 flex items-center justify-center text-[10px] font-bold text-secondary flex-shrink-0">AC</div><div class="bg-surface-container rounded-2xl rounded-tl-none p-3 text-xs text-slate-300 max-w-[75%]">Thanks for the message! I'll review and get back to you.</div></div>`;msgs.scrollTop=msgs.scrollHeight;},800);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// ═══ TOAST ═══
+let toastTimer;
+function showToast(msg){clearTimeout(toastTimer);document.getElementById('toast-msg').textContent=msg;document.getElementById('toast').classList.add('show');toastTimer=setTimeout(()=>document.getElementById('toast').classList.remove('show'),3200);}
+
+// ═══ INIT ═══
+navigate('seeker-dashboard', document.querySelector('[data-page="seeker-dashboard"]'));
+renderCourses();renderMentors();renderAssessments();renderCerts();renderMentees();renderSessions();renderResources();
+</script>
+</body>
+</html>
+      <p class="text-sm text-slate-300">15 years in product leadership, helping PMs make it to Director and beyond. Specializing in career pivots, executive presence, and offer negotiation. Previously at Google, Spotify, and two YC startups.</p>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-surface-container-high rounded-xl p-3 text-center"><p class="text-sm font-bold">127</p><p class="text-[9px] text-slate-400">Mentees</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3 text-center"><p class="text-sm font-bold text-green-400">92%</p><p class="text-[9px] text-slate-400">Goal achieved</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3 text-center"><p class="text-sm font-bold">$150/hr</p><p class="text-[9px] text-slate-400">Rate</p></div>
+      </div>
+      <div><h4 class="text-xs font-semibold font-headline text-slate-400 uppercase tracking-wider mb-2">Reviews</h4>
+        <div class="space-y-2">
+          <div class="p-3 bg-surface-container-high rounded-xl"><div class="flex justify-between mb-1"><p class="text-xs font-semibold">Alex J.</p><span class="text-yellow-400 text-[10px]">★★★★★</span></div><p class="text-[10px] text-slate-400">Diana helped me go from Sr. PM to Director in 6 months. Her interview prep alone was worth 10x the price.</p></div>
+          <div class="p-3 bg-surface-container-high rounded-xl"><div class="flex justify-between mb-1"><p class="text-xs font-semibold">Priya K.</p><span class="text-yellow-400 text-[10px]">★★★★★</span></div><p class="text-[10px] text-slate-400">Negotiated $40k more in comp after one session. Absolutely brilliant coach.</p></div>
+        </div>
+      </div>
+      <button onclick="om('modalBookMentor'); cm('modalMentorProfile')" class="w-full py-3 bg-gradient-to-r from-[#00E5FF] to-[#00b2cc] text-[#001f24] font-bold rounded-xl text-sm font-label">Book Session — $150/hr</button>
+    </div>
+  </div>
+</div>
+
+<!-- Start Assessment -->
+<div id="modalStartAssessment" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalStartAssessment')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-2xl" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Data Analytics for PMs</h3><button onclick="cm('modalStartAssessment')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-5">
+      <div class="flex justify-between text-xs text-slate-400 mb-2"><span>Question 1 of 50</span><span class="text-[#00E5FF]">59:42 remaining</span></div>
+      <div class="h-1.5 bg-surface-container-high rounded-full"><div class="h-full bg-[#00E5FF] rounded-full" style="width:2%"></div></div>
+      <div class="p-4 bg-surface-container-high rounded-2xl">
+        <p class="text-sm font-semibold mb-4">A product's 7-day retention drops from 42% to 38%. Which metric should you examine first to diagnose the problem?</p>
+        <div class="space-y-2" id="quizOptions">
+          <button onclick="selectAnswer(this,'a')" class="w-full text-left p-3 bg-surface-container rounded-xl text-sm border border-white/5 hover:border-[#00E5FF]/30 font-label">A. Daily Active Users (DAU)</button>
+          <button onclick="selectAnswer(this,'b')" class="w-full text-left p-3 bg-surface-container rounded-xl text-sm border border-white/5 hover:border-[#00E5FF]/30 font-label">B. Cohort retention curves by acquisition channel</button>
+          <button onclick="selectAnswer(this,'c')" class="w-full text-left p-3 bg-surface-container rounded-xl text-sm border border-white/5 hover:border-[#00E5FF]/30 font-label">C. Monthly recurring revenue</button>
+          <button onclick="selectAnswer(this,'d')" class="w-full text-left p-3 bg-surface-container rounded-xl text-sm border border-white/5 hover:border-[#00E5FF]/30 font-label">D. Feature adoption rate</button>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="cm('modalStartAssessment'); toast('Assessment paused — progress saved')" class="flex-1 py-3 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest">Pause & Save</button>
+        <button onclick="toast('Moving to next question...'); cm('modalStartAssessment')" class="flex-1 py-3 bg-gradient-to-r from-[#00E5FF] to-[#00b2cc] text-[#001f24] font-bold rounded-xl text-sm font-label">Next Question →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Certificate -->
+<div id="modalViewCertificate" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalViewCertificate')">
+  <div class="bg-surface-container border border-green-500/20 rounded-3xl w-full max-w-lg" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Certificate of Completion</h3><button onclick="cm('modalViewCertificate')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6">
+      <div class="bg-gradient-to-br from-surface-container-high to-surface-container-highest border-2 border-[#00E5FF]/30 rounded-2xl p-8 text-center mb-5">
+        <span class="material-symbols-outlined text-5xl text-[#00E5FF] mb-3 block">workspace_premium</span>
+        <p class="text-[10px] text-slate-400 tracking-widest uppercase mb-2">OpenHire Certified</p>
+        <h3 class="text-xl font-bold font-headline text-on-surface mb-1">Alex Johnson</h3>
+        <p class="text-sm text-slate-400 mb-4">has successfully completed</p>
+        <h4 class="text-lg font-bold text-[#00E5FF] font-headline mb-1">PM Fundamentals</h4>
+        <p class="text-xs text-slate-400">Score: 88% · Issued January 15, 2026</p>
+        <div class="mt-4 pt-4 border-t border-white/10"><p class="text-[9px] text-slate-500">Certificate ID: CERT-2026-PM-00124</p></div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="toast('Downloading PDF...')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest">Download PDF</button>
+        <button onclick="toast('Added to LinkedIn!')" class="flex-1 py-2.5 bg-blue-500 text-white font-bold rounded-xl text-sm font-label">Add to LinkedIn</button>
+        <button onclick="toast('Share link copied!')" class="flex-1 py-2.5 bg-[#00E5FF]/10 text-[#00E5FF] rounded-xl text-sm font-label">Share Link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Path Customize -->
+<div id="modalPathCustomize" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalPathCustomize')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Customize Learning Path</h3><button onclick="cm('modalPathCustomize')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Career Goal</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>Sr. PM → Director</option><option>PM → Sr. PM</option><option>Director → VP</option><option>Engineer → PM</option></select></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Weekly Hours</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>2–3 hrs</option><option>4–6 hrs</option><option>7+ hrs</option></select></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-2">Priority Focus Areas</label>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleChip(this)" class="text-xs bg-[#00E5FF]/10 text-[#00E5FF] px-3 py-1.5 rounded-full border border-[#00E5FF]/30 font-label">Data & Analytics</button>
+          <button onclick="toggleChip(this)" class="text-xs bg-surface-container-high text-slate-300 px-3 py-1.5 rounded-full font-label">Leadership</button>
+          <button onclick="toggleChip(this)" class="text-xs bg-surface-container-high text-slate-300 px-3 py-1.5 rounded-full font-label">Technical PM</button>
+          <button onclick="toggleChip(this)" class="text-xs bg-surface-container-high text-slate-300 px-3 py-1.5 rounded-full font-label">GTM</button>
+        </div>
+      </div>
+      <button onclick="toast('Path regenerated by Oracle!'); cm('modalPathCustomize')" class="w-full py-3 bg-gradient-to-r from-[#00E5FF] to-[#00b2cc] text-[#001f24] font-bold rounded-xl text-sm font-label">Regenerate Path</button>
+    </div>
+  </div>
+</div>
+
+<!-- Session Detail (Mentor side) -->
+<div id="modalSessionDetail" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalSessionDetail')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-lg" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Session Details</h3><button onclick="cm('modalSessionDetail')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00E5FF] to-blue-600 flex items-center justify-center text-white font-bold text-lg">A</div><div><h4 class="font-bold font-headline">Alex Johnson</h4><p class="text-sm text-slate-400">Interview Prep + Offer Negotiation · 60 min</p></div></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Date</p><p class="text-sm font-semibold">Mar 27, 2026</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Time</p><p class="text-sm font-semibold">3:00 PM PST</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Format</p><p class="text-sm font-semibold">Zoom</p></div>
+        <div class="bg-surface-container-high rounded-xl p-3"><p class="text-[9px] text-slate-400">Fee</p><p class="text-sm font-semibold text-green-400">$150</p></div>
+      </div>
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Session Notes</label><textarea class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-3 text-xs resize-none h-20 outline-none font-body" placeholder="Add prep notes, goals, or agenda for this session..."></textarea></div>
+      <div class="flex gap-3">
+        <button onclick="om('modalRescheduleSession'); cm('modalSessionDetail')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Reschedule</button>
+        <button onclick="toast('Joining Zoom...'); cm('modalSessionDetail')" class="flex-1 py-2.5 bg-gradient-to-r from-[#00E5FF] to-[#00b2cc] text-[#001f24] font-bold rounded-xl text-sm font-label">Join Session</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mentee Detail -->
+<div id="modalMenteeDetail" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalMenteeDetail')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Mentee Profile — Alex Johnson</h3><button onclick="cm('modalMenteeDetail')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="flex items-center gap-4"><div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#00E5FF] to-blue-600 flex items-center justify-center text-white font-bold text-xl">A</div><div><h4 class="font-bold font-headline">Alex Johnson</h4><p class="text-slate-400 text-sm">Sr. PM · Targeting Director of Product</p></div></div>
+      <div><h4 class="text-xs font-semibold font-headline text-slate-400 uppercase tracking-wider mb-2">Progress Velocity</h4>
+        <div class="space-y-2">
+          <div><div class="flex justify-between text-xs mb-1"><span>Data Analytics</span><span class="text-[#00E5FF]">68%</span></div><div class="h-1.5 bg-surface-container-high rounded-full"><div class="h-full bg-[#00E5FF] rounded-full" style="width:68%"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span>Leadership</span><span class="text-green-400">82%</span></div><div class="h-1.5 bg-surface-container-high rounded-full"><div class="h-full bg-green-400 rounded-full" style="width:82%"></div></div></div>
+        </div>
+      </div>
+      <div><h4 class="text-xs font-semibold font-headline text-slate-400 uppercase tracking-wider mb-2">Upcoming Interviews</h4>
+        <div class="p-3 bg-surface-container-high rounded-xl"><p class="text-xs font-semibold">Stripe · Round 2 · Tomorrow 2pm</p><p class="text-[9px] text-slate-400">Technical Product Sense</p></div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="om('modalSessionDetail'); cm('modalMenteeDetail')" class="flex-1 py-2.5 bg-[#00E5FF]/10 text-[#00E5FF] rounded-xl text-sm font-label">Add Notes</button>
+        <button onclick="om('modalBookMentor'); cm('modalMenteeDetail')" class="flex-1 py-2.5 bg-gradient-to-r from-[#00E5FF] to-[#00b2cc] text-[#001f24] font-bold rounded-xl text-sm font-label">Schedule Session</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Oracle-Flagged Challenge -->
+<div id="modalMenteeChallenge" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalMenteeChallenge')">
+  <div class="bg-surface-container border border-red-500/20 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-red-400">warning</span><h3 class="text-lg font-bold font-headline">Oracle Flag — Alex Johnson</h3></div><button onclick="cm('modalMenteeChallenge')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl">
+        <p class="text-sm font-semibold text-red-400 mb-2">Interview Anxiety Detected</p>
+        <p class="text-xs text-slate-300">Oracle detected a 31% drop in session engagement and vocabulary patterns consistent with high-stakes anxiety in the last 2 sessions. Stripe interview is tomorrow.</p>
+      </div>
+      <div><h4 class="text-xs font-semibold font-headline text-slate-400 uppercase mb-2">Suggested Actions</h4>
+        <div class="space-y-2">
+          <button onclick="toast('Check-in message sent to Alex')" class="w-full flex items-center gap-2 p-2.5 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest text-left"><span class="material-symbols-outlined text-[#00E5FF] text-sm">message</span>Send a supportive check-in message</button>
+          <button onclick="om('modalSessionDetail'); cm('modalMenteeChallenge')" class="w-full flex items-center gap-2 p-2.5 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest text-left"><span class="material-symbols-outlined text-secondary text-sm">video_call</span>Schedule emergency 30-min confidence session</button>
+          <button onclick="toast('Interview resource pack sent')" class="w-full flex items-center gap-2 p-2.5 bg-surface-container-high rounded-xl text-xs font-label hover:bg-surface-container-highest text-left"><span class="material-symbols-outlined text-green-400 text-sm">send</span>Send interview resource pack</button>
+        </div>
+      </div>
+      <button onclick="toast('All actions taken!'); cm('modalMenteeChallenge')" class="w-full py-3 bg-red-500/20 text-red-400 font-bold rounded-xl text-sm font-label hover:bg-red-500/30">Take All Actions</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reschedule Session -->
+<div id="modalRescheduleSession" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalRescheduleSession')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-sm p-6" onclick="event.stopPropagation()">
+    <div class="flex justify-between mb-5"><h3 class="font-bold font-headline">Reschedule Session</h3><button onclick="cm('modalRescheduleSession')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">New Date</label><input type="date" class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"/></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">New Time</label><input type="time" class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"/></div>
+      <button onclick="toast('Session rescheduled + both parties notified'); cm('modalRescheduleSession')" class="w-full py-3 bg-[#00E5FF] text-[#001f24] font-bold rounded-xl text-sm font-label">Confirm Reschedule</button>
+    </div>
+  </div>
+</div>
+
+<!-- Prep Notes -->
+<div id="modalPrepNotes" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalPrepNotes')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Session Prep Notes</h3><button onclick="cm('modalPrepNotes')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Goals for This Session</label><textarea class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-3 text-sm resize-none h-24 outline-none font-body" placeholder="What do you want to cover?">1. Interview prep for Stripe Round 2
+2. Ask about offer negotiation leverage
+3. Get feedback on my Stripe product sense answer</textarea></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Questions to Ask</label><textarea class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-3 text-sm resize-none h-20 outline-none font-body" placeholder="Questions for your mentor..."></textarea></div>
+      <button onclick="toast('Prep notes saved!'); cm('modalPrepNotes')" class="w-full py-3 bg-[#00E5FF] text-[#001f24] font-bold rounded-xl text-sm font-label">Save Notes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Session Notes (past) -->
+<div id="modalSessionNotes" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalSessionNotes')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Session Notes — Marcus Reid</h3><button onclick="cm('modalSessionNotes')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-4">
+      <div class="p-4 bg-surface-container-high rounded-2xl"><p class="text-xs text-slate-400 mb-2">Mar 10, 2026 · 45 min · PM Interview Prep</p>
+        <p class="text-sm text-on-surface leading-relaxed">Marcus recommended leading with the CIRCLES framework for all product design questions. Key insight: always quantify the user problem before jumping to solutions. Practiced the "improve Stripe Radar" question — focus on false positive reduction for small merchants.</p>
+      </div>
+      <div class="p-3 bg-[#00E5FF]/10 border border-[#00E5FF]/20 rounded-xl"><p class="text-xs text-[#00E5FF] font-semibold mb-1">Action Items from Session</p><ul class="text-xs text-slate-300 space-y-1"><li>• Practice 3 more product design questions this week</li><li>• Research Stripe's recent launches for Round 2</li><li>• Prepare 2 STAR stories about leading cross-functional teams</li></ul></div>
+      <button onclick="om('modalBookMentor'); cm('modalSessionNotes')" class="w-full py-2.5 bg-[#00E5FF]/10 text-[#00E5FF] rounded-xl text-sm font-label hover:bg-[#00E5FF]/20">Book Follow-up Session</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Session / Availability (Mentor) -->
+<div id="modalAddSession" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalAddSession')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-sm p-6" onclick="event.stopPropagation()">
+    <div class="flex justify-between mb-5"><h3 class="font-bold font-headline">Add Availability</h3><button onclick="cm('modalAddSession')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Date</label><input type="date" class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"/></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Start Time</label><input type="time" class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"/></div>
+      <div><label class="text-xs text-slate-400 font-label block mb-1.5">Duration</label><select class="w-full bg-surface-container-high border border-white/5 rounded-xl px-4 py-2.5 text-sm outline-none font-label"><option>30 min</option><option>45 min</option><option selected>60 min</option><option>90 min</option></select></div>
+      <button onclick="toast('Availability slot added!'); cm('modalAddSession')" class="w-full py-3 bg-secondary text-white font-bold rounded-xl text-sm font-label">Add Slot</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Content -->
+<div id="modalCreateContent" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalCreateContent')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-md" onclick="event.stopPropagation()">
+    <div class="p-6 border-b border-white/5 flex justify-between"><h3 class="text-lg font-bold font-headline">Create Content</h3><button onclick="cm('modalCreateContent')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-6 space-y-3">
+      <button onclick="toast('Opening video upload...'); cm('modalCreateContent')" class="w-full flex items-center gap-3 p-4 bg-surface-container-high rounded-2xl hover:bg-surface-container-highest text-left"><span class="material-symbols-outlined text-[#00E5FF] text-xl">video_call</span><div><p class="text-sm font-semibold">Upload Video</p><p class="text-xs text-slate-400">Courses, talks, walkthroughs</p></div></button>
+      <button onclick="toast('Opening article editor...'); cm('modalCreateContent')" class="w-full flex items-center gap-3 p-4 bg-surface-container-high rounded-2xl hover:bg-surface-container-highest text-left"><span class="material-symbols-outlined text-secondary text-xl">article</span><div><p class="text-sm font-semibold">Write Article</p><p class="text-xs text-slate-400">Guides, playbooks, frameworks</p></div></button>
+      <button onclick="toast('Opening resource builder...'); cm('modalCreateContent')" class="w-full flex items-center gap-3 p-4 bg-surface-container-high rounded-2xl hover:bg-surface-container-highest text-left"><span class="material-symbols-outlined text-green-400 text-xl">description</span><div><p class="text-sm font-semibold">Downloadable Resource</p><p class="text-xs text-slate-400">Templates, checklists, frameworks</p></div></button>
+    </div>
+  </div>
+</div>
+
+<!-- Notifications -->
+<div id="modalNotifications" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalNotifications')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-sm max-h-[80vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="p-5 border-b border-white/5 flex justify-between"><h3 class="font-bold font-headline">Notifications</h3><button onclick="cm('modalNotifications')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-4 space-y-2">
+      <div class="flex gap-3 p-3 bg-secondary/5 border border-secondary/10 rounded-xl"><span class="material-symbols-outlined text-secondary text-sm mt-0.5">event_available</span><div><p class="text-xs font-semibold">Session confirmed: Dr. Diana Lee · Mar 27</p><p class="text-[9px] text-slate-400">1 hour ago</p></div></div>
+      <div class="flex gap-3 p-3 bg-[#00E5FF]/5 border border-[#00E5FF]/10 rounded-xl"><span class="material-symbols-outlined text-[#00E5FF] text-sm mt-0.5">school</span><div><p class="text-xs font-semibold">New lesson unlocked: Amplitude Deep Dive</p><p class="text-[9px] text-slate-400">2 hours ago</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Support -->
+<div id="modalSupport" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalSupport')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-sm" onclick="event.stopPropagation()">
+    <div class="p-5 border-b border-white/5 flex justify-between"><h3 class="font-bold font-headline">Help & Support</h3><button onclick="cm('modalSupport')"><span class="material-symbols-outlined text-slate-400">close</span></button></div>
+    <div class="p-4 space-y-2">
+      <button onclick="toast('Opening help center...')" class="w-full flex items-center gap-3 p-3 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-[#00E5FF] text-sm">help_center</span>Help Center</button>
+      <button onclick="toast('Starting live chat...')" class="w-full flex items-center gap-3 p-3 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-green-400 text-sm">chat</span>Live Chat</button>
+      <button onclick="toast('Opening feedback form...')" class="w-full flex items-center gap-3 p-3 bg-surface-container-high rounded-xl text-sm font-label hover:bg-surface-container-highest"><span class="material-symbols-outlined text-secondary text-sm">rate_review</span>Send Feedback</button>
+    </div>
+  </div>
+</div>
+
+<!-- Logout -->
+<div id="modalLogout" class="modal fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="cmBg(event,'modalLogout')">
+  <div class="bg-surface-container border border-white/10 rounded-3xl w-full max-w-xs p-6 text-center" onclick="event.stopPropagation()">
+    <span class="material-symbols-outlined text-4xl text-slate-400 mb-3 block">logout</span>
+    <h3 class="font-bold font-headline mb-2">Sign out?</h3>
+    <p class="text-xs text-slate-400 mb-5">You'll be signed out of the Career Guidance portal.</p>
+    <div class="flex gap-3"><button onclick="cm('modalLogout')" class="flex-1 py-2.5 bg-surface-container-high rounded-xl text-sm font-label">Cancel</button><button onclick="toast('Signed out'); cm('modalLogout')" class="flex-1 py-2.5 bg-red-500 text-white font-bold rounded-xl text-sm font-label">Sign Out</button></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toastBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] toast-a" style="display:none">
+  <div class="bg-surface-container-highest border border-white/10 rounded-full px-5 py-3 text-sm font-label shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#00E5FF]"></span>
+    <span id="toastText">Done</span>
+  </div>
+</div>
+
+<script>
+// Mode toggle
+function setMode(mode) {
+  const isMentor = mode === 'mentor';
+  document.getElementById('seekerBadge').classList.toggle('hidden', isMentor);
+  document.getElementById('mentorBadge').classList.toggle('hidden', !isMentor);
+  document.getElementById('mentorBadge').classList.toggle('flex', isMentor);
+  document.getElementById('seekerNav').classList.toggle('hidden', isMentor);
+  document.getElementById('mentorNav').classList.toggle('hidden', !isMentor);
+  document.getElementById('seekerCta').classList.toggle('hidden', isMentor);
+  document.getElementById('mentorCta').classList.toggle('hidden', !isMentor);
+  document.getElementById('modeLabel').textContent = isMentor ? 'Career Guidance · Mentor' : 'Career Guidance · Seeker';
+  document.getElementById('btn-seeker').className = isMentor ? 'px-6 py-1.5 rounded-full text-sm font-label text-slate-400 hover:text-white bg-surface-container-high' : 'px-6 py-1.5 rounded-full text-sm font-label font-bold bg-[#00E5FF] text-[#001f24]';
+  document.getElementById('btn-mentor').className = isMentor ? 'px-6 py-1.5 rounded-full text-sm font-label font-bold bg-secondary text-[#001f24]' : 'px-6 py-1.5 rounded-full text-sm font-label text-slate-400 hover:text-white bg-surface-container-high';
+  show(isMentor ? 'mentor-dashboard' : 'skillup');
+}
+
+// Navigation
+function show(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('nav-active'));
+  const pg = document.getElementById('page-' + page);
+  if (pg) pg.classList.add('active');
+  const nb = document.querySelector(`[data-p="${page}"]`);
+  if (nb) nb.classList.add('nav-active');
+  window.scrollTo(0, 0);
+}
+
+// Modals
+function om(id) { const m = document.getElementById(id); if (m) m.classList.add('open'); }
+function cm(id) { const m = document.getElementById(id); if (m) m.classList.remove('open'); }
+function cmBg(e, id) { if (e.target === document.getElementById(id)) cm(id); }
+
+// Toast
+let tt;
+function toast(msg) {
+  const el = document.getElementById('toastBar');
+  document.getElementById('toastText').textContent = msg;
+  el.style.display = 'flex'; clearTimeout(tt);
+  tt = setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+// UI helpers
+function toggleSw(btn) {
+  const on = btn.classList.toggle('bg-[#00E5FF]');
+  btn.classList.toggle('bg-surface-container-high', !on);
+  const k = btn.querySelector('div');
+  if (k) { k.classList.toggle('right-0.5', on); k.classList.toggle('left-0.5', !on); }
+}
+function toggleChip(btn) {
+  const on = btn.classList.toggle('bg-[#00E5FF]/10');
+  btn.classList.toggle('text-[#00E5FF]', on);
+  btn.classList.toggle('border-[#00E5FF]/30', on);
+  btn.classList.toggle('bg-surface-container-high', !on);
+  btn.classList.toggle('text-slate-300', !on);
+}
+function toggleDay(btn) {
+  const on = btn.classList.toggle('bg-[#00E5FF]/10');
+  btn.classList.toggle('text-[#00E5FF]', on);
+  btn.classList.toggle('border-[#00E5FF]/30', on);
+  btn.classList.toggle('bg-surface-container-high', !on);
+  btn.classList.toggle('text-slate-400', !on);
+}
+function filterCat(btn, cat) {
+  btn.parentElement.querySelectorAll('button').forEach(b => {
+    b.className = 'text-xs bg-surface-container-high text-slate-300 px-3 py-1.5 rounded-full font-label';
+  });
+  btn.className = 'text-xs bg-[#00E5FF]/10 text-[#00E5FF] px-3 py-1.5 rounded-full font-label border border-[#00E5FF]/30';
+  toast('Showing: ' + cat + ' courses');
+}
+function selectSession(btn, dur) {
+  btn.parentElement.querySelectorAll('button').forEach(b => {
+    if (b.textContent.includes('Free')) b.className = 'py-3 text-xs bg-green-500/10 text-green-400 rounded-xl font-label';
+    else b.className = 'py-3 text-xs bg-surface-container-high rounded-xl font-label hover:bg-surface-container-highest';
+  });
+  if (dur === 'free') btn.className = 'py-3 text-xs bg-green-500/20 text-green-400 border border-green-500/40 rounded-xl font-label font-bold';
+  else btn.className = 'py-3 text-xs bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30 rounded-xl font-label font-bold';
+}
+function selectSlot(btn) {
+  btn.parentElement.querySelectorAll('button').forEach(b => {
+    b.className = 'py-2 text-xs bg-surface-container-high rounded-xl font-label hover:bg-surface-container-highest';
+  });
+  btn.className = 'py-2 text-xs bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30 rounded-xl font-label font-bold';
+}
+function selectAnswer(btn, opt) {
+  document.querySelectorAll('#quizOptions button').forEach(b => {
+    b.className = 'w-full text-left p-3 bg-surface-container rounded-xl text-sm border border-white/5 hover:border-[#00E5FF]/30 font-label';
+  });
+  btn.className = 'w-full text-left p-3 bg-[#00E5FF]/10 border border-[#00E5FF]/30 rounded-xl text-sm text-[#00E5FF] font-label font-bold';
+}
+</script>
+</body>
+</html>

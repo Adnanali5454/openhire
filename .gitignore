@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+.npm
+
+# Embedded Postgres data
+tmp-pg-data/
+
+# Test utilities
+test-api.sh
+qa-test.sh
+start-db.js
+
+# Build outputs
+dist/
+.next/
+out/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Prisma
+apps/backend/prisma/migrations/dev.db
+apps/backend/prisma/*.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Uploads
+apps/backend/uploads/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Next.js
+apps/web/.next/
+apps/admin/.next/
+apps/web/out/
+apps/admin/out/
+
+# Turbo
+.turbo/
+node_modules
