@@ -40,6 +40,7 @@
 - [Project layout](#project-layout)
 - [Wireframes](#wireframes)
 - [Troubleshooting](#troubleshooting)
+- [Known limits](#known-limits)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License and credit](#license-and-credit)
@@ -311,6 +312,17 @@ seeker portal, the recruiter portal, the career guidance portal and the platform
 | Database refused | `docker compose ps postgres` should be healthy; check `DATABASE_URL` |
 | Redis errors | `docker exec openhire_redis redis-cli ping` should answer `PONG` |
 | API will not start | The env validator prints the exact missing variable |
+
+## Known limits
+
+Being upfront saves you time:
+
+- **No automated test suites yet.** Today the apps are verified by strict type checks. Tests for the API and portals are on the roadmap.
+- **The local AI model needs about 16 GB of RAM.** On smaller machines set `AI_PROVIDER=anthropic` or `openai`.
+- **Not built yet:** S3-compatible storage for uploads, structured resume parsing with semantic candidate search, and multi-tenant mode for staffing agencies.
+- **Needs Node.js 20+ and Docker with Compose.**
+
+Found a gap? [Open an issue](https://github.com/Adnanali5454/openhire/issues).
 
 ## Roadmap
 
