@@ -23,8 +23,59 @@
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="OpenHire hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="OpenHire demo: the job board, the recruiter pipeline and candidates, and the job seeker dashboard, discovery, applications and resume builder" width="88%"></a>
+  <br><sub>Screen recording (48 s). Click for the full-quality MP4. Browses the public job board, then signs in as a recruiter (pipeline, candidates, jobs) and as a job seeker (dashboard, discovery, applications, resume builder).</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="OpenHire animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-home.png"><img src="docs/assets/01-home.png" alt="Home"></a><br><b>Home</b><br><sub>Marketing site for candidates and employers.</sub></td><td width="50%"><a href="docs/assets/02-jobs.png"><img src="docs/assets/02-jobs.png" alt="Job board"></a><br><b>Job board</b><br><sub>Search and filter open roles by type, level and salary.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-companies.png"><img src="docs/assets/03-companies.png" alt="Company pages"></a><br><b>Company pages</b><br><sub>Employer profiles with ratings and open roles.</sub></td><td width="50%"><a href="docs/assets/04-seeker-dashboard.png"><img src="docs/assets/04-seeker-dashboard.png" alt="Job seeker dashboard"></a><br><b>Job seeker dashboard</b><br><sub>Applications, interviews, offers and profile strength.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-seeker-discover.png"><img src="docs/assets/05-seeker-discover.png" alt="Job discovery"></a><br><b>Job discovery</b><br><sub>Search roles with AI-assisted matching.</sub></td><td width="50%"><a href="docs/assets/06-seeker-applications.png"><img src="docs/assets/06-seeker-applications.png" alt="Application tracker"></a><br><b>Application tracker</b><br><sub>Every application and its stage in one board.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-seeker-resume.png"><img src="docs/assets/07-seeker-resume.png" alt="AI resume builder"></a><br><b>AI resume builder</b><br><sub>Build, optimize and export an ATS-friendly resume.</sub></td><td width="50%"><a href="docs/assets/08-recruiter-pipeline.png"><img src="docs/assets/08-recruiter-pipeline.png" alt="Hiring pipeline"></a><br><b>Hiring pipeline</b><br><sub>Move candidates across stages from applied to hired.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/09-recruiter-candidates.png"><img src="docs/assets/09-recruiter-candidates.png" alt="Candidates"></a><br><b>Candidates</b><br><sub>Applicants with match scores and quick actions.</sub></td><td width="50%"><a href="docs/assets/10-recruiter-jobs.png"><img src="docs/assets/10-recruiter-jobs.png" alt="Manage jobs"></a><br><b>Manage jobs</b><br><sub>Publish and track postings, views and applications.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/11-admin-users.png"><img src="docs/assets/11-admin-users.png" alt="Admin: users"></a><br><b>Admin: users</b><br><sub>Everyone on the platform with role, status and actions.</sub></td><td width="50%"><a href="docs/assets/12-admin-ai.png"><img src="docs/assets/12-admin-ai.png" alt="Admin: AI health"></a><br><b>Admin: AI health</b><br><sub>Which AI provider is answering and which models are installed.</sub></td></tr>
+</table>
+
+### How it works
+
+Candidates and employers share one platform: seekers discover and apply, recruiters run requisitions and a pipeline, counselors coach, and AI assists on every side, with an admin app and an MCP server on top.
+
+```mermaid
+flowchart LR
+  S[Job seeker<br/>profile, resume, discovery] -->|apply| P[(PostgreSQL<br/>Prisma)]
+  R[Recruiter<br/>requisitions, jobs, pipeline] --> P
+  C[Counselor<br/>sessions, courses] --> P
+  P --> AI[AI layer<br/>Ollama, Claude or OpenAI]
+  AI -->|match score, resume optimizer, ranking| S
+  AI --> R
+  P --> M[Messages + notifications<br/>WebSockets]
+  P --> A[Admin app<br/>users, audit, revenue, AI health]
+  P --> MCP[MCP server<br/>35 tools for agents]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No AI model, Redis, SMTP or Stripe is running, so AI features and payments are not exercised (pages that call the AI show their empty states); data comes from the repository's own demo seed.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why OpenHire](#why-openhire)
 - [Features](#features)
 - [Architecture](#architecture)
