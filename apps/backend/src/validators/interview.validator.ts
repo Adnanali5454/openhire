@@ -26,7 +26,7 @@ export const updateInterviewStatusSchema = z.object({
 });
 
 export const submitFeedbackSchema = z.object({
-  scores: z.record(z.number().min(1).max(5)),
+  scores: z.record(z.string(), z.number().min(1).max(5)),
   strengths: z.string().optional(),
   concerns: z.string().optional(),
   recommendation: z.nativeEnum(Recommendation),

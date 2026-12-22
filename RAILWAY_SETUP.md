@@ -66,8 +66,9 @@
 > automatically. Both flows hand the browser a one-time code that is exchanged for JWTs server-side.
 
 > **How it works:** The web service never bakes `NEXT_PUBLIC_API_URL` into the bundle.
-> Instead, `next.config.js` uses `BACKEND_URL` at *runtime* to rewrite `/api/v1/*` →
-> `BACKEND_URL/api/v1/*`. This means you can change the backend URL without rebuilding.
+> Instead, `next.config.js` uses `BACKEND_URL` to rewrite `/api/v1/*` → `BACKEND_URL/api/v1/*`.
+> Next.js writes these rewrites into the build, so set `BACKEND_URL` before the first deploy and
+> redeploy (rebuild) the service whenever it changes.
 
 ---
 
@@ -78,7 +79,7 @@
 | `BACKEND_URL` | Same backend Railway service URL as above |
 | `PORT` | Set automatically by Railway |
 
-> Same proxy pattern as the web service — `BACKEND_URL` is used at runtime only.
+> Same proxy pattern as the web service — set `BACKEND_URL` before building.
 
 ---
 
@@ -88,22 +89,24 @@
 2. Set `BACKEND_URL` in `web` and `admin` services to the backend URL
 3. Set `NEXT_PUBLIC_ADMIN_URL` in `web` to the admin service URL
 4. Set `CORS_ORIGIN=*` in `backend` (or specific domains once custom domain is set)
-5. Run DB seed once manually: `railway run --service=backend npm run db:seed`
+5. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend` before its first start (see below)
 6. Test login for each role: JOB_SEEKER, RECRUITER, CAREER_COUNSELOR, ADMIN
 
-## Seeded Test Credentials
+## The first admin account
 
-After running `npm run db:seed` (requires `ADMIN_PASSWORD` env var), the following accounts are created:
+On start, the backend creates the subscription plans. If no admin exists yet, it also creates one from these variables:
 
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | `admin@example.com` | value of `ADMIN_PASSWORD` env var (required — no default) |
-| Recruiter | `recruiter@example.com` | `Password123!` |
-| Job Seeker | `seeker@example.com` | `Password123!` |
-| Counselor | `counselor@example.com` | `Password123!` |
+| Variable | Value |
+|---|---|
+| `ADMIN_EMAIL` | The address the admin signs in with |
+| `ADMIN_PASSWORD` | At least 12 characters. The example values from this repository are refused. |
 
-> **Important:** Set `ADMIN_PASSWORD` in the backend Railway env before seeding.
-> Example: `ADMIN_PASSWORD=YourSecurePassword123!`
+Remove `ADMIN_PASSWORD` again after the first start; it is not used once an admin exists. Everyone else signs up on the
+web service.
+
+> `npm run db:seed` creates demo accounts that share a published password. It is for local use and refuses to run with
+> `NODE_ENV=production`. If you ran an earlier version that created `admin@example.com` for you, change that password now,
+> and delete the demo accounts.
 >
 > Admin logs in at the **admin service URL** directly.
 > All other roles log in at the **web service URL** (`/sign-in`).

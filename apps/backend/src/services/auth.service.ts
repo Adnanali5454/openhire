@@ -13,7 +13,6 @@ import env from '../config/env';
 import { OTPData, TokenPair } from '../types';
 import { getEmailVerificationTemplate, getPasswordResetTemplate, getWelcomeTemplate } from '../utils/email-templates';
 import { Role, UserStatus } from '@prisma/client';
-import { v4 as uuid } from 'uuid';
 
 export class AuthService {
   async register(data: {

@@ -24,8 +24,10 @@ COPY apps/web ./apps/web
 
 # NEXT_PUBLIC_* vars are baked at build time.
 # We intentionally leave NEXT_PUBLIC_API_URL empty so api.ts uses relative '/api/v1'
-# URLs. next.config.js rewrites /api/v1/* → $BACKEND_URL/api/v1/* at *runtime*,
-# meaning Railway can inject BACKEND_URL as a runtime env var without rebuilding.
+# URLs. next.config.js rewrites /api/v1/* → $BACKEND_URL/api/v1/*. Next.js writes
+# rewrites into the build, so BACKEND_URL must be known here; rebuild when it changes.
+ARG BACKEND_URL
+ENV BACKEND_URL=${BACKEND_URL}
 ARG NEXT_PUBLIC_API_URL=""
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 
@@ -75,5 +77,6 @@ EXPOSE $PORT
 
 # BACKEND_URL must be set as a Railway env var pointing to your backend service,
 # e.g. https://openhire-backend.up.railway.app
-# next.config.js rewrites /api/v1/* to BACKEND_URL/api/v1/* at runtime.
+# Railway passes it to the build (ARG above, used by the rewrites) and to the running
+# server (used when pages are rendered). Redeploy after changing it.
 CMD ["npm", "run", "start", "--workspace=apps/web"]

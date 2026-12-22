@@ -19,6 +19,11 @@ const nextConfig = {
         source: '/api/v1/:path*',
         destination: `${base}/api/v1/:path*`,
       },
+      {
+        // Profile pictures. Private files under this path still need the API token.
+        source: '/uploads/:path*',
+        destination: `${base}/uploads/:path*`,
+      },
     ];
   },
 }

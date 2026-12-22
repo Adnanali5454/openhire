@@ -22,6 +22,12 @@ const envSchema = z.object({
   // Redis (Upstash KV or self-hosted)
   REDIS_URL: z.string().min(1).default('redis://localhost:6379'),
 
+  REDIS_TLS_INSECURE: z.enum(['true', 'false']).default('false'),
+
+  // First admin, created on start when no admin exists yet
+  ADMIN_EMAIL: z.preprocess((v) => v || undefined, z.string().email().optional()),
+  ADMIN_PASSWORD: z.string().optional(),
+
   // Email (SMTP)
   SMTP_HOST: z.string().optional(),
   SMTP_PORT: z.coerce.number().default(587),
@@ -89,7 +95,7 @@ try {
   env = envSchema.parse(process.env);
 } catch (error) {
   if (error instanceof z.ZodError) {
-    console.error('Invalid environment variables:', error.errors);
+    console.error('Invalid environment variables:', error.issues);
     process.exit(1);
   }
   throw error;

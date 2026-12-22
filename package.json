@@ -23,7 +23,7 @@
     "mcp:build": "npm run build --workspace=apps/mcp"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^10.1.0"
   },
   "dependencies": {
     "embedded-postgres": "^18.3.0-beta.16"

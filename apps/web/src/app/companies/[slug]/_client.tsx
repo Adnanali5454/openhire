@@ -57,23 +57,23 @@ interface Job {
   createdAt: string;
 }
 
-export default function CompanyProfilePage({ params }: { params: { slug: string } }) {
+export default function CompanyProfilePage({ slug }: { slug: string }) {
   const [activeTab, setActiveTab] = useState('about');
 
   // Fetch company details — backend wraps payloads in { success, data }
   const { data: company, isLoading: companyLoading } = useQuery<Company>({
-    queryKey: ['company', params.slug],
+    queryKey: ['company', slug],
     queryFn: async () => {
-      const response = await api.get<any>(`/companies/${params.slug}`);
+      const response = await api.get<any>(`/companies/${slug}`);
       return (response.data?.data ?? response.data) as Company;
     },
   });
 
   // Fetch company jobs
   const { data: jobs } = useQuery<Job[]>({
-    queryKey: ['company-jobs', params.slug],
+    queryKey: ['company-jobs', slug],
     queryFn: async () => {
-      const response = await api.get<any>(`/companies/${params.slug}/jobs`);
+      const response = await api.get<any>(`/companies/${slug}/jobs`);
       const raw = response.data?.data ?? response.data;
       return (Array.isArray(raw) ? raw : raw?.jobs ?? []) as Job[];
     },

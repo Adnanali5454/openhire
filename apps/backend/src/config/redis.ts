@@ -11,7 +11,8 @@ const redis = new Redis(env.REDIS_URL, {
   retryStrategy: () => null,
   ...(isTLS && {
     tls: {
-      rejectUnauthorized: false,
+      // Certificates are checked. Only a server with a self-signed certificate needs REDIS_TLS_INSECURE=true.
+      rejectUnauthorized: env.REDIS_TLS_INSECURE !== 'true',
     },
   }),
 });

@@ -210,7 +210,10 @@ npm run dev        # API :3001, web :3000, admin :3002
 ```
 
 The seed creates fictional demo accounts (for example `recruiter1@example.com`, `seeker1@example.com`,
-`counselor1@example.com`), all with the demo password `Password123!`. Change or delete them before going live.
+`counselor1@example.com`), all with the demo password `Password123!`. It is for local use and refuses to run with `NODE_ENV=production`.
+
+The admin password is `ADMIN_PASSWORD` from `apps/backend/.env`. If you leave that empty, the seed prints a random one once.
+On a real server, skip the seed: set `ADMIN_EMAIL` and `ADMIN_PASSWORD`, and the first start creates your admin account.
 
 ## Configuration
 

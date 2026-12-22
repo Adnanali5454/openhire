@@ -7,6 +7,9 @@ import redis from './config/redis';
 import { verifyAccessToken } from './utils/jwt';
 import { initializeCronJobs } from './jobs/cron';
 import { setIo } from './sockets/socket-instance';
+import { registerConversationHandlers } from './sockets/conversation-handlers';
+import { ensureAdmin } from './utils/ensure-admin';
+import { seedPlans } from './utils/seed-plans';
 
 const server = http.createServer(app);
 
@@ -49,26 +52,7 @@ io.on('connection', (socket) => {
     socket.join(`user:${userId}`);
   }
 
-  // Message handlers
-  socket.on('join_conversation', (conversationId) => {
-    socket.join(`conversation:${conversationId}`);
-  });
-
-  socket.on('send_message', (data) => {
-    io.to(`conversation:${data.conversationId}`).emit('new_message', data);
-  });
-
-  socket.on('typing_start', (conversationId) => {
-    socket.broadcast.to(`conversation:${conversationId}`).emit('user_typing', {
-      userId,
-    });
-  });
-
-  socket.on('typing_stop', (conversationId) => {
-    socket.broadcast.to(`conversation:${conversationId}`).emit('user_stopped_typing', {
-      userId,
-    });
-  });
+  registerConversationHandlers(io, socket, userId);
 
   socket.on('disconnect', () => {
     console.log('User disconnected:', socket.id);
@@ -109,17 +93,13 @@ const startServer = async () => {
         console.warn('[Startup] Cron jobs failed to start:', e);
       }
 
-      // Auto-seed subscription plans if the DB was never seeded
+      // First start: create the subscription plans and, when configured, the first admin.
+      // Demo accounts are never created here (that is `npm run db:seed`).
       try {
-        const planCount = await prisma.subscriptionPlan.count();
-        if (planCount === 0) {
-          console.log('[Startup] No subscription plans found — running seed...');
-          const { default: seed } = await import('./utils/seed');
-          await seed();
-          console.log('[Startup] Seed completed.');
-        }
+        if ((await prisma.subscriptionPlan.count()) === 0) await seedPlans();
+        await ensureAdmin();
       } catch (e) {
-        console.warn('[Startup] Auto-seed skipped:', e);
+        console.warn('[Startup] First-run setup failed:', e);
       }
     });
   } catch (error) {

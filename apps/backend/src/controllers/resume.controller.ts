@@ -25,7 +25,8 @@ export class ResumeController {
   async createResume(req: Request, res: Response, next: NextFunction) {
     try {
       const file = (req as any).file;
-      let data = req.body || {};
+      // `pdfUrl` is only ever set by an upload below, never by the request body.
+      let data = { ...(req.body || {}), pdfUrl: undefined };
 
       // Resume import: extract text from the uploaded file into structured content
       if (file) {

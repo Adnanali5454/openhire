@@ -1,8 +1,8 @@
 # ──────────────────────────────────────────────
 # OpenHire — Admin App Docker Build
 # Deploy as a separate Railway service.
-# Required env vars at runtime:
-#   BACKEND_URL  — e.g. https://openhire-backend.up.railway.app
+# Required env vars:
+#   BACKEND_URL  — at build time, e.g. https://openhire-backend.up.railway.app
 #   PORT         — set automatically by Railway
 # ──────────────────────────────────────────────
 
@@ -26,7 +26,10 @@ RUN npm install --frozen-lockfile
 COPY apps/admin ./apps/admin
 
 # Leave NEXT_PUBLIC_API_BASE_URL empty at build — next.config.js rewrites
-# /api/v1/* → BACKEND_URL/api/v1/* at runtime so no URL is baked in.
+# /api/v1/* → BACKEND_URL/api/v1/*. Next.js writes rewrites into the build, so
+# BACKEND_URL must be known here; rebuild when it changes.
+ARG BACKEND_URL
+ENV BACKEND_URL=${BACKEND_URL}
 ARG NEXT_PUBLIC_API_BASE_URL=""
 ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
 
@@ -49,7 +52,7 @@ RUN mkdir -p packages/shared && \
 RUN npm install --frozen-lockfile --omit=dev
 
 COPY --from=builder /app/apps/admin/.next ./apps/admin/.next
-COPY --from=builder /app/apps/admin/public ./apps/admin/public 2>/dev/null || true
+COPY --from=builder /app/apps/admin/public ./apps/admin/public
 COPY --from=builder /app/apps/admin/next.config.js ./apps/admin/next.config.js
 
 RUN addgroup -g 1001 -S nodejs && \

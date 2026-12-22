@@ -65,6 +65,9 @@ Demo accounts, all with the password `Password123!`:
 - Recruiter: `recruiter1@example.com`
 - Job seeker: `seeker1@example.com`
 
+The admin account is `admin@example.com`. Its password is `ADMIN_PASSWORD` from `apps/backend/.env`, or the random one that
+`npm run db:seed` printed if you left that empty.
+
 ## 7. Your first five minutes
 
 1. Browse the demo jobs at http://localhost:3000/jobs.

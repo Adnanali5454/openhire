@@ -87,11 +87,11 @@ interface Job {
 
 interface JobMatch {
   score: number;
-  skills: Array<{ skill: string; percentage: number }>;
-  missing_skills: string[];
+  breakdown?: Record<string, unknown>;
+  explanation?: string;
 }
 
-export default function JobDetailPage({ params }: { params: { slug: string } }) {
+export default function JobDetailPage({ slug }: { slug: string }) {
   const router = useRouter();
   const { user, isAuthenticated } = useAuth();
   const [isSaved, setIsSaved] = useState(false);
@@ -113,16 +113,16 @@ export default function JobDetailPage({ params }: { params: { slug: string } }) 
 
   // Fetch job details — backend wraps payloads in { success, data }
   const { data: job, isLoading: jobLoading, error: jobError } = useQuery<Job>({
-    queryKey: ['job', params.slug],
+    queryKey: ['job', slug],
     queryFn: async () => {
-      const response = await api.get<any>(`/jobs/${params.slug}`);
+      const response = await api.get<any>(`/jobs/${slug}`);
       return (response.data?.data ?? response.data) as Job;
     },
   });
 
   // Fetch AI match score if user is logged in (POST /ai/job-match — uses the authed profile)
   const { data: matchScore } = useQuery<JobMatch | null>({
-    queryKey: ['job-match', params.slug, user?.id],
+    queryKey: ['job-match', slug, user?.id],
     queryFn: async () => {
       if (!user?.id || !job?.id) return null;
       const response = await api.post<any>('/ai/job-match', { jobId: job.id });
@@ -131,6 +131,11 @@ export default function JobDetailPage({ params }: { params: { slug: string } }) 
     enabled: isAuthenticated && !!job?.id,
     retry: false,
   });
+
+  // The breakdown is written by an AI model, so keep only the plain numbers.
+  const matchBreakdown = Object.entries(matchScore?.breakdown ?? {}).filter(
+    (entry): entry is [string, number] => typeof entry[1] === 'number',
+  );
 
   // Initialize isSaved from job data once loaded
   React.useEffect(() => {
@@ -144,9 +149,9 @@ export default function JobDetailPage({ params }: { params: { slug: string } }) 
 
   // Fetch similar jobs — uses correct /jobs/:slug/similar endpoint
   const { data: similarJobs } = useQuery({
-    queryKey: ['similar-jobs', params.slug],
+    queryKey: ['similar-jobs', slug],
     queryFn: async () => {
-      const response = await api.get<Job[]>(`/jobs/${params.slug}/similar`, { params: { limit: 3 } });
+      const response = await api.get<Job[]>(`/jobs/${slug}/similar`, { params: { limit: 3 } });
       const raw = (response.data as any)?.data ?? response.data;
       return Array.isArray(raw) ? raw : [];
     },
@@ -364,32 +369,20 @@ export default function JobDetailPage({ params }: { params: { slug: string } }) 
                     </div>
                   </div>
 
-                  <div className="space-y-3">
-                    <div>
-                      <p className="text-sm font-semibold text-slate-300 mb-2">Your Strengths</p>
-                      <div className="space-y-1">
-                        {matchScore.skills.slice(0, 3).map((skill) => (
-                          <div key={skill.skill} className="flex justify-between text-sm">
-                            <span>{skill.skill}</span>
-                            <span className="text-green-600 font-medium">{skill.percentage}%</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {matchScore.missing_skills.length > 0 && (
-                      <div>
-                        <p className="text-sm font-semibold text-slate-300 mb-2">Skills to Develop</p>
-                        <div className="flex flex-wrap gap-1">
-                          {matchScore.missing_skills.map((skill) => (
-                            <Badge key={skill} variant="outline" className="text-xs">
-                              {skill}
-                            </Badge>
-                          ))}
+                  {matchBreakdown.length > 0 && (
+                    <div className="space-y-1">
+                      {matchBreakdown.map(([area, value]) => (
+                        <div key={area} className="flex justify-between text-sm">
+                          <span className="capitalize">{area}</span>
+                          <span className="text-green-600 font-medium">{value}%</span>
                         </div>
-                      </div>
-                    )}
-                  </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {matchScore.explanation && (
+                    <p className="text-sm text-slate-300">{matchScore.explanation}</p>
+                  )}
                 </CardContent>
               </Card>
             )}
