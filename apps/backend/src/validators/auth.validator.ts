@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import { Role } from '@prisma/client';
 
+// Roles people may choose for themselves. Admins are created from ADMIN_EMAIL / ADMIN_PASSWORD
+// or by an existing admin, never through public sign-up.
+export const SELF_SERVICE_ROLES = [Role.JOB_SEEKER, Role.RECRUITER, Role.CAREER_COUNSELOR] as const;
+
 export const registerSchema = z.object({
   email: z.string().email('Invalid email address'),
   password: z.string()
@@ -10,7 +14,7 @@ export const registerSchema = z.object({
     .regex(/[0-9]/, 'Password must contain at least one number'),
   firstName: z.string().min(2, 'First name is required'),
   lastName: z.string().min(2, 'Last name is required'),
-  role: z.nativeEnum(Role),
+  role: z.enum(SELF_SERVICE_ROLES),
   phone: z.string().optional(),
   termsAccepted: z.boolean().optional(),
 });

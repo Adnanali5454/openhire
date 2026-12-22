@@ -21,11 +21,11 @@ interface BlogPost {
   readingTime: number;
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
+export default function BlogPostPage({ slug }: { slug: string }) {
   const { data: post, isLoading, isError } = useQuery({
-    queryKey: ['blog-post', params.slug],
+    queryKey: ['blog-post', slug],
     queryFn: async () => {
-      const res = await api.get(`/content/blog/${params.slug}`);
+      const res = await api.get(`/content/blog/${slug}`);
       const raw = (res.data as any)?.data ?? res.data;
       return raw as BlogPost;
     },

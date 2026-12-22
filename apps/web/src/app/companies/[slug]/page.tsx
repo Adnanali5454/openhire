@@ -26,8 +26,9 @@ async function fetchCompany(slug: string): Promise<CompanyMeta | null> {
   }
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const company = await fetchCompany(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const company = await fetchCompany(slug);
   if (!company) return { title: 'Company Not Found' };
 
   const description =
@@ -44,11 +45,12 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       images: company.logo ? [{ url: company.logo }] : [],
     },
     alternates: {
-      canonical: `https://example.com/companies/${params.slug}`,
+      canonical: `https://example.com/companies/${slug}`,
     },
   };
 }
 
-export default function CompanyDetailPage({ params }: { params: { slug: string } }) {
-  return <CompanyDetailClient params={params} />;
+export default async function CompanyDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <CompanyDetailClient slug={slug} />;
 }

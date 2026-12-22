@@ -72,9 +72,9 @@ export class ResumeService {
       throw new ForbiddenError('Cannot update this resume');
     }
 
-    const { title, ...rest } = data as any;
-    const updateData: any = { ...rest };
-    if (title && !updateData.name) updateData.name = title;
+    // Only these fields are editable. In particular not `userId` or `pdfUrl`, which decide who can open the file.
+    const { name, title, template, content, isDefault, atsScore } = data;
+    const updateData = { name: name || title || undefined, template, content, isDefault, atsScore };
 
     return await prisma.resume.update({ where: { id }, data: updateData });
   }

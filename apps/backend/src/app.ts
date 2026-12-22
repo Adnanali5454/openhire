@@ -8,6 +8,7 @@ import passport from 'passport';
 import env from './config/env';
 import './config/oauth'; // registers passport strategies
 import { generalLimiter } from './middleware/rateLimiter';
+import { hideSecrets } from './utils/hide-secrets';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 
 // Import route handlers
@@ -26,6 +27,7 @@ import analyticsRoutes from './routes/analytics.routes';
 import counselingRoutes from './routes/counseling.routes';
 import searchRoutes from './routes/search.routes';
 import uploadRoutes from './routes/upload.routes';
+import filesRoutes from './routes/files.routes';
 import contentRoutes from './routes/content.routes';
 import adminRoutes from './routes/admin.routes';
 import aiRoutes from './routes/ai.routes';
@@ -33,8 +35,12 @@ import calendarRoutes from './routes/calendar.routes';
 import linkedinRoutes from './routes/linkedin.routes';
 import savedSearchRoutes from './routes/savedSearch.routes';
 import { startJobAlertCron } from './jobs/jobAlerts';
+import { escapeHtml } from './utils/escape-html';
 
 const app = express();
+
+// Applies to every res.json() call
+app.set('json replacer', hideSecrets);
 
 // Security middleware
 app.use(helmet());
@@ -90,8 +96,9 @@ app.use('/api/', (req, res, next) => {
   }
 });
 
-// Static files
-app.use('/uploads', express.static(env.UPLOAD_DIR));
+// Uploaded files (profile pictures are public, resumes and documents are not)
+app.use('/uploads', filesRoutes);
+app.use('/api/v1/files', filesRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
@@ -146,7 +153,7 @@ app.post('/api/v1/contact', async (req, res) => {
       to,
       replyTo: email,
       subject: `[Contact] ${subject || 'New message from ' + name}`,
-      html: `<p><strong>From:</strong> ${name} &lt;${email}&gt;</p><p><strong>Subject:</strong> ${subject || '(none)'}</p><p>${String(message).replace(/\n/g, '<br/>')}</p>`,
+      html: `<p><strong>From:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p><p><strong>Subject:</strong> ${escapeHtml(subject || '(none)')}</p><p>${escapeHtml(message).replace(/\n/g, '<br/>')}</p>`,
     });
   } catch (err) {
     console.warn('[Contact Form] email send failed:', err);

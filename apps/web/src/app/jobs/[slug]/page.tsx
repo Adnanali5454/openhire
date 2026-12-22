@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { jsonLd } from '@/lib/json-ld';
 import JobDetailClient from './_client';
 
 // Server-side: prefer BACKEND_URL (Railway runtime) over NEXT_PUBLIC_API_URL (build-time)
@@ -33,8 +34,9 @@ async function fetchJob(slug: string): Promise<JobMeta | null> {
   }
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const job = await fetchJob(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const job = await fetchJob(slug);
   if (!job) return { title: 'Job Not Found' };
 
   const salary =
@@ -59,13 +61,14 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       description,
     },
     alternates: {
-      canonical: `https://example.com/jobs/${params.slug}`,
+      canonical: `https://example.com/jobs/${slug}`,
     },
   };
 }
 
-export default async function JobDetailPage({ params }: { params: { slug: string } }) {
-  const job = await fetchJob(params.slug);
+export default async function JobDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const job = await fetchJob(slug);
 
   const jobSchema = job
     ? {
@@ -106,10 +109,10 @@ export default async function JobDetailPage({ params }: { params: { slug: string
       {jobSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(jobSchema) }}
         />
       )}
-      <JobDetailClient params={params} />
+      <JobDetailClient slug={slug} />
     </>
   );
 }

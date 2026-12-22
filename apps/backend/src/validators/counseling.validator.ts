@@ -5,7 +5,7 @@ export const updateCounselorProfileSchema = z.object({
   specialties: z.array(z.string()).optional(),
   credentials: z.array(z.string()).optional(),
   yearsExperience: z.number().optional(),
-  pricing: z.record(z.number()).optional(),
+  pricing: z.record(z.string(), z.number()).optional(),
 });
 
 export const setAvailabilitySchema = z.object({

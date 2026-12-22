@@ -51,7 +51,7 @@ export default function CreateJobPage() {
     watch,
     trigger,
     formState: { errors },
-  } = useForm<JobFormData>({
+  } = useForm<z.input<typeof jobSchema>, unknown, JobFormData>({
     resolver: zodResolver(jobSchema),
     defaultValues: {
       locationType: 'hybrid',
@@ -376,7 +376,7 @@ export default function CreateJobPage() {
                       <p className="text-xs text-slate-500">Salary</p>
                       <p className="font-medium text-slate-300">
                         {formData.salaryMin || formData.salaryMax
-                          ? `${formData.salaryMin ? `$${(formData.salaryMin / 1000).toFixed(0)}k` : '?'}${formData.salaryMax ? ` - $${(formData.salaryMax / 1000).toFixed(0)}k` : ''}`
+                          ? `${formData.salaryMin ? `$${(Number(formData.salaryMin) / 1000).toFixed(0)}k` : '?'}${formData.salaryMax ? ` - $${(Number(formData.salaryMax) / 1000).toFixed(0)}k` : ''}`
                           : 'Not specified'}
                       </p>
                     </div>

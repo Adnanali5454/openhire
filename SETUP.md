@@ -68,7 +68,9 @@ cd apps/backend
 npx prisma migrate dev --name init
 npm run db:seed
 ```
-> **Note**: The server also auto-seeds subscription plans on first start if the table is empty, so `db:seed` is optional for a basic setup.
+> **Note**: `db:seed` creates demo companies and demo accounts, so use it on your own machine only. It refuses to run with `NODE_ENV=production`.
+> The server creates the subscription plans by itself on first start. It also creates the first admin when `ADMIN_EMAIL` and
+> `ADMIN_PASSWORD` are set in `apps/backend/.env` and no admin exists yet. Admins cannot be created through public sign-up.
 
 ## Step 5 — Run
 ```bash

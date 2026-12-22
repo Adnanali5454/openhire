@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { jsonLd } from '@/lib/json-ld';
 import BlogPostClient from './_client';
 
 // Server-side: prefer BACKEND_URL (Railway runtime) over NEXT_PUBLIC_API_URL (build-time)
@@ -27,8 +28,9 @@ async function fetchPost(slug: string): Promise<BlogMeta | null> {
   }
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = await fetchPost(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await fetchPost(slug);
   if (!post) return { title: 'Post Not Found' };
 
   return {
@@ -47,13 +49,14 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       description: post.excerpt,
     },
     alternates: {
-      canonical: `https://example.com/blog/${params.slug}`,
+      canonical: `https://example.com/blog/${slug}`,
     },
   };
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = await fetchPost(params.slug);
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = await fetchPost(slug);
 
   const blogSchema = post
     ? {
@@ -75,7 +78,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         image: post.coverImage || undefined,
         mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': `https://example.com/blog/${params.slug}`,
+          '@id': `https://example.com/blog/${slug}`,
         },
       }
     : null;
@@ -85,10 +88,10 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       {blogSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(blogSchema) }}
         />
       )}
-      <BlogPostClient params={params} />
+      <BlogPostClient slug={slug} />
     </>
   );
 }

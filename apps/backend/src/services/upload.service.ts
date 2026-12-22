@@ -2,29 +2,25 @@ import fs from 'fs';
 import path from 'path';
 import axios from 'axios';
 import env from '../config/env';
-import { v4 as uuid } from 'uuid';
+import { uploadFilename } from '../utils/upload-filename';
 
 const USE_VERCEL_BLOB = !!env.BLOB_READ_WRITE_TOKEN;
 
 export class UploadService {
   // ─── Save file (auto-selects Vercel Blob or local disk) ───────────────────
 
-  async saveFile(file: any, type: string): Promise<string> {
+  async saveFile(file: any, type: string, ownerId: string): Promise<string> {
     if (USE_VERCEL_BLOB) {
-      return this.saveToVercelBlob(file, type);
+      return this.saveToVercelBlob(file, type, ownerId);
     }
-    return this.saveToLocalDisk(file, type);
+    return this.saveToLocalDisk(file, type, ownerId);
   }
 
   // ─── Vercel Blob ──────────────────────────────────────────────────────────
 
-  private async saveToVercelBlob(file: any, type: string): Promise<string> {
-    const ext = file.originalname
-      ? path.extname(file.originalname)
-      : file.mimetype === 'application/pdf'
-      ? '.pdf'
-      : '.bin';
-    const filename = `${type}/${uuid()}-${Date.now()}${ext}`;
+  private async saveToVercelBlob(file: any, type: string, ownerId: string): Promise<string> {
+    const fallbackExt = file.mimetype === 'application/pdf' ? '.pdf' : '.bin';
+    const filename = `${type}/${uploadFilename(ownerId, file.originalname || fallbackExt)}`;
     const fileBuffer: Buffer = file.buffer || (file.path ? fs.readFileSync(file.path) : file);
 
     const response = await axios.put(
@@ -44,17 +40,22 @@ export class UploadService {
 
   // ─── Local Disk ───────────────────────────────────────────────────────────
 
-  private async saveToLocalDisk(file: any, type: string): Promise<string> {
+  private async saveToLocalDisk(file: any, type: string, ownerId: string): Promise<string> {
     const uploadDir = path.join(env.UPLOAD_DIR, type);
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
     }
 
-    const ext = file.originalname ? path.extname(file.originalname) : '';
-    const filename = `${uuid()}-${Date.now()}${ext}`;
+    const filename = uploadFilename(ownerId, file.originalname);
     const filepath = path.join(uploadDir, filename);
 
-    fs.writeFileSync(filepath, file.buffer || file);
+    if (file.path) {
+      // Multer already wrote the upload to a working folder: move it into place.
+      fs.copyFileSync(file.path, filepath);
+      fs.unlinkSync(file.path);
+    } else {
+      fs.writeFileSync(filepath, file.buffer || file);
+    }
     return `/uploads/${type}/${filename}`;
   }
 

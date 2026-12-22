@@ -38,7 +38,7 @@ export const generateCoverLetter = async (req: Request, res: Response, next: Nex
       }
       const uid = req.user?.id || userId;
       if (uid && !resolvedProfile) {
-        const user = await prisma.user.findUnique({ where: { id: uid }, include: { profile: true, workExperiences: true, skills: true, education: true } });
+        const user = await prisma.user.findUnique({ where: { id: uid }, select: { profile: true, workExperiences: true, skills: true, education: true } });
         resolvedProfile = user;
       }
     }
@@ -66,7 +66,9 @@ export const calculateJobMatch = async (req: Request, res: Response, next: NextF
     if (!profile && req.user?.id) {
       profile = await prisma.user.findUnique({
         where: { id: req.user.id },
-        include: { profile: true, skills: true, workExperiences: true },
+        // Only what the match needs: the whole user row holds the password hash and 2FA secret,
+        // and this object is sent to the AI provider.
+        select: { profile: true, skills: true, workExperiences: true },
       });
     }
 
@@ -88,7 +90,11 @@ export const rankCandidates = async (req: Request, res: Response, next: NextFunc
     // Hydrate candidate objects from applicationIds when only ids are supplied
     if (!applications && Array.isArray(applicationIds) && applicationIds.length) {
       const apps = await prisma.application.findMany({
-        where: { id: { in: applicationIds } },
+        where: {
+          id: { in: applicationIds },
+          // Recruiters can only rank people who applied to their own jobs.
+          ...(req.user!.role === 'ADMIN' ? {} : { job: { postedById: req.user!.id } }),
+        },
         include: { user: { include: { profile: true, skills: true, workExperiences: true } } },
       });
       applications = apps.map((a: any) => ({

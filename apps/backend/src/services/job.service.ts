@@ -317,17 +317,18 @@ export class JobService {
     return { jobs, total };
   }
 
-  async getSimilarJobs(jobId: string, limit: number = 5) {
-    const job = await prisma.job.findUnique({ where: { id: jobId } });
+  async getSimilarJobs(slugOrId: string, limit: number = 5) {
+    const job = await prisma.job.findFirst({ where: { OR: [{ id: slugOrId }, { slug: slugOrId }] } });
 
     if (!job) throw new NotFoundError('Job not found');
 
     const similar = await prisma.job.findMany({
       where: {
         status: 'PUBLISHED',
-        id: { not: jobId },
+        id: { not: job.id },
         jobType: job.jobType,
       },
+      include: { company: { select: { id: true, name: true, slug: true, logo: true } } },
       take: limit,
       orderBy: { createdAt: 'desc' },
     });

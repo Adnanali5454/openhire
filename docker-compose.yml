@@ -15,7 +15,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - '5432:5432'
+      - '127.0.0.1:5432:5432' # this machine only
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U openhire']
       interval: 10s
@@ -35,7 +35,7 @@ services:
     volumes:
       - redis_data:/data
     ports:
-      - '6379:6379'
+      - '127.0.0.1:6379:6379' # this machine only
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
       interval: 10s
@@ -54,7 +54,7 @@ services:
     volumes:
       - ollama_data:/root/.ollama
     ports:
-      - '11434:11434'
+      - '127.0.0.1:11434:11434' # this machine only: Ollama has no password
     # GPU acceleration (uncomment if you have NVIDIA GPU):
     # deploy:
     #   resources:

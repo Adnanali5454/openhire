@@ -5,7 +5,7 @@ export const applyToJobSchema = z.object({
   jobId: z.string(),
   resumeId: z.string().optional(),
   coverLetter: z.string().max(5000).optional(),
-  screeningAnswers: z.record(z.string()).optional(),
+  screeningAnswers: z.record(z.string(), z.string()).optional(),
 });
 
 export const updateApplicationStatusSchema = z.object({

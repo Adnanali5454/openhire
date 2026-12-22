@@ -10,7 +10,7 @@ export const createCompanySchema = z.object({
   culture: z.string().max(5000).optional(),
   location: z.string().optional(),
   benefits: z.array(z.string()).optional(),
-  socialLinks: z.record(z.string()).optional(),
+  socialLinks: z.record(z.string(), z.string()).optional(),
 });
 
 export const updateCompanySchema = z.object({
@@ -22,7 +22,7 @@ export const updateCompanySchema = z.object({
   culture: z.string().max(5000).optional(),
   location: z.string().optional(),
   benefits: z.array(z.string()).optional(),
-  socialLinks: z.record(z.string()).optional(),
+  socialLinks: z.record(z.string(), z.string()).optional(),
 });
 
 export const inviteMemberSchema = z.object({

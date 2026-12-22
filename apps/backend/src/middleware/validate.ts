@@ -10,7 +10,7 @@ export function validate(schema: ZodSchema, source: 'body' | 'query' | 'params' 
 
       if (!result.success) {
         const errors: Record<string, string[]> = {};
-        result.error.errors.forEach((error) => {
+        result.error.issues.forEach((error) => {
           const path = error.path.join('.');
           if (!errors[path]) errors[path] = [];
           errors[path].push(error.message);
@@ -19,8 +19,8 @@ export function validate(schema: ZodSchema, source: 'body' | 'query' | 'params' 
       }
 
       if (source === 'body') req.body = result.data;
-      else if (source === 'query') req.query = result.data;
-      else req.params = result.data;
+      else if (source === 'query') req.query = result.data as typeof req.query;
+      else req.params = result.data as typeof req.params;
 
       next();
     } catch (error) {

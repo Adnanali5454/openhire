@@ -35,6 +35,7 @@ USER nodejs
 # Use shell form so Railway's PORT variable is respected at runtime
 EXPOSE ${PORT:-3001}
 
-# Run migrations then start. Seeding is skipped on restart to protect live data.
-# To seed once: railway run --service=backend npm run db:seed
-CMD ["sh", "-c", "npx prisma migrate deploy 2>/dev/null || npx prisma db push && node dist/index.js"]
+# Create or update the tables, then start. `db push` stops instead of dropping data.
+# Seeding is skipped on restart to protect live data.
+# The first admin comes from ADMIN_EMAIL and ADMIN_PASSWORD (see RAILWAY_SETUP.md).
+CMD ["sh", "-c", "npx prisma db push --skip-generate && node dist/index.js"]

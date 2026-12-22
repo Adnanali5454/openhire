@@ -2,7 +2,7 @@ import axios, { AxiosInstance, AxiosError } from 'axios';
 import { AuthResponse, ApiError } from '@/types';
 
 // In production the frontend is served from the same domain as the Next.js app.
-// next.config.js rewrites /api/v1/* → BACKEND_URL/api/v1/* at runtime, so we
+// next.config.js rewrites /api/v1/* → BACKEND_URL/api/v1/* (set at build time), so we
 // ALWAYS use a relative base URL ('/api/v1') in the browser so all requests go
 // through the Next.js proxy rewrite and avoid CORS / baked-URL issues.
 // In local dev the Next.js dev server also proxies the rewrites, so relative

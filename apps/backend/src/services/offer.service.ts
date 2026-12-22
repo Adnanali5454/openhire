@@ -63,8 +63,8 @@ export class OfferService {
     if (role === 'RECRUITER') {
       const jobs = await prisma.job.findMany({ where: { postedById: userId } });
       where.jobId = { in: jobs.map((j) => j.id) };
-    } else if (role === 'JOB_SEEKER') {
-      where.candidateId = userId;              // Offer has direct candidateId
+    } else if (role !== 'ADMIN') {
+      where.candidateId = userId;              // everyone else sees only offers made to them
     }
 
     if (statusFilter) {

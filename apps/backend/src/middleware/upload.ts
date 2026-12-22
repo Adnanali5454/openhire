@@ -2,6 +2,7 @@ import multer, { StorageEngine } from 'multer';
 import path from 'path';
 import fs from 'fs';
 import env from '../config/env';
+import { uploadFilename } from '../utils/upload-filename';
 
 const uploadDir = env.UPLOAD_DIR;
 if (!fs.existsSync(uploadDir)) {
@@ -18,8 +19,8 @@ const storage: StorageEngine = multer.diskStorage({
     cb(null, typeDir);
   },
   filename: (req, file, cb) => {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    cb(null, uniqueSuffix + path.extname(file.originalname));
+    // The owner is part of the name; see services/file-access.service.ts.
+    cb(null, uploadFilename((req as any).user?.id, file.originalname));
   },
 });
 

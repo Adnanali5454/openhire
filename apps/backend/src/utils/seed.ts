@@ -1,5 +1,8 @@
 import prisma from '../config/database';
 import bcrypt from 'bcryptjs';
+import { randomBytes } from 'crypto';
+import { createAdmin } from './ensure-admin';
+import { seedPlans } from './seed-plans';
 import {
   SubscriptionTier,
   Role,
@@ -343,50 +346,32 @@ const COURSES = [
 // ============================================================
 
 export async function main() {
+  // Every demo account shares one published password, so this must never reach a live site by accident.
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_SEED !== 'true') {
+    throw new Error('Refusing to create demo accounts with NODE_ENV=production. Set ALLOW_DEMO_SEED=true if you really want them.');
+  }
+
   console.log('Starting comprehensive database seed...\n');
 
   // ----------------------------------------------------------
   // 1. SUBSCRIPTION PLANS
   // ----------------------------------------------------------
-  const planData: Array<{ tier: SubscriptionTier; role: Role; name: string; price: number; features: object; limits: object }> = [
-    { tier: 'FREE', role: 'JOB_SEEKER', name: 'Free', price: 0, features: { jobAlerts: true, savedJobs: true, basicProfile: true, standardResume: true }, limits: { applicationsPerMonth: 20, savedJobs: 50, resumes: 1, aiMatches: 0 } },
-    { tier: 'PRO', role: 'JOB_SEEKER', name: 'Pro', price: 9.99, features: { jobAlerts: true, savedJobs: true, basicProfile: true, standardResume: true, aiOptimization: true, coverLetterBuilder: true, interviewPrep: true }, limits: { applicationsPerMonth: 100, savedJobs: 500, resumes: 5, aiMatches: 50 } },
-    { tier: 'PREMIUM', role: 'JOB_SEEKER', name: 'Premium', price: 19.99, features: { jobAlerts: true, savedJobs: true, basicProfile: true, standardResume: true, aiOptimization: true, coverLetterBuilder: true, interviewPrep: true, prioritySupport: true, profileBoost: true }, limits: { applicationsPerMonth: -1, savedJobs: -1, resumes: 20, aiMatches: 200 } },
-    { tier: 'FREE', role: 'RECRUITER', name: 'Free', price: 0, features: { postJobs: true, basicReporting: true }, limits: { activeJobs: 2, applicantDatabase: 0, integrations: 0 } },
-    { tier: 'PRO', role: 'RECRUITER', name: 'Pro', price: 49.99, features: { postJobs: true, basicReporting: true, advancedSearch: true, aiRanking: true, videoInterviews: true, bulkOperations: true }, limits: { activeJobs: 10, applicantDatabase: 5000, integrations: 5 } },
-    { tier: 'BUSINESS', role: 'RECRUITER', name: 'Business', price: 149.99, features: { postJobs: true, basicReporting: true, advancedSearch: true, aiRanking: true, videoInterviews: true, bulkOperations: true, customPipeline: true, apiAccess: true }, limits: { activeJobs: 50, applicantDatabase: 50000, integrations: 20 } },
-    { tier: 'FREE', role: 'CAREER_COUNSELOR', name: 'Counselor Free', price: 0, features: { sessions: true }, limits: { sessionsPerMonth: 10 } },
-    { tier: 'PRO', role: 'CAREER_COUNSELOR', name: 'Counselor Pro', price: 29.99, features: { sessions: true, analytics: true, marketing: true }, limits: { sessionsPerMonth: 100 } },
-  ];
-
-  const plans: Record<string, string> = {};
-  for (const p of planData) {
-    const plan = await prisma.subscriptionPlan.upsert({
-      where: { tier_role: { tier: p.tier, role: p.role } },
-      update: {},
-      create: { tier: p.tier, role: p.role, name: p.name, price: p.price, interval: 'month', features: p.features, limits: p.limits },
-    });
-    plans[`${p.tier}_${p.role}`] = plan.id;
-  }
-  console.log(`✓ Created ${planData.length} subscription plans`);
+  const plans = await seedPlans();
+  console.log(`✓ Created ${Object.keys(plans).length} subscription plans`);
 
   // ----------------------------------------------------------
   // 2. ADMIN USER
   // ----------------------------------------------------------
-  const adminUser = await prisma.user.upsert({
-    where: { email: 'admin@example.com' },
-    update: { passwordHash: PASSWORD_HASH },
-    create: {
-      email: 'admin@example.com',
-      passwordHash: PASSWORD_HASH,
-      role: 'ADMIN',
-      emailVerified: true,
-      status: 'ACTIVE',
-      profile: { create: { firstName: 'Admin', lastName: 'User', phone: '+1-555-0100', location: 'San Francisco, CA' } },
-      subscription: { create: { planId: plans['FREE_JOB_SEEKER'], status: 'ACTIVE', currentPeriodStart: now, currentPeriodEnd: periodEnd } },
-    },
-  });
-  console.log('✓ Created admin user');
+  // The admin password is never a published one: it comes from ADMIN_PASSWORD, or is random and printed once.
+  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@example.com').trim().toLowerCase();
+  let adminUser = await prisma.user.findUnique({ where: { email: adminEmail } });
+  if (!adminUser) {
+    const chosen = process.env.ADMIN_PASSWORD;
+    const password = chosen || randomBytes(12).toString('base64url');
+    adminUser = await createAdmin(adminEmail, password, plans['FREE_JOB_SEEKER']);
+    if (!chosen) console.log(`  Admin sign-in: ${adminEmail} / ${password}  (shown once, set ADMIN_PASSWORD to choose your own)`);
+  }
+  console.log('✓ Admin user ready');
 
   // ----------------------------------------------------------
   // 3. COMPANIES

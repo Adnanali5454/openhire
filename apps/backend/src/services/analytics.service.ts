@@ -51,12 +51,18 @@ export class AnalyticsService {
       }),
       prisma.application.findMany({
         where: { jobId: { in: jobIds } },
-        select: { id: true, status: true, userId: true, createdAt: true, updatedAt: true },
+        select: { id: true, status: true, userId: true, appliedAt: true, updatedAt: true },
       }),
       prisma.offer.findMany({ where: { jobId: { in: jobIds } }, select: { status: true } }),
       prisma.interview.findMany({
         where: { jobId: { in: jobIds }, scheduledAt: { lt: new Date() }, status: { not: 'CANCELLED' } },
-        select: { id: true, feedback: { select: { id: true } } },
+        select: {
+          id: true,
+          title: true,
+          feedback: { select: { id: true } },
+          application: { select: { user: { select: { profile: { select: { firstName: true, lastName: true } } } } } },
+        },
+        orderBy: { scheduledAt: 'asc' },
       }),
     ]);
 
@@ -80,7 +86,7 @@ export class AnalyticsService {
       for (const h of histories) if (!hiredAt[h.applicationId]) hiredAt[h.applicationId] = h.createdAt;
       const totalDays = hiredApps.reduce((sum: number, a: any) => {
         const end = hiredAt[a.id] ?? a.updatedAt;
-        return sum + Math.max(0, (new Date(end).getTime() - new Date(a.createdAt).getTime()) / 86_400_000);
+        return sum + Math.max(0, (new Date(end).getTime() - new Date(a.appliedAt).getTime()) / 86_400_000);
       }, 0);
       averageTimeToHire = Math.round((totalDays / hiredApps.length) * 10) / 10;
     }
@@ -95,7 +101,9 @@ export class AnalyticsService {
       : (offersExtended > 0 ? Math.round((offersAccepted / offersExtended) * 100) : 0);
 
     // Interview feedback still outstanding
-    const pendingFeedback = pastInterviews.filter((i: any) => (i.feedback?.length ?? 0) === 0).length;
+    const pendingFeedback = pastInterviews
+      .filter((i: any) => (i.feedback?.length ?? 0) === 0)
+      .map((i: any) => ({ id: i.id, interviewId: i.id, stage: i.title, candidate: i.application?.user?.profile ?? null }));
 
     return {
       activeJobs,
