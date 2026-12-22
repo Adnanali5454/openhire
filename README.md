@@ -183,6 +183,8 @@ flowchart LR
 
 ## Quick start (local)
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 **Requirements:** Node.js 20+, Docker with Compose, about 16 GB RAM if you run the local model.
 
 ```bash
@@ -195,16 +197,16 @@ docker compose up -d postgres redis ollama
 docker exec openhire_ollama ollama pull llama3.1:8b     # about 5 GB, once
 
 # 2. environment
-cp .env.example apps/backend/.env          # then edit
-cp .env.example apps/web/.env.local        # NEXT_PUBLIC_* values
-cp .env.example apps/admin/.env.local
+cp apps/backend/.env.example apps/backend/.env          # then edit
+cp apps/web/.env.example apps/web/.env.local
+cp apps/admin/.env.example apps/admin/.env.local
 
 # 3. database
 npm run db:push
 npm run db:seed                            # invented companies, recruiters, seekers and counselors
 
 # 4. run everything
-npm run dev        # API :4000, web :3000, admin :3001
+npm run dev        # API :3001, web :3000, admin :3002
 ```
 
 The seed creates fictional demo accounts (for example `recruiter1@example.com`, `seeker1@example.com`,
